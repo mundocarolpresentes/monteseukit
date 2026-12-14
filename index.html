@@ -5,296 +5,323 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Monte seu Kit — Mundo Carol</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg: #FAF7F2;
+  --bg: #FAF8F5;
   --surface: #FFFFFF;
-  --surface-soft: #F5EFE6;
+  --soft: #F5F0EA;
   --primary: #3E2723;
-  --primary-mid: #5D4037;
   --gold: #966115;
   --gold-light: #B8812E;
-  --gold-grad: linear-gradient(135deg, #966115, #C28A32);
-  --gold-soft: rgba(150, 97, 21, 0.10);
-  --text: #2C1E1A;
-  --muted: #6E5D57;
-  --border: #E6DDD3;
+  --gold-grad: linear-gradient(135deg, #966115, #B8812E);
+  --gold-soft: rgba(150, 97, 21, 0.08);
+  --text: #2E2320;
+  --muted: #7C6E69;
+  --border: #EAE2D9;
   --success: #16A34A;
   --warning: #D97706;
   --danger: #DC2626;
-  --info: #0284C7;
   --wpp: #25D366;
   --radius: 14px;
-  --shadow: 0 3px 14px rgba(62, 39, 35, 0.08);
+  --shadow: 0 2px 12px rgba(62, 39, 35, 0.05);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
-body { background: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 110px; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 100px; -webkit-tap-highlight-color: transparent; font-size: 14px; }
 body.modo-corp {
   --gold: #0F766E;
   --gold-light: #14B8A6;
   --gold-grad: linear-gradient(135deg, #0F766E, #14B8A6);
-  --gold-soft: rgba(15, 118, 110, 0.10);
+  --gold-soft: rgba(15, 118, 110, 0.08);
   --primary: #0F172A;
 }
 
-.container { max-width: 960px; margin: 0 auto; padding: 12px; }
+.container { max-width: 880px; margin: 0 auto; padding: 12px; }
 
-/* BARRA DISCRETA GESTOR LOGADO */
-.gestor-mini-bar {
-  display: none; background: #0F172A; color: #fff; padding: 10px 14px; border-radius: 12px;
-  margin-bottom: 12px; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.82rem;
-}
-.gestor-mini-bar.show { display: flex; }
-
-/* HEADER & STEPS */
+/* CABEÇALHO LIMPO E TUTORIAL EDITORIAL */
 .top-header {
   background: var(--surface); border-radius: var(--radius); padding: 16px 18px;
-  box-shadow: var(--shadow); border-top: 4px solid var(--gold); margin-bottom: 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 14px;
 }
 .header-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.brand-title { font-size: 1.25rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.mode-badge {
-  font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 3px 10px;
+.brand-title { font-size: 1.15rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mode-tag {
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase; padding: 2px 8px;
   border-radius: 999px; background: var(--gold-soft); color: var(--gold); letter-spacing: 0.4px;
 }
-.subtitle { color: var(--muted); font-size: 0.84rem; margin-top: 4px; }
+.subtitle { color: var(--muted); font-size: 0.8rem; margin-top: 3px; font-weight: 400; }
 .header-actions-right { display: flex; align-items: center; gap: 6px; }
-.btn-back-site {
-  background: var(--surface-soft); border: 1px solid var(--border); color: var(--primary);
-  padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
-  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+.btn-top-link {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
 }
-.btn-back-site:hover { background: var(--border); }
+.btn-top-link:hover { background: var(--soft); color: var(--primary); }
 
-.steps-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-.step-pill {
-  background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px;
-  padding: 7px 9px; display: flex; align-items: center; gap: 7px; font-size: 0.76rem; color: var(--muted); font-weight: 600;
+/* TUTORIAL DE PASSOS MINIMALISTA (LINHA EDITORIAL) */
+.steps-guide {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  position: relative; margin-top: 16px; padding-top: 2px;
 }
-.step-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--primary); }
-.step-pill.done { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
-.step-num {
-  width: 21px; height: 21px; border-radius: 50%; background: var(--border); color: var(--text);
-  display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0;
+.steps-guide::before {
+  content: ''; position: absolute; top: 13px; left: 12%; right: 12%; height: 1.5px;
+  background: var(--border); z-index: 1;
 }
-.step-pill.active .step-num { background: var(--gold); color: #fff; }
-.step-pill.done .step-num { background: var(--success); color: #fff; }
+.step-node {
+  flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 4px;
+}
+.step-circle {
+  width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 5px;
+  background: var(--surface); border: 1.5px solid var(--border); color: var(--muted);
+  font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+}
+.step-node.active .step-circle { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 0 0 4px var(--gold-soft); }
+.step-node.done .step-circle { background: var(--success); border-color: var(--success); color: #fff; }
+.step-caption { font-size: 0.72rem; color: var(--muted); font-weight: 500; line-height: 1.25; display: block; }
+.step-node.active .step-caption { color: var(--primary); font-weight: 600; }
+.step-node.done .step-caption { color: var(--success); font-weight: 600; }
 
-/* CARDS */
+/* CARDS PRINCIPAIS */
 .card-box {
-  background: var(--surface); border-radius: var(--radius); padding: 16px;
-  box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid var(--border);
+  background: var(--surface); border-radius: var(--radius); padding: 15px 16px;
+  box-shadow: var(--shadow); margin-bottom: 12px; border: 1px solid var(--border);
 }
 .section-heading {
-  font-size: 1rem; font-weight: 800; color: var(--primary);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  font-size: 0.94rem; font-weight: 700; color: var(--primary);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
 }
+.section-sub { font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+
 .city-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: end; }
-.form-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.form-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .form-control {
-  width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px;
-  font-size: 0.9rem; color: var(--text); background: #fff; outline: none; transition: border-color 0.2s;
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 0.88rem; color: var(--text); background: #fff; outline: none; transition: border-color 0.2s;
 }
 .form-control:focus { border-color: var(--gold); }
 
-.alert-banner {
-  padding: 11px 13px; border-radius: 10px; font-size: 0.82rem; margin-top: 10px;
-  display: flex; align-items: flex-start; gap: 9px; line-height: 1.4;
+/* CALENDÁRIO COMPACTO E MODERNO */
+.schedule-box {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
 }
-.alert-info { background: #E0F2FE; color: #075985; border-left: 4px solid var(--info); }
-.alert-warn { background: #FEF3C7; color: #92400E; border-left: 4px solid var(--warning); }
+.cal-wrap {
+  background: var(--soft); border-radius: 12px; padding: 12px; border: 1px solid var(--border);
+}
+.cal-head {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+}
+.cal-month { font-size: 0.88rem; font-weight: 700; color: var(--primary); }
+.cal-nav-btn {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 10px; font-size: 0.78rem; font-weight: 600; color: var(--text); cursor: pointer;
+}
+.cal-nav-btn:hover { border-color: var(--gold); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-wday { text-align: center; font-size: 0.68rem; font-weight: 600; color: var(--muted); padding-bottom: 4px; }
+.cal-day {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  min-height: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.cal-day:hover:not(.disabled) { border-color: var(--gold); background: #FFFDF8; }
+.cal-day.disabled { background: transparent; color: #C4B9B3; border-color: transparent; cursor: not-allowed; opacity: 0.55; }
+.cal-day.special { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+.cal-day.holiday { background: #E0F2FE; border-color: #BAE6FD; color: #075985; }
+.cal-day.selected { background: var(--gold) !important; border-color: var(--gold) !important; color: #fff !important; }
+
+/* HORÁRIOS DISPONÍVEIS */
+.slots-wrap { margin-top: 12px; }
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 7px; margin-top: 6px; }
+.slot-chip {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 9px; padding: 9px 11px;
+  font-size: 0.78rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s;
+}
+.slot-chip:hover { border-color: var(--gold-light); }
+.slot-chip.selected { border-color: var(--gold); background: var(--gold-soft); font-weight: 600; color: var(--primary); }
+.slot-chip input { width: 15px; height: 15px; accent-color: var(--gold); }
+.slot-chip.later-opt { grid-column: 1 / -1; background: var(--soft); border-style: dashed; }
+
+.alert-inline {
+  padding: 10px 12px; border-radius: 10px; font-size: 0.78rem; margin-top: 10px;
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.4;
+}
+.alert-info { background: #E0F2FE; color: #075985; }
+.alert-warn { background: #FEF3C7; color: #92400E; }
 
 .gate-notice {
-  text-align: center; padding: 34px 18px; background: var(--surface); border-radius: var(--radius);
-  border: 2px dashed var(--gold); color: var(--muted); margin-bottom: 14px;
+  text-align: center; padding: 28px 16px; background: var(--surface); border-radius: var(--radius);
+  border: 1.5px dashed var(--border); color: var(--muted); margin-bottom: 14px; font-size: 0.84rem;
 }
-.gate-notice i { font-size: 1.9rem; color: var(--gold); margin-bottom: 8px; display: block; }
 
-/* BUSCA */
-.search-bar-wrap { position: relative; margin-bottom: 12px; }
-.search-bar-wrap i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.9rem; }
-.search-bar-wrap input { padding-left: 36px; padding-right: 34px; }
+/* BUSCA & ACORDEÃO DE CATEGORIAS */
+.search-bar-wrap { position: relative; margin-bottom: 10px; }
+.search-bar-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.85rem; }
+.search-bar-wrap input { padding: 9px 32px 9px 34px; font-size: 0.84rem; }
 .search-clear-btn {
-  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-  background: var(--surface-soft); border: none; width: 24px; height: 24px; border-radius: 50%;
-  color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 0.8rem;
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  background: var(--soft); border: none; width: 22px; height: 22px; border-radius: 50%;
+  color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 0.75rem;
 }
 
-/* ACORDEÃO DE CATEGORIAS (LAYOUT LIMPO IGUAL AO ANTERIOR) */
-.cat-accordion-list { display: flex; flex-direction: column; gap: 8px; }
-.cat-block { border-radius: 12px; overflow: hidden; }
+.cat-accordion-list { display: flex; flex-direction: column; gap: 7px; }
 .cat-btn {
   width: 100%; background: var(--gold-grad); color: #fff; border: none;
-  padding: 13px 16px; border-radius: 12px; font-weight: 700; font-size: 0.94rem;
-  display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-  box-shadow: 0 2px 8px rgba(150, 97, 21, 0.16); transition: filter 0.15s; text-align: left;
+  padding: 11px 14px; border-radius: 10px; font-weight: 600; font-size: 0.88rem;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
 }
-.cat-btn:hover { filter: brightness(1.06); }
-.cat-btn-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.cat-btn:hover { filter: brightness(1.05); }
+.cat-btn-right { display: flex; align-items: center; gap: 8px; }
 .cat-count-pill {
-  background: rgba(255,255,255,0.28); color: #fff; min-width: 26px; height: 24px;
-  padding: 0 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+  background: rgba(255,255,255,0.25); color: #fff; min-width: 24px; height: 22px;
+  padding: 0 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
 }
-.cat-count-pill.has-items { background: #FFFFFF; color: var(--primary); }
-.cat-chevron { font-size: 0.8rem; opacity: 0.85; transition: transform 0.2s; }
+.cat-count-pill.has-items { background: #fff; color: var(--primary); }
+.cat-chevron { font-size: 0.75rem; opacity: 0.85; transition: transform 0.2s; }
 .cat-block.open .cat-chevron { transform: rotate(180deg); }
-
-.cat-panel {
-  display: none; padding: 10px 2px 4px 2px;
-}
+.cat-panel { display: none; padding: 8px 0 2px 0; }
 .cat-block.open .cat-panel { display: block; }
-.cat-inner-header {
-  background: var(--surface-soft); border-left: 4px solid var(--gold);
-  padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.86rem;
-  color: var(--primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
-}
 
-/* LISTA COMPACTA DE PRODUTOS POR LINHA */
-.prod-rows { display: flex; flex-direction: column; gap: 8px; }
+/* LINHAS DE PRODUTOS LEVES E DISCRETAS */
+.prod-rows { display: flex; flex-direction: column; gap: 6px; }
 .prod-row {
-  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
-  padding: 9px 11px; display: flex; align-items: center; gap: 11px; transition: all 0.15s;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 10px; display: flex; align-items: center; gap: 10px; transition: opacity 0.15s, border-color 0.15s;
 }
-.prod-row.selected { border-color: var(--gold); background: #FFFDF8; box-shadow: 0 2px 10px rgba(150,97,21,0.10); }
-.prod-row.is-esgotado { background: #FEF2F2; border-color: #FECACA; opacity: 0.88; }
+.prod-row.selected { border-color: var(--gold); background: #FFFDF9; }
+/* Esgotado: translúcido, limpo e objetivo */
+.prod-row.is-esgotado { opacity: 0.45; }
+.prod-row.is-prazo-locked { opacity: 0.60; }
 
 .prod-thumb {
-  width: 60px; height: 60px; border-radius: 9px; background: var(--surface-soft);
-  border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+  width: 50px; height: 50px; border-radius: 8px; background: var(--soft);
+  flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: zoom-in;
 }
-.prod-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.prod-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
 .prod-info { flex: 1; min-width: 0; }
-.prod-title { font-size: 0.88rem; font-weight: 700; color: var(--text); line-height: 1.3; }
-.prod-code { font-size: 0.73rem; color: var(--muted); margin-top: 1px; }
-.prod-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.prod-title { font-size: 0.82rem; font-weight: 500; color: var(--text); line-height: 1.28; }
+.prod-meta-line { font-size: 0.71rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.txt-esgotado { color: var(--danger); font-weight: 700; font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.txt-encomenda { color: var(--warning); font-weight: 600; font-size: 0.71rem; }
 
-.badge { display: inline-flex; align-items: center; gap: 3px; font-size: 0.67rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; }
-.badge-esgotado { background: #DC2626; color: #fff; text-transform: uppercase; }
-.badge-encomenda { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-.badge-prazo { background: #E0F2FE; color: #0369A1; }
-.badge-especial { background: #FCE7F3; color: #9D174D; }
-.badge-admin { background: #0F172A; color: #fff; }
-
-.qty-box { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.qty-box { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .qty-btn {
-  width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--gold-grad);
-  color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer;
+  width: 27px; height: 27px; border-radius: 50%; border: none; background: var(--gold-grad);
+  color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
 }
-.qty-btn:disabled { background: #D1D5DB; color: #6B7280; cursor: not-allowed; }
-.qty-val { min-width: 22px; text-align: center; font-weight: 800; font-size: 0.92rem; }
+.qty-btn:disabled { background: #E2DCD5; color: #9A8F8A; cursor: not-allowed; }
+.qty-val { min-width: 18px; text-align: center; font-weight: 700; font-size: 0.84rem; }
 
-/* BASES / EMBALAGENS */
-.bases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+/* EMBALAGENS / BASES — LEVES, MODERNAS E SEM PREÇOS */
+.bases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
 .base-card {
-  background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
-  overflow: hidden; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; position: relative;
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+  overflow: hidden; cursor: pointer; transition: all 0.18s; display: flex; flex-direction: column; position: relative;
 }
-.base-card:hover { border-color: var(--gold-light); transform: translateY(-2px); }
+.base-card:hover { border-color: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(62,39,35,0.07); }
 .base-card.selected { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
-.base-card.is-esgotado { border-color: #FECACA; background: #FEF2F2; cursor: not-allowed; opacity: 0.85; }
+.base-card.is-esgotado { opacity: 0.45; cursor: not-allowed; }
+.base-card.is-esgotado:hover { transform: none; box-shadow: none; }
+
 .base-imgs {
-  height: 115px; background: var(--surface-soft); display: flex; align-items: center; justify-content: center;
-  gap: 4px; padding: 6px; position: relative;
+  height: 112px; background: #FAF7F3; display: flex; align-items: center; justify-content: center;
+  gap: 4px; padding: 8px; position: relative;
 }
-.base-imgs img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.base-imgs img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
 .base-imgs.has-two img { width: 49%; }
 .base-check-mark {
-  position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
-  background: var(--gold); color: #fff; display: none; align-items: center; justify-content: center; font-size: 0.8rem;
+  position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--gold); color: #fff; display: none; align-items: center; justify-content: center; font-size: 0.72rem;
 }
 .base-card.selected .base-check-mark { display: flex; }
-.base-info { padding: 10px; flex: 1; }
+.base-zoom-btn {
+  position: absolute; bottom: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(255,255,255,0.9); border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center; font-size: 0.68rem; cursor: zoom-in;
+}
+.base-info { padding: 9px 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 
-/* BLOCO CORPORATIVO — TABELA PROGRESSIVA + PERSONALIZAÇÃO */
+/* BLOCO CORPORATIVO */
 .corp-pricing-box {
   background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
-  border: 2px solid #5EEAD4; border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+  border: 1.5px solid #5EEAD4; border-radius: var(--radius); padding: 15px; margin-bottom: 14px;
 }
 .price-table-wrap { overflow-x: auto; margin-top: 10px; }
-.price-table {
-  width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden;
-  border: 1px solid var(--border); font-size: 0.85rem;
-}
-.price-table th { background: #0F172A; color: #fff; padding: 9px 10px; text-align: left; font-size: 0.74rem; text-transform: uppercase; }
-.price-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.price-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); font-size: 0.82rem; }
+.price-table th { background: #0F172A; color: #fff; padding: 8px 10px; text-align: left; font-size: 0.72rem; text-transform: uppercase; }
+.price-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
 .price-table tr.tier-row { cursor: pointer; }
 .price-table tr.tier-row:hover { background: #F0FDFA; }
 .price-table tr.tier-row.active-tier { background: #CCFBF1; font-weight: 700; }
-.unit-strike { text-decoration: line-through; color: var(--muted); font-size: 0.76rem; margin-right: 4px; font-weight: 500; }
-.unit-final { color: var(--success); font-weight: 800; font-size: 0.96rem; }
-.save-pill { background: #DCFCE7; color: #166534; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.unit-strike { text-decoration: line-through; color: var(--muted); font-size: 0.74rem; margin-right: 4px; font-weight: 400; }
+.unit-final { color: var(--success); font-weight: 700; font-size: 0.92rem; }
+.save-pill { background: #DCFCE7; color: #166534; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 
 .corp-qty-bar {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-top: 12px;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px;
 }
-.kit-qty-control {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--surface-soft); border: 1.5px solid var(--gold); border-radius: 10px; padding: 4px 10px;
-}
-.kit-qty-input { width: 64px; text-align: center; border: none; background: transparent; font-size: 1.1rem; font-weight: 800; color: var(--primary); outline: none; }
+.kit-qty-control { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); border: 1.5px solid var(--gold); border-radius: 9px; padding: 4px 9px; }
+.kit-qty-input { width: 60px; text-align: center; border: none; background: transparent; font-size: 1rem; font-weight: 700; color: var(--primary); outline: none; }
 
-.personalize-box { background: #FFFBEB; border: 1.5px solid #FCD34D; border-radius: 12px; padding: 13px; margin-top: 12px; }
+.personalize-box { background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px; padding: 12px; margin-top: 10px; }
 .radio-choice {
-  display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px; background: #fff;
-  border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; margin-top: 8px; font-size: 0.84rem; font-weight: 600;
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: #fff;
+  border: 1px solid var(--border); border-radius: 9px; cursor: pointer; margin-top: 7px; font-size: 0.8rem; font-weight: 500;
 }
-.radio-choice.active { border-color: var(--gold); background: #FFFDF7; }
-.radio-choice input { margin-top: 3px; width: 16px; height: 16px; }
+.radio-choice.active { border-color: var(--gold); background: #FFFDF7; font-weight: 600; }
+.radio-choice input { margin-top: 2px; width: 15px; height: 15px; accent-color: var(--gold); }
 
-/* BARRA FIXA INFERIOR */
+/* BARRA INFERIOR */
 .sticky-checkout-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
-  border-top: 2px solid var(--gold); box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
-  padding: 10px 14px; z-index: 900;
+  position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px); border-top: 1.5px solid var(--border); box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  padding: 9px 14px; z-index: 900;
 }
-.sticky-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.sticky-total-price { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
-.sticky-meta { font-size: 0.75rem; color: var(--muted); }
-.sticky-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.sticky-inner { max-width: 880px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sticky-total-price { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+.sticky-meta { font-size: 0.72rem; color: var(--muted); }
+.sticky-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
 .btn {
-  padding: 10px 15px; border-radius: 10px; border: none; font-weight: 700; font-size: 0.85rem;
+  padding: 9px 14px; border-radius: 10px; border: none; font-weight: 600; font-size: 0.82rem;
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
 .btn-primary { background: var(--gold-grad); color: #fff; }
-.btn-secondary { background: var(--surface-soft); color: var(--primary); border: 1px solid var(--border); }
+.btn-secondary { background: var(--soft); color: var(--primary); border: 1px solid var(--border); }
 .btn-wpp { background: var(--wpp); color: #fff; }
-.btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; }
 
 /* MODAIS */
 .modal-overlay {
-  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6);
   z-index: 2000; justify-content: center; align-items: center; padding: 14px; overflow-y: auto;
 }
 .modal-overlay.open { display: flex; }
-.modal-card { background: #fff; border-radius: var(--radius); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 18px; }
-.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-.modal-close { background: var(--surface-soft); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
-.summary-line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
-.summary-line.total { border-bottom: none; font-size: 1.08rem; font-weight: 800; color: var(--primary); padding-top: 10px; }
+.modal-card { background: #fff; border-radius: var(--radius); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 18px 45px rgba(0,0,0,0.22); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.modal-close { background: var(--soft); border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.summary-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.84rem; }
+.summary-line.total { border-bottom: none; font-size: 1.04rem; font-weight: 700; color: var(--primary); padding-top: 9px; }
 
 .toast {
-  position: fixed; top: 16px; right: 16px; background: #0F172A; color: #fff;
-  padding: 11px 15px; border-radius: 10px; z-index: 3000; font-size: 0.84rem; font-weight: 600;
+  position: fixed; top: 14px; right: 14px; background: #0F172A; color: #fff;
+  padding: 10px 14px; border-radius: 10px; z-index: 3000; font-size: 0.8rem; font-weight: 600;
   box-shadow: 0 8px 25px rgba(0,0,0,0.25); display: none; max-width: 340px;
 }
 .toast.show { display: block; }
 
 @media (max-width: 640px) {
   .city-grid { grid-template-columns: 1fr; }
-  .steps-bar { grid-template-columns: repeat(2, 1fr); }
+  .slots-grid { grid-template-columns: 1fr; }
   .bases-grid { grid-template-columns: repeat(2, 1fr); }
   .sticky-inner { flex-direction: column; align-items: stretch; }
   .sticky-actions { width: 100%; }
   .sticky-actions .btn { flex: 1; }
-  .prod-thumb { width: 54px; height: 54px; }
+  .step-caption { font-size: 0.67rem; }
 }
 </style>
 </head>
@@ -303,44 +330,49 @@ body.modo-corp {
 <div class="toast" id="toast"></div>
 
 <div class="container">
-  <div class="gestor-mini-bar" id="gestorMiniBar">
-    <span><i class="fas fa-crown" style="color:#FBBF24;"></i> Modo Gestor ativo (preços/estoque visíveis só para você)</span>
-    <div style="display:flex;gap:8px;">
-      <a href="gestor.html" class="btn btn-sm btn-primary" style="text-decoration:none;"><i class="fas fa-cog"></i> Abrir Gestor</a>
-      <button class="btn btn-sm btn-secondary" onclick="switchModePreview()"><i class="fas fa-exchange-alt"></i> Alternar Modo</button>
-    </div>
-  </div>
-
-  <!-- CABEÇALHO -->
+  <!-- CABEÇALHO LIMPO + TUTORIAL DE PASSOS MINIMALISTA -->
   <header class="top-header">
     <div class="header-top-row">
       <div>
         <div class="brand-title">
           <span id="pageBrandTitle">🎁 Monte sua Cesta</span>
-          <span class="mode-badge" id="pageModeBadge">Varejo • Presentes</span>
+          <span class="mode-tag" id="pageModeBadge">Varejo</span>
         </div>
-        <p class="subtitle" id="pageSubtitle">1º escolha a cidade. 2º abra as categorias desejadas e escolha os itens. 3º escolha a embalagem.</p>
+        <p class="subtitle" id="pageSubtitle">Personalize seu presente em 4 passos simples.</p>
       </div>
       <div class="header-actions-right">
-        <a href="https://www.mundocarol.com.br/" class="btn-back-site"><i class="fas fa-home"></i> Site</a>
-        <button class="btn-back-site" onclick="clearSelectionConfirm()"><i class="fas fa-trash-alt"></i> Limpar</button>
+        <a href="https://www.mundocarol.com.br/" class="btn-top-link"><i class="fas fa-home"></i> Site</a>
+        <button class="btn-top-link" onclick="clearSelectionConfirm()"><i class="fas fa-trash-alt"></i> Limpar</button>
       </div>
     </div>
 
-    <div class="steps-bar">
-      <div class="step-pill active" id="st1"><span class="step-num">1</span><span>Cidade/Envio</span></div>
-      <div class="step-pill" id="st2"><span class="step-num">2</span><span>Itens do Kit</span></div>
-      <div class="step-pill" id="st3"><span class="step-num">3</span><span>Embalagem</span></div>
-      <div class="step-pill" id="st4"><span class="step-num">4</span><span id="st4Label">Finalizar</span></div>
+    <div class="steps-guide">
+      <div class="step-node active" id="st1">
+        <div class="step-circle">1</div>
+        <span class="step-caption">Cidade e<br>data</span>
+      </div>
+      <div class="step-node" id="st2">
+        <div class="step-circle">2</div>
+        <span class="step-caption">Itens do<br>kit</span>
+      </div>
+      <div class="step-node" id="st3">
+        <div class="step-circle">3</div>
+        <span class="step-caption">Escolher<br>embalagem</span>
+      </div>
+      <div class="step-node" id="st4">
+        <div class="step-circle">4</div>
+        <span class="step-caption" id="st4Label">Finalizar<br>pedido</span>
+      </div>
     </div>
   </header>
 
-  <!-- ETAPA 1: CIDADE -->
+  <!-- ETAPA 1: CIDADE + DATA + HORÁRIO -->
   <section class="card-box">
     <div class="section-heading">
-      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> 1. Onde será a entrega?</span>
-      <span style="font-size:0.8rem;font-weight:700;color:var(--gold);" id="shippingPreviewTag">Obrigatório para começar</span>
+      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> 1. Cidade, Data e Horário</span>
+      <span class="section-sub" id="shippingPreviewTag" style="color:var(--gold);font-weight:600;">Escolha o destino</span>
     </div>
+
     <div class="city-grid">
       <div>
         <label class="form-label" for="citySelect">Cidade ou Retirada na Loja *</label>
@@ -366,76 +398,86 @@ body.modo-corp {
       </div>
     </div>
 
-    <div id="outraCidadeAlert" class="alert-banner alert-info" style="display:none;">
+    <div id="outraCidadeAlert" class="alert-inline alert-info" style="display:none;">
       <i class="fas fa-shipping-fast" style="margin-top:2px;"></i>
-      <div>
-        <strong>Envio para Outra Cidade:</strong> Mostraremos apenas os itens liberados para transporte. Ao finalizar, sua seleção + CEP vão para o atendente calcular o frete no WhatsApp.
+      <div>Mostraremos apenas itens próprios para envio. Ao finalizar, seu pedido e CEP vão para o atendente calcular o frete no WhatsApp.</div>
+    </div>
+
+    <!-- CALENDÁRIO & HORÁRIOS (QUANDO BH/REGIÃO OU RETIRADA) -->
+    <div class="schedule-box" id="scheduleBox" style="display:none;">
+      <label class="form-label">Qual a data de entrega/retirada do seu kit? *</label>
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <button type="button" class="cal-nav-btn" onclick="moveCalMonth(-1)">◀ Anterior</button>
+          <span class="cal-month" id="calMonthTitle"></span>
+          <button type="button" class="cal-nav-btn" onclick="moveCalMonth(1)">Próximo ▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="slots-wrap" id="slotsWrap" style="display:none;">
+        <label class="form-label" id="slotsLabel">Escolha o horário para o dia selecionado *</label>
+        <div class="slots-grid" id="slotsGrid"></div>
       </div>
     </div>
 
-    <div id="prazoDynamicAlert" class="alert-banner alert-warn" style="display:none;">
+    <div id="prazoDynamicAlert" class="alert-inline alert-warn" style="display:none;">
       <i class="fas fa-clock" style="margin-top:2px;"></i>
       <div style="flex:1;">
         <div id="prazoDynamicText"></div>
-        <a id="prazoWppLink" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:5px;font-weight:700;color:#15803D;text-decoration:underline;">
-          <i class="fab fa-whatsapp"></i> Dúvida sobre prazo ou reposição? Falar com atendente no WhatsApp
+        <a id="prazoWppLink" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-weight:700;color:#15803D;text-decoration:underline;">
+          <i class="fab fa-whatsapp"></i> Dúvida sobre prazo? Chamar no WhatsApp
         </a>
       </div>
     </div>
   </section>
 
-  <!-- AVISO ANTES DE ESCOLHER CIDADE -->
-  <div class="gate-notice" id="cityGateNotice">
-    <i class="fas fa-arrow-up"></i>
-    <strong style="font-size:1rem;color:var(--primary);display:block;margin-bottom:4px;">Selecione a cidade acima para liberar o catálogo</strong>
-    <span style="font-size:0.84rem;">Mostramos somente os itens disponíveis para o seu destino, sem retrabalho.</span>
+  <!-- AVISO ANTES DE LIBERAR CATÁLOGO -->
+  <div class="gate-notice" id="gateNotice">
+    <i class="fas fa-calendar-check" style="font-size:1.5rem;color:var(--gold);margin-bottom:6px;display:block;"></i>
+    <span id="gateNoticeText">Selecione a <strong>cidade</strong>, a <strong>data</strong> e o <strong>horário</strong> acima para liberar os itens disponíveis.</span>
   </div>
 
-  <!-- WORKSPACE LIBERADO APÓS ESCOLHER CIDADE -->
+  <!-- WORKSPACE LIBERADO -->
   <div id="catalogWorkspace" style="display:none;">
 
     <!-- ETAPA 2: CATEGORIAS EM ACORDEÃO -->
     <section class="card-box">
       <div class="section-heading">
-        <span><i class="fas fa-gift" style="color:var(--gold);"></i> 2. Escolha os Itens por Categoria</span>
-        <span style="font-size:0.78rem;color:var(--muted);" id="minItemsHint">Mínimo de 2 itens</span>
+        <span><i class="fas fa-gift" style="color:var(--gold);"></i> 2. Itens do Kit</span>
+        <span class="section-sub" id="minItemsHint">Mínimo de 2 itens</span>
       </div>
 
       <div class="search-bar-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" id="searchInput" class="form-control" placeholder="Buscar produto rápido (nome ou código)..." oninput="onSearchInput()">
+        <input type="text" id="searchInput" class="form-control" placeholder="Buscar produto por nome ou código..." oninput="onSearchInput()">
         <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
       </div>
 
-      <div id="catalogLoading" style="text-align:center;padding:20px;color:var(--muted);">
-        <i class="fas fa-spinner fa-spin"></i> Carregando catálogo...
+      <div id="catalogLoading" style="text-align:center;padding:18px;color:var(--muted);">
+        <i class="fas fa-spinner fa-spin"></i> Carregando...
       </div>
 
-      <!-- Resultado quando há busca digitada -->
       <div id="searchResultsBox" style="display:none;"></div>
-
-      <!-- Lista de Categorias em Acordeão (fechadas por padrão, 1 aberta por vez) -->
       <div class="cat-accordion-list" id="catAccordionList"></div>
     </section>
 
     <!-- ETAPA 3: EMBALAGEM / BASE -->
     <section class="card-box">
       <div class="section-heading">
-        <span><i class="fas fa-box-open" style="color:var(--gold);"></i> 3. Escolha a Embalagem / Base</span>
-        <span style="font-size:0.78rem;color:var(--muted);" id="selectedBaseLabel">Nenhuma selecionada</span>
+        <span><i class="fas fa-box-open" style="color:var(--gold);"></i> 3. Embalagem / Base</span>
+        <span class="section-sub" id="selectedBaseLabel">Nenhuma selecionada</span>
       </div>
       <div class="bases-grid" id="basesGrid"></div>
     </section>
 
-    <!-- ETAPA 4 (EXCLUSIVA CORPORATIVO): PLANILHA DE DESCONTOS + QUANTIDADE + PERSONALIZAÇÃO -->
+    <!-- ETAPA 4 (CORPORATIVO): TABELA DE DESCONTOS + PERSONALIZAÇÃO -->
     <section class="corp-pricing-box" id="corpPricingSection" style="display:none;">
-      <div class="section-heading" style="margin-bottom:6px;">
-        <span><i class="fas fa-chart-line" style="color:var(--gold);"></i> 4. Simule a Quantidade &amp; Ganhe Descontos</span>
-        <span class="mode-badge" id="corpUnitBadge">Monte ao menos 1 item + embalagem</span>
+      <div class="section-heading" style="margin-bottom:4px;">
+        <span><i class="fas fa-chart-line" style="color:var(--gold);"></i> 4. Quantidade &amp; Descontos Progressivos</span>
+        <span class="mode-tag" id="corpUnitBadge">Monte 1 kit modelo acima</span>
       </div>
-      <p style="font-size:0.83rem;color:var(--muted);">
-        Veja quanto custa <strong>cada kit</strong> conforme a quantidade. Clique em qualquer linha abaixo para aplicar:
-      </p>
+      <p class="section-sub" style="margin-bottom:8px;">Clique em qualquer faixa abaixo para aplicar a quantidade com desconto:</p>
 
       <div class="price-table-wrap">
         <table class="price-table">
@@ -454,8 +496,8 @@ body.modo-corp {
 
       <div class="corp-qty-bar">
         <div>
-          <strong style="font-size:0.9rem;color:var(--primary);">Quantidade desejada de kits:</strong>
-          <div style="font-size:0.76rem;color:var(--muted);" id="corpMinNote">Mínimo: 5 kits</div>
+          <strong style="font-size:0.86rem;color:var(--primary);">Quantidade desejada de kits:</strong>
+          <div style="font-size:0.74rem;color:var(--muted);" id="corpMinNote">Mínimo: 5 kits</div>
         </div>
         <div class="kit-qty-control">
           <button class="qty-btn" type="button" onclick="changeCorpQty(-1)">-</button>
@@ -464,10 +506,10 @@ body.modo-corp {
         </div>
       </div>
 
-      <div id="corpStockWarning" class="alert-banner alert-warn" style="display:none;"></div>
+      <div id="corpStockWarning" class="alert-inline alert-warn" style="display:none;"></div>
 
       <div class="personalize-box">
-        <strong style="font-size:0.88rem;color:#92400E;"><i class="fas fa-paint-brush"></i> Personalização Corporativa (Logo, Cores, Tag ou Mensagem por Colaborador)</strong>
+        <strong style="font-size:0.84rem;color:#92400E;"><i class="fas fa-paint-brush"></i> Personalização Corporativa (Logo, Cores, Tag ou Mensagem por Colaborador)</strong>
         <label class="radio-choice active" id="lblPersNao">
           <input type="radio" name="corpPersonalizar" value="nao" checked onchange="togglePersonalize(false)">
           <span>Não preciso de personalização com logo/identidade — quero os kits no padrão selecionado.</span>
@@ -476,12 +518,9 @@ body.modo-corp {
           <input type="radio" name="corpPersonalizar" value="sim" onchange="togglePersonalize(true)">
           <span>Sim! Quero personalizar com logo da empresa, fita/tag especial ou textos personalizados (Orçamento pelo WhatsApp).</span>
         </label>
-        <div id="personalizeNotesWrap" style="display:none;margin-top:10px;">
-          <label class="form-label" for="personalizeNotes">Conte rapidamente como gostaria da personalização (opcional):</label>
-          <textarea id="personalizeNotes" class="form-control" rows="3" placeholder="Ex: Caixa com logo da empresa gravada, fita verde e cartão individual com o nome de cada colaborador..."></textarea>
-          <div style="font-size:0.75rem;color:#92400E;margin-top:4px;">
-            <i class="fas fa-info-circle"></i> Nossa equipe vai analisar sua ideia, calcular a personalização e enviar modelos para aprovação pelo WhatsApp!
-          </div>
+        <div id="personalizeNotesWrap" style="display:none;margin-top:8px;">
+          <label class="form-label" for="personalizeNotes">Conte como gostaria da personalização (opcional):</label>
+          <textarea id="personalizeNotes" class="form-control" rows="2" placeholder="Ex: Caixa com logo da empresa, fita azul e cartão com o nome de cada colaborador..."></textarea>
         </div>
       </div>
     </section>
@@ -493,7 +532,7 @@ body.modo-corp {
   <div class="sticky-inner">
     <div>
       <div class="sticky-total-price" id="stickyTotalText">R$ 0,00</div>
-      <div class="sticky-meta" id="stickyMetaText">Escolha a cidade para iniciar</div>
+      <div class="sticky-meta" id="stickyMetaText">Escolha cidade, data e horário</div>
     </div>
     <div class="sticky-actions" id="stickyActions"></div>
   </div>
@@ -503,7 +542,7 @@ body.modo-corp {
 <div class="modal-overlay" id="summaryModal">
   <div class="modal-card">
     <div class="modal-head">
-      <h3><i class="fas fa-receipt"></i> Resumo da Sua Seleção</h3>
+      <h3><i class="fas fa-receipt"></i> Resumo do Kit</h3>
       <button class="modal-close" onclick="closeModal('summaryModal')">&times;</button>
     </div>
     <div id="summaryModalBody"></div>
@@ -511,11 +550,23 @@ body.modo-corp {
   </div>
 </div>
 
+<!-- MODAL ROTA ENCERRADA (NOTIFICAÇÃO INTELIGENTE ANTES DE FINALIZAR) -->
+<div class="modal-overlay" id="routeClosedModal">
+  <div class="modal-card" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 style="color:var(--danger);font-size:1rem;"><i class="fas fa-clock"></i> Horário Encerrado</h3>
+      <button class="modal-close" onclick="closeModal('routeClosedModal')">&times;</button>
+    </div>
+    <p id="routeClosedMsg" style="font-size:0.88rem;line-height:1.45;margin-bottom:12px;"></p>
+    <div id="routeClosedOptions" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+</div>
+
 <!-- MODAL ZOOM IMAGEM -->
 <div class="modal-overlay" id="zoomModal" onclick="closeModal('zoomModal')">
-  <div class="modal-card" style="max-width:500px;text-align:center;" onclick="event.stopPropagation()">
+  <div class="modal-card" style="max-width:480px;text-align:center;" onclick="event.stopPropagation()">
     <div class="modal-head">
-      <h4 id="zoomTitle">Produto</h4>
+      <h4 id="zoomTitle" style="font-size:0.95rem;">Produto</h4>
       <button class="modal-close" onclick="closeModal('zoomModal')">&times;</button>
     </div>
     <div id="zoomBody" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>
@@ -523,10 +574,17 @@ body.modo-corp {
 </div>
 
 <script>
+// ==================== SUPABASES ====================
 const SB_URL = 'https://whjjiqaovwwrtkwfrxhi.supabase.co';
 const SB_KEY = 'sb_publishable_Bl1MrK7ALx_DhzjqOTs6xw_mlEWfuQd';
 const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
+// Supabase Operação (para checar se a loja encerrou os agendamentos de hoje em tempo real)
+const OP_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
+const OP_KEY = 'sb_publishable_dRtQpDoA5HPPPCpIEzpL5w_NEk3z-G_';
+const sbOp = window.supabase.createClient(OP_URL, OP_KEY);
+
+// ==================== REGRAS OFICIAIS (SINCRONIZADAS COM PEDIDO DE VENDA) ====================
 const SHIPPING_RATES = {
   'Belo Horizonte': [{ min: 1, max: 120.00, cost: 17.90 }, { min: 120.01, max: 179.89, cost: 14.90 }, { min: 179.90, max: 99999, cost: 0.00 }],
   'Betim': [{ min: 1, max: 120.00, cost: 69.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
@@ -541,31 +599,76 @@ const SHIPPING_RATES = {
   'Retirada na Loja - São Geraldo BH': [{ min: 0, max: 99999, cost: 0.00 }]
 };
 
+const HOLIDAYS = {
+  '2026-12-08': 'Feriado (Imaculada Conceição)', '2027-02-09': 'Feriado (Carnaval)',
+  '2027-03-26': 'Feriado (Sexta-feira Santa)', '2027-04-21': 'Feriado (Tiradentes)',
+  '2027-05-01': 'Feriado (Dia do Trabalho)', '2027-05-27': 'Feriado (Corpus Christi)',
+  '2027-08-15': 'Feriado (Assunção)', '2027-09-07': 'Feriado (Independência)',
+  '2027-10-12': 'Feriado (N. Sra. Aparecida)', '2027-11-02': 'Feriado (Finados)',
+  '2027-11-15': 'Feriado (República)', '2027-11-20': 'Feriado (Consciência Negra)',
+  '2027-12-08': 'Feriado (Imaculada Conceição)'
+};
+
+const SPECIAL_DATES_ROUTES = {
+  '2026-12-25': { desc: 'Natal', routes: [{ start: '09:00', end: '12:00', label: '09:00 às 12:00' }] },
+  '2027-01-01': { desc: 'Ano Novo', routes: [{ start: '09:00', end: '12:00', label: '09:00 às 12:00' }] },
+  '2027-06-12': { desc: 'Dia dos Namorados', routes: [
+    { start: '07:30', end: '11:30', label: '07:30 às 11:30' },
+    { start: '11:30', end: '15:30', label: '11:30 às 15:30' },
+    { start: '15:30', end: '19:00', label: '15:30 às 19:00' }
+  ]}
+};
+
+const ROUTE_TIMES = {
+  tuesdayToFriday: [
+    { start: '07:30', end: '10:30', label: '07:30 às 10:30' },
+    { start: '08:30', end: '11:00', label: '08:30 às 11:00' },
+    { start: '09:30', end: '12:00', label: '09:30 às 12:00' },
+    { start: '13:30', end: '15:30', label: '13:30 às 15:30' },
+    { start: '14:30', end: '16:30', label: '14:30 às 16:30' },
+    { start: '15:30', end: '17:30', label: '15:30 às 17:30' },
+    { start: '17:00', end: '19:00', label: '17:00 às 19:00' },
+    { start: '19:30', end: '21:30', label: '19:30 às 21:30 (+ R$ 29,90 noturna)', fee: 29.90, deliveryOnly: true, cutoffHour: 18, cutoffMinute: 0 }
+  ],
+  mondaySaturdayHoliday: [
+    { start: '09:00', end: '10:30', label: '09:00 às 10:30' },
+    { start: '10:30', end: '12:30', label: '10:30 às 12:30' },
+    { start: '12:00', end: '14:00', label: '12:00 às 14:00' },
+    { start: '13:00', end: '15:00', label: '13:00 às 15:00' }
+  ]
+};
+
+// ==================== ESTADO ====================
 const urlParams = new URLSearchParams(window.location.search);
-let currentMode = (urlParams.get('modo') === 'corporativo' || window.location.pathname.toLowerCase().includes('corporativo')) ? 'corporativo' : 'varejo';
+const currentMode = (urlParams.get('modo') === 'corporativo' || window.location.pathname.toLowerCase().includes('corporativo')) ? 'corporativo' : 'varejo';
 
 let allItems = [];
 let config = {
-  taxa_montagem_varejo: 34.90,
-  minimo_itens_varejo: 2,
-  corp_qtd_minima: 5,
+  taxa_montagem_varejo: 34.90, minimo_itens_varejo: 2, corp_qtd_minima: 5,
   corp_faixas_desconto: [{min:1,max:4,desconto:0},{min:5,max:9,desconto:5},{min:10,max:19,desconto:10},{min:20,max:99999,desconto:15}],
   corp_faixas_montagem: [{min:0,max:50,taxa:15.00},{min:50.01,max:100,taxa:18.00},{min:100.01,max:200,taxa:20.00},{min:200.01,max:999999,taxa:25.00}],
-  whatsapp_varejo: '5531983238087',
-  whatsapp_corporativo: '5531983238087',
+  datas_especiais: ['2026-12-25', '2027-01-01', '2027-06-12'],
+  whatsapp_varejo: '5531983238087', whatsapp_corporativo: '5531983238087',
   url_pedido_venda: 'https://mundocarol.github.io/pedidovenda/'
 };
 
+let lojaOfflineData = null;
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+
 let selectedCity = '';
 let selectedCep = '';
+let selectedDateStr = ''; // YYYY-MM-DD
+let selectedTimeSlot = ''; // '09:30-12:00' ou 'LATER'
+let selectedTimeFee = 0;
+
 let selectedProducts = {};
 let selectedBaseId = null;
 let corpKitQty = 5;
 let corpWantsPersonalize = false;
-let openCategory = null; // Começa tudo fechado, abre 1 categoria por vez
-let isGestorSession = false;
+let openCategory = null;
 
-const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="#F5EFE6"/><text x="40" y="44" font-size="10" text-anchor="middle" fill="#9E8B83" font-family="sans-serif">Sem foto</text></svg>`);
+const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="#F5F0EA"/><text x="40" y="44" font-size="10" text-anchor="middle" fill="#9E8B83" font-family="sans-serif">Sem foto</text></svg>`);
 
 function fmtBRL(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
 function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -573,30 +676,28 @@ function showToast(msg, ms = 3200) { const t = document.getElementById('toast');
 function openModal(id) { document.getElementById(id).classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-function goToGestor() { window.open('gestor.html', '_blank'); }
-document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'm') { e.preventDefault(); goToGestor(); } });
-document.addEventListener('touchstart', (e) => { if (e.touches.length === 3) goToGestor(); });
+function toYMD(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parseYMD(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function getDaysUntilDate(ds) {
+  if (!ds) return 9999;
+  const t = new Date(); t.setHours(0,0,0,0);
+  const d = parseYMD(ds); d.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
 
+// ==================== ATALHO SILENCIOSO CTRL+M -> GESTOR.HTML ====================
+function openGestorSecret() { window.open('gestor.html', '_blank'); }
+document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'm') { e.preventDefault(); openGestorSecret(); } });
+document.addEventListener('touchstart', (e) => { if (e.touches.length === 3) openGestorSecret(); });
+
+// ==================== INICIALIZAÇÃO ====================
 async function initApp() {
   applyModeUI();
-  const { data: { session } } = await sb.auth.getSession();
-  if (session && session.user) {
-    isGestorSession = true;
-    document.getElementById('gestorMiniBar').classList.add('show');
-  }
-  const [cfgRes, prodRes] = await Promise.all([
-    sb.from('mc_config').select('*').eq('id', 1).maybeSingle(),
-    sb.from('mc_produtos').select('*').order('ordem', { ascending: true }).order('id', { ascending: true })
-  ]);
-  if (cfgRes.data) config = { ...config, ...cfgRes.data };
-  if (prodRes.data) allItems = prodRes.data;
-  document.getElementById('catalogLoading').style.display = 'none';
-
+  await Promise.all([loadConfig(), loadProducts(), fetchLojaStatus()]);
   if (currentMode === 'corporativo') {
     corpKitQty = Number(config.corp_qtd_minima) || 5;
     document.getElementById('corpQtyInput').value = corpKitQty;
   }
-  applyModeUI();
   restoreLocalDraft();
   renderAll();
 }
@@ -605,34 +706,192 @@ function applyModeUI() {
   const isCorp = currentMode === 'corporativo';
   document.body.classList.toggle('modo-corp', isCorp);
   document.getElementById('pageBrandTitle').textContent = isCorp ? '🏢 Kits Corporativos' : '🎁 Monte sua Cesta';
-  document.getElementById('pageModeBadge').textContent = isCorp ? 'Corporativo • Empresas' : 'Varejo • Presentes';
+  document.getElementById('pageModeBadge').textContent = isCorp ? 'Corporativo' : 'Varejo';
   document.getElementById('pageSubtitle').textContent = isCorp
-    ? '1º escolha a cidade. 2º abra as categorias e monte 1 kit modelo. 3º veja a tabela de descontos e personalize!'
-    : '1º escolha a cidade. 2º clique nas categorias para montar os itens. 3º escolha a embalagem.';
-  document.getElementById('st4Label').textContent = isCorp ? 'Qtd & Desconto' : 'Finalizar';
-  document.getElementById('minItemsHint').textContent = isCorp ? 'Monte os itens de 1 kit modelo' : `Mínimo de ${config.minimo_itens_varejo} itens`;
+    ? 'Monte 1 kit modelo em poucos passos, veja a tabela de descontos e personalize para sua empresa.'
+    : 'Personalize seu presente em poucos passos de forma rápida e organizada.';
+  document.getElementById('st4Label').innerHTML = isCorp ? 'Qtd e<br>descontos' : 'Finalizar<br>pedido';
+  document.getElementById('minItemsHint').textContent = isCorp ? 'Monte os itens de 1 kit' : `Mínimo de ${config.minimo_itens_varejo} itens`;
   document.getElementById('corpPricingSection').style.display = isCorp ? 'block' : 'none';
 }
 
-function switchModePreview() {
-  currentMode = currentMode === 'varejo' ? 'corporativo' : 'varejo';
-  selectedProducts = {};
-  selectedBaseId = null;
-  openCategory = null;
-  if (currentMode === 'corporativo') {
-    corpKitQty = Number(config.corp_qtd_minima) || 5;
-    document.getElementById('corpQtyInput').value = corpKitQty;
+async function loadConfig() {
+  const { data } = await sb.from('mc_config').select('*').eq('id', 1).maybeSingle();
+  if (data) config = { ...config, ...data };
+}
+
+async function loadProducts() {
+  const { data } = await sb.from('mc_produtos').select('*').order('ordem', { ascending: true }).order('id', { ascending: true });
+  if (data) allItems = data;
+  document.getElementById('catalogLoading').style.display = 'none';
+}
+
+async function fetchLojaStatus() {
+  try {
+    const { data } = await sbOp.from('loja_status').select('offline_data').eq('id', 1).maybeSingle();
+    if (data) lojaOfflineData = data.offline_data || null;
+  } catch (e) {}
+}
+
+// ==================== CALENDÁRIO E HORÁRIOS ====================
+function isSpecialDateStr(ds) {
+  if (SPECIAL_DATES_ROUTES[ds]) return true;
+  if (Array.isArray(config.datas_especiais) && config.datas_especiais.includes(ds)) return true;
+  return false;
+}
+
+function getRoutesForDate(dateObj) {
+  const ds = toYMD(dateObj);
+  const dow = dateObj.getDay();
+  const isPickup = selectedCity === 'Retirada na Loja - São Geraldo BH';
+  let routes = [];
+  if (SPECIAL_DATES_ROUTES[ds]) routes = SPECIAL_DATES_ROUTES[ds].routes;
+  else if (dow === 0) routes = [];
+  else if (HOLIDAYS[ds] || dow === 1 || dow === 6) routes = ROUTE_TIMES.mondaySaturdayHoliday;
+  else routes = ROUTE_TIMES.tuesdayToFriday;
+
+  return routes.filter(r => !(isPickup && r.deliveryOnly));
+}
+
+function getRouteCutoffInfo(route, dateObj) {
+  const now = new Date();
+  const isToday = toYMD(dateObj) === toYMD(now);
+  if (!isToday) return { closed: false, cutoffStr: '' };
+  const currentMins = now.getHours() * 60 + now.getMinutes();
+
+  let cutoffMins;
+  if (route.cutoffHour !== undefined) {
+    cutoffMins = route.cutoffHour * 60 + (route.cutoffMinute || 0);
+  } else {
+    const [sh, sm] = route.start.split(':').map(Number);
+    cutoffMins = (sh * 60 + sm) - 30;
   }
-  applyModeUI();
+  const cH = String(Math.floor(cutoffMins / 60)).padStart(2, '0');
+  const cM = String(cutoffMins % 60).padStart(2, '0');
+  return { closed: currentMins >= cutoffMins, cutoffStr: `${cH}:${cM}` };
+}
+
+function isDayAvailable(dateObj) {
+  const ds = toYMD(dateObj);
+  const today = new Date(); today.setHours(0,0,0,0);
+  if (dateObj < today) return false;
+  if (lojaOfflineData && ds === lojaOfflineData) return false;
+  const routes = getRoutesForDate(dateObj);
+  if (routes.length === 0) return false;
+  return routes.some(r => !getRouteCutoffInfo(r, dateObj).closed);
+}
+
+function moveCalMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('calMonthTitle').textContent = `${months[calMonth]} ${calYear}`;
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  let html = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d => `<div class="cal-wday">${d}</div>`).join('');
+
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-day disabled"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(calYear, calMonth, d);
+    const ds = toYMD(dateObj);
+    const avail = isDayAvailable(dateObj);
+    const isSel = selectedDateStr === ds;
+    let cls = 'cal-day';
+    if (!avail) cls += ' disabled';
+    else if (isSpecialDateStr(ds)) cls += ' special';
+    else if (HOLIDAYS[ds]) cls += ' holiday';
+    if (isSel) cls += ' selected';
+    html += `<div class="${cls}" ${avail ? `onclick="selectDate('${ds}')"` : ''}>${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function selectDate(ds) {
+  selectedDateStr = ds;
+  selectedTimeSlot = '';
+  selectedTimeFee = 0;
+
+  // Se a nova data for especial, remove silenciosamente itens já selecionados que sejam bloqueados em data especial
+  if (isSpecialDateStr(ds)) {
+    Object.keys(selectedProducts).forEach(id => {
+      const it = allItems.find(x => String(x.id) === String(id));
+      if (it && it.bloqueado_data_especial) delete selectedProducts[id];
+    });
+    if (selectedBaseId) {
+      const b = allItems.find(x => String(x.id) === String(selectedBaseId));
+      if (b && b.bloqueado_data_especial) selectedBaseId = null;
+    }
+  }
+
+  // Se a nova data tiver menos dias que o prazo de algum item já selecionado, ajusta removendo os que não cabem
+  const daysLeft = getDaysUntilDate(ds);
+  let removedByPrazo = [];
+  Object.keys(selectedProducts).forEach(id => {
+    const it = allItems.find(x => String(x.id) === String(id));
+    if (it) {
+      const st = getItemStatus(it, selectedProducts[id]);
+      if (st.leadTime > daysLeft) {
+        removedByPrazo.push(it.descricao);
+        delete selectedProducts[id];
+      }
+    }
+  });
+  if (removedByPrazo.length > 0) {
+    showToast(`Removidos pois precisam de mais dias de preparo: ${removedByPrazo.join(', ')}`, 4500);
+  }
+
+  saveLocalDraft();
   renderAll();
 }
 
-function isCityReady() {
-  if (!selectedCity) return false;
-  if (selectedCity === 'outra') return selectedCep.replace(/\D/g, '').length === 8;
-  return true;
+function renderTimeSlots() {
+  const wrap = document.getElementById('slotsWrap');
+  const grid = document.getElementById('slotsGrid');
+  if (!selectedDateStr || selectedCity === 'outra') { wrap.style.display = 'none'; return; }
+
+  const dateObj = parseYMD(selectedDateStr);
+  const routes = getRoutesForDate(dateObj).filter(r => !getRouteCutoffInfo(r, dateObj).closed);
+  wrap.style.display = 'block';
+  document.getElementById('slotsLabel').textContent = `Horários disponíveis para ${dateObj.toLocaleDateString('pt-BR')} *`;
+
+  let html = routes.map(r => {
+    const val = `${r.start}-${r.end}`;
+    const isSel = selectedTimeSlot === val;
+    return `<label class="slot-chip ${isSel ? 'selected' : ''}" onclick="selectTimeSlot('${val}', ${r.fee || 0})">
+      <input type="radio" name="timeSlot" ${isSel ? 'checked' : ''}>
+      <span>${esc(r.label)}</span>
+    </label>`;
+  }).join('');
+
+  const isLater = selectedTimeSlot === 'LATER';
+  html += `<label class="slot-chip later-opt ${isLater ? 'selected' : ''}" onclick="selectTimeSlot('LATER', 0)">
+    <input type="radio" name="timeSlot" ${isLater ? 'checked' : ''}>
+    <span>Escolher horário depois (definir na etapa final)</span>
+  </label>`;
+  grid.innerHTML = html;
 }
 
+function selectTimeSlot(val, fee) {
+  selectedTimeSlot = val;
+  selectedTimeFee = Number(fee) || 0;
+  saveLocalDraft();
+  renderAll();
+}
+
+function isStep1Ready() {
+  if (!selectedCity) return false;
+  if (selectedCity === 'outra') return selectedCep.replace(/\D/g, '').length === 8;
+  return Boolean(selectedDateStr && selectedTimeSlot);
+}
+
+// ==================== CIDADE & CEP ====================
 function formatCep(inp) {
   let v = inp.value.replace(/\D/g, '').slice(0, 8);
   if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
@@ -647,29 +906,34 @@ function onCityChange() {
   const isOutra = selectedCity === 'outra';
   document.getElementById('cepWrap').style.display = isOutra ? 'block' : 'none';
   document.getElementById('outraCidadeAlert').style.display = isOutra ? 'flex' : 'none';
+  document.getElementById('scheduleBox').style.display = (selectedCity && !isOutra) ? 'block' : 'none';
 
   if (isOutra) {
-    let removed = [];
+    selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
     Object.keys(selectedProducts).forEach(id => {
       const it = allItems.find(x => String(x.id) === String(id));
-      if (it && it.bloqueado_outra_cidade && selectedProducts[id] > 0) {
-        removed.push(it.descricao);
-        delete selectedProducts[id];
-      }
+      if (it && it.bloqueado_outra_cidade) delete selectedProducts[id];
     });
     if (selectedBaseId) {
       const b = allItems.find(x => String(x.id) === String(selectedBaseId));
-      if (b && b.bloqueado_outra_cidade) { removed.push(b.descricao); selectedBaseId = null; }
+      if (b && b.bloqueado_outra_cidade) selectedBaseId = null;
     }
-    if (removed.length > 0) showToast(`Removidos (não vão p/ outra cidade): ${removed.join(', ')}`, 4500);
+  } else if (selectedCity === 'Retirada na Loja - São Geraldo BH' && selectedDateStr && selectedTimeSlot && selectedTimeSlot !== 'LATER') {
+    // Se escolheu rota noturna (exclusiva entrega) e mudou para Retirada, reseta horário
+    const routes = getRoutesForDate(parseYMD(selectedDateStr));
+    if (!routes.some(r => `${r.start}-${r.end}` === selectedTimeSlot)) selectedTimeSlot = '';
   }
+
   saveLocalDraft();
   renderAll();
 }
 
+// ==================== VISIBILIDADE, ESTOQUE & PRAZO ====================
 function isItemVisibleInMode(item) {
   if (item.oculto) return false;
   if (selectedCity === 'outra' && item.bloqueado_outra_cidade) return false;
+  // Data Especial: não mostra o produto (sem mensagens desnecessárias!)
+  if (selectedDateStr && isSpecialDateStr(selectedDateStr) && item.bloqueado_data_especial) return false;
   if (currentMode === 'corporativo') return item.exibir_corporativo !== false;
   return item.exibir_varejo !== false;
 }
@@ -686,19 +950,24 @@ function getItemStatus(item, qtyPerKit = 1, overrideMult = null) {
   if (needsRestock || (item.controlar_estoque && item.estoque_atual <= 0 && item.vender_sem_estoque)) {
     leadTime = (Number(item.prazo_reposicao) || 0) + (Number(item.prazo_montagem) || 0);
   }
+
+  const daysUntil = selectedCity === 'outra' ? 9999 : getDaysUntilDate(selectedDateStr);
+  const blockedByDateLead = selectedCity !== 'outra' && selectedDateStr && leadTime > daysUntil;
+
   return {
     hardOutOfStock,
     blockedByStock,
     needsRestock,
     leadTime,
+    blockedByDateLead,
     maxPerKit: (item.controlar_estoque && !item.vender_sem_estoque) ? Math.floor(item.estoque_atual / mult) : 9999
   };
 }
 
+// ==================== CÁLCULO ====================
 function calcKitForQuantity(qtyKits) {
   let itemsPerKitVal = 0, totalQtyPerKit = 0, maxLeadTime = 0;
   const leadDetails = [], selectedList = [], stockIssues = [];
-  let hasBlockedOtherCity = false, hasBlockedSpecialDate = false;
 
   Object.entries(selectedProducts).forEach(([idStr, qty]) => {
     if (qty <= 0) return;
@@ -713,8 +982,6 @@ function calcKitForQuantity(qtyKits) {
       if (st.leadTime > maxLeadTime) maxLeadTime = st.leadTime;
       leadDetails.push({ desc: item.descricao, days: st.leadTime, restock: st.needsRestock });
     }
-    if (item.bloqueado_outra_cidade) hasBlockedOtherCity = true;
-    if (item.bloqueado_data_especial) hasBlockedSpecialDate = true;
     selectedList.push({ item, qty });
   });
 
@@ -728,8 +995,6 @@ function calcKitForQuantity(qtyKits) {
       if (stB.leadTime > maxLeadTime) maxLeadTime = stB.leadTime;
       leadDetails.push({ desc: baseItem.descricao, days: stB.leadTime, restock: stB.needsRestock });
     }
-    if (baseItem.bloqueado_outra_cidade) hasBlockedOtherCity = true;
-    if (baseItem.bloqueado_data_especial) hasBlockedSpecialDate = true;
   }
 
   const rawKitValue = itemsPerKitVal + baseVal;
@@ -763,8 +1028,8 @@ function calcKitForQuantity(qtyKits) {
   return {
     qtyKits, selectedList, baseItem, totalQtyPerKit, itemsPerKitVal, baseVal, rawKitValue,
     montagemPerKit, descontoPct, kitBrutoComMontagem, kitFinalComDesconto,
-    totalProdutosFinal, shippingPreview, totalGeralComFrete: totalProdutosFinal + shippingPreview,
-    maxLeadTime, leadDetails, hasBlockedOtherCity, hasBlockedSpecialDate, stockIssues
+    totalProdutosFinal, shippingPreview, totalGeralComFrete: totalProdutosFinal + shippingPreview + selectedTimeFee,
+    maxLeadTime, leadDetails, stockIssues
   };
 }
 
@@ -772,13 +1037,25 @@ function getPricingSummary() {
   return calcKitForQuantity(currentMode === 'corporativo' ? corpKitQty : 1);
 }
 
-// ==================== RENDERIZAÇÃO EM ACORDEÃO ====================
+// ==================== RENDERIZAÇÃO ====================
 function renderAll() {
-  const ready = isCityReady();
-  document.getElementById('cityGateNotice').style.display = ready ? 'none' : 'block';
-  document.getElementById('catalogWorkspace').style.display = ready ? 'block' : 'none';
+  if (selectedCity && selectedCity !== 'outra') {
+    renderCalendar();
+    renderTimeSlots();
+  }
 
-  if (ready) {
+  const ready = isStep1Ready();
+  const gate = document.getElementById('gateNotice');
+  if (!ready) {
+    gate.style.display = 'block';
+    document.getElementById('catalogWorkspace').style.display = 'none';
+    if (!selectedCity) document.getElementById('gateNoticeText').innerHTML = 'Selecione a <strong>cidade</strong> acima para liberar o catálogo.';
+    else if (selectedCity === 'outra') document.getElementById('gateNoticeText').innerHTML = 'Informe o <strong>CEP completo</strong> acima para liberar os itens disponíveis.';
+    else if (!selectedDateStr) document.getElementById('gateNoticeText').innerHTML = 'Escolha o <strong>dia da entrega/retirada</strong> no calendário acima.';
+    else document.getElementById('gateNoticeText').innerHTML = 'Escolha um <strong>horário</strong> (ou marque "Escolher horário depois") para liberar os itens.';
+  } else {
+    gate.style.display = 'none';
+    document.getElementById('catalogWorkspace').style.display = 'block';
     renderCatalogOrSearch();
     renderBases();
     if (currentMode === 'corporativo') renderCorpPriceTable();
@@ -790,32 +1067,30 @@ function buildProductRowHtml(p) {
   const qty = selectedProducts[p.id] || 0;
   const st = getItemStatus(p, qty || 1);
   const stNext = getItemStatus(p, qty + 1);
-  const cannotAdd = st.hardOutOfStock || stNext.blockedByStock;
+  const cannotAdd = st.hardOutOfStock || stNext.blockedByStock || stNext.blockedByDateLead;
   const imgSrc = (p.imagem && p.imagem.startsWith('http')) ? p.imagem : PLACEHOLDER_IMG;
 
-  let badges = '';
-  if (st.hardOutOfStock) badges += `<span class="badge badge-esgotado">ESGOTADO</span>`;
-  if (p.bloqueado_data_especial) badges += `<span class="badge badge-especial">Indisponível em datas comemorativas</span>`;
-  if (!st.hardOutOfStock && p.controlar_estoque && p.estoque_atual <= 0 && p.vender_sem_estoque) {
-    badges += `<span class="badge badge-encomenda">⏳ Sob encomenda (+${st.leadTime} dias)</span>`;
-  } else if (!st.hardOutOfStock && Number(p.prazo_montagem) > 0) {
-    badges += `<span class="badge badge-prazo">⏱️ +${p.prazo_montagem} dia(s) prod.</span>`;
-  }
-  if (!st.hardOutOfStock && p.controlar_estoque && p.estoque_atual > 0 && p.estoque_atual <= 5) {
-    badges += `<span class="badge badge-encomenda">Restam ${p.estoque_atual} un.</span>`;
-  }
-  if (isGestorSession) {
-    badges += `<span class="badge badge-admin">${fmtBRL(p.preco_venda)}${p.controlar_estoque ? ' | Est: ' + p.estoque_atual : ''}</span>`;
+  let metaExtras = '';
+  if (st.hardOutOfStock) {
+    metaExtras = `<span class="txt-esgotado">ESGOTADO</span>`;
+  } else if (st.blockedByDateLead) {
+    metaExtras = `<span class="txt-encomenda">Requer ${st.leadTime} dia(s) — altere a data para escolher</span>`;
+  } else if (p.controlar_estoque && p.estoque_atual <= 0 && p.vender_sem_estoque) {
+    metaExtras = `<span class="txt-encomenda">Sob encomenda (+${st.leadTime}d)</span>`;
+  } else if (Number(p.prazo_montagem) > 0) {
+    metaExtras = `<span class="txt-encomenda">+${p.prazo_montagem}d produção</span>`;
   }
 
-  return `<div class="prod-row ${qty > 0 ? 'selected' : ''} ${st.hardOutOfStock ? 'is-esgotado' : ''}">
+  return `<div class="prod-row ${qty > 0 ? 'selected' : ''} ${st.hardOutOfStock ? 'is-esgotado' : ''} ${st.blockedByDateLead ? 'is-prazo-locked' : ''}">
     <div class="prod-thumb" onclick="openZoomModal(${p.id})">
       <img src="${esc(imgSrc)}" alt="${esc(p.descricao)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
     </div>
     <div class="prod-info">
       <div class="prod-title">${esc(p.descricao)}</div>
-      <div class="prod-code">(Cod${esc(p.codigo || 'S/C')})</div>
-      ${badges ? `<div class="prod-badges">${badges}</div>` : ''}
+      <div class="prod-meta-line">
+        <span>(Cod${esc(p.codigo || 'S/C')})</span>
+        ${metaExtras}
+      </div>
     </div>
     <div class="qty-box">
       <button type="button" class="qty-btn" onclick="changeProdQty(${p.id}, -1)" ${qty <= 0 ? 'disabled' : ''}>-</button>
@@ -848,8 +1123,8 @@ function renderCatalogOrSearch() {
     const matches = prods.filter(i => (i.descricao || '').toLowerCase().includes(query) || (i.codigo || '').toLowerCase().includes(query));
     matches.sort((a, b) => (getItemStatus(a,1).hardOutOfStock?1:0) - (getItemStatus(b,1).hardOutOfStock?1:0) || (a.ordem||0) - (b.ordem||0));
     searchBox.innerHTML = matches.length
-      ? `<div class="cat-inner-header"><span>Resultados para "${esc(query)}" (${matches.length})</span></div><div class="prod-rows">${matches.map(buildProductRowHtml).join('')}</div>`
-      : `<div style="text-align:center;padding:20px;color:var(--muted);">Nenhum produto encontrado para "${esc(query)}".</div>`;
+      ? `<div class="prod-rows">${matches.map(buildProductRowHtml).join('')}</div>`
+      : `<div style="text-align:center;padding:18px;color:var(--muted);">Nenhum produto encontrado.</div>`;
     return;
   }
 
@@ -875,11 +1150,6 @@ function renderCatalogOrSearch() {
     return a.localeCompare(b);
   });
 
-  if (sortedCats.length === 0) {
-    accList.innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);">Nenhum produto disponível para esta região.</div>';
-    return;
-  }
-
   accList.innerHTML = sortedCats.map(catRaw => {
     const cleanName = catRaw.replace(/^\(\d+\)\s*/, '');
     const data = catMap[catRaw];
@@ -888,8 +1158,8 @@ function renderCatalogOrSearch() {
       (getItemStatus(a, 1).hardOutOfStock ? 1 : 0) - (getItemStatus(b, 1).hardOutOfStock ? 1 : 0) ||
       (a.ordem || 0) - (b.ordem || 0)
     );
-
     const safeCatAttr = encodeURIComponent(catRaw);
+
     return `<div class="cat-block ${isOpen ? 'open' : ''}" id="catblk_${safeCatAttr}">
       <button type="button" class="cat-btn" onclick="toggleCatAccordion('${safeCatAttr}')">
         <span>${esc(cleanName)}</span>
@@ -899,13 +1169,7 @@ function renderCatalogOrSearch() {
         </span>
       </button>
       <div class="cat-panel">
-        <div class="cat-inner-header">
-          <span>${esc(cleanName)}</span>
-          <small style="color:var(--muted);">${itemsSorted.length} opções</small>
-        </div>
-        <div class="prod-rows">
-          ${isOpen ? itemsSorted.map(buildProductRowHtml).join('') : ''}
-        </div>
+        <div class="prod-rows">${isOpen ? itemsSorted.map(buildProductRowHtml).join('') : ''}</div>
       </div>
     </div>`;
   }).join('');
@@ -927,36 +1191,32 @@ function renderBases() {
   list.sort((a, b) => (getItemStatus(a, 1).hardOutOfStock ? 1 : 0) - (getItemStatus(b, 1).hardOutOfStock ? 1 : 0) || (a.ordem || 0) - (b.ordem || 0));
 
   if (list.length === 0) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--muted);">Nenhuma embalagem disponível para este destino.</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--muted);">Nenhuma embalagem disponível.</div>';
     return;
   }
 
   grid.innerHTML = list.map(b => {
     const isSel = String(selectedBaseId) === String(b.id);
     const st = getItemStatus(b, 1);
-    const disabled = st.hardOutOfStock || st.blockedByStock;
+    const disabled = st.hardOutOfStock || st.blockedByStock || st.blockedByDateLead;
     const img1 = (b.imagem && b.imagem.startsWith('http')) ? b.imagem : PLACEHOLDER_IMG;
     const img2 = (b.imagem2 && b.imagem2.startsWith('http')) ? b.imagem2 : '';
 
-    let badges = '';
-    if (st.hardOutOfStock) badges += `<span class="badge badge-esgotado">ESGOTADO</span>`;
-    if (!st.hardOutOfStock && b.controlar_estoque && b.estoque_atual <= 0 && b.vender_sem_estoque) {
-      badges += `<span class="badge badge-encomenda">⏳ +${st.leadTime} dias</span>`;
-    } else if (!st.hardOutOfStock && Number(b.prazo_montagem) > 0) {
-      badges += `<span class="badge badge-prazo">⏱️ +${b.prazo_montagem}d</span>`;
-    }
-    if (isGestorSession) badges += `<span class="badge badge-admin">${fmtBRL(b.preco_venda)}</span>`;
+    let statusLine = '';
+    if (st.hardOutOfStock) statusLine = `<div class="txt-esgotado" style="margin-top:3px;">ESGOTADO</div>`;
+    else if (st.blockedByDateLead) statusLine = `<div class="txt-encomenda" style="margin-top:3px;">Requer ${st.leadTime}d</div>`;
 
     return `<div class="base-card ${isSel ? 'selected' : ''} ${st.hardOutOfStock ? 'is-esgotado' : ''}" onclick="${disabled ? '' : `selectBase(${b.id})`}">
       <div class="base-imgs ${img2 ? 'has-two' : ''}">
         <span class="base-check-mark"><i class="fas fa-check"></i></span>
         <img src="${esc(img1)}" alt="${esc(b.descricao)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
         ${img2 ? `<img src="${esc(img2)}" alt="${esc(b.descricao)}" onerror="this.style.display='none'">` : ''}
+        <button type="button" class="base-zoom-btn" onclick="event.stopPropagation(); openZoomModal(${b.id})" title="Ampliar"><i class="fas fa-search-plus"></i></button>
       </div>
       <div class="base-info">
         <div class="prod-title">${esc(b.descricao)}</div>
-        <div class="prod-code">(Cod${esc(b.codigo || 'S/C')})</div>
-        ${badges ? `<div class="prod-badges">${badges}</div>` : ''}
+        <div class="prod-meta-line"><span>(Cod${esc(b.codigo || 'S/C')})</span></div>
+        ${statusLine}
       </div>
     </div>`;
   }).join('');
@@ -970,13 +1230,13 @@ function renderCorpPriceTable() {
   document.getElementById('corpMinNote').textContent = `Quantidade mínima: ${config.corp_qtd_minima} kits`;
   document.getElementById('corpUnitBadge').textContent = sCur.rawKitValue > 0
     ? `Kit base c/ montagem: ${fmtBRL(sCur.kitBrutoComMontagem)}`
-    : 'Monte os itens + embalagem acima para simular';
+    : 'Monte 1 kit modelo acima';
 
   const faixas = Array.isArray(config.corp_faixas_desconto) ? config.corp_faixas_desconto : [];
   const tbody = document.getElementById('corpPriceTableBody');
 
   if (sCur.rawKitValue <= 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px;">Selecione os itens e a embalagem acima para ver a tabela completa de preços com desconto!</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Selecione os itens e a embalagem acima para visualizar a tabela de descontos!</td></tr>`;
     document.getElementById('corpStockWarning').style.display = 'none';
     return;
   }
@@ -992,8 +1252,8 @@ function renderCorpPriceTable() {
     const totalExemplo = unitComDesc * exemploQtd;
 
     return `<tr class="tier-row ${isAct ? 'active-tier' : ''}" onclick="setCorpQty(${minQ})">
-      <td><strong>${label}</strong> ${isAct ? '<span style="font-size:0.72rem;color:var(--gold);">(Atual)</span>' : ''}</td>
-      <td>${f.desconto > 0 ? `<span class="save-pill">${f.desconto}% OFF</span>` : 'Tabela padrão'}</td>
+      <td><strong>${label}</strong></td>
+      <td>${f.desconto > 0 ? `<span class="save-pill">${f.desconto}% OFF</span>` : 'Padrão'}</td>
       <td>${f.desconto > 0 ? `<span class="unit-strike">${fmtBRL(unitOriginal)}</span>` : ''}<span class="unit-final">${fmtBRL(unitComDesc)}</span></td>
       <td>${economiaKit > 0 ? `<strong style="color:var(--success);">-${fmtBRL(economiaKit)}/kit</strong>` : '—'}</td>
       <td><strong>${fmtBRL(totalExemplo)}</strong> <small style="color:var(--muted);">(${exemploQtd}x)</small></td>
@@ -1003,7 +1263,7 @@ function renderCorpPriceTable() {
   const stockWarn = document.getElementById('corpStockWarning');
   if (sCur.stockIssues.length > 0) {
     stockWarn.style.display = 'flex';
-    stockWarn.innerHTML = `<i class="fas fa-exclamation-triangle"></i><div><strong>Atenção ao estoque para ${corpKitQty} kits:</strong><br>${sCur.stockIssues.map(esc).join('<br>')}</div>`;
+    stockWarn.innerHTML = `<i class="fas fa-exclamation-triangle"></i><div><strong>Estoque insuficiente para ${corpKitQty} kits:</strong><br>${sCur.stockIssues.map(esc).join('<br>')}</div>`;
   } else {
     stockWarn.style.display = 'none';
   }
@@ -1025,7 +1285,8 @@ function changeProdQty(id, delta) {
 
   if (delta > 0) {
     const st = getItemStatus(item, next);
-    if (st.hardOutOfStock) { showToast('Este item está esgotado.'); return; }
+    if (st.hardOutOfStock) { showToast('Item esgotado.'); return; }
+    if (st.blockedByDateLead) { showToast(`Este item precisa de ${st.leadTime} dia(s). Escolha uma data mais à frente.`); return; }
     if (st.blockedByStock) { showToast(`Estoque disponível: apenas ${st.maxPerKit} por kit.`); return; }
   }
   if (next === 0) delete selectedProducts[id];
@@ -1041,7 +1302,7 @@ function selectBase(id) {
   const item = allItems.find(x => String(x.id) === String(id));
   if (!item) return;
   const st = getItemStatus(item, 1);
-  if (st.hardOutOfStock || st.blockedByStock) { showToast('Esta embalagem está indisponível.'); return; }
+  if (st.hardOutOfStock || st.blockedByStock || st.blockedByDateLead) { showToast('Embalagem indisponível para esta data/quantidade.'); return; }
   selectedBaseId = (String(selectedBaseId) === String(id)) ? null : id;
   saveLocalDraft();
   renderBases();
@@ -1064,27 +1325,27 @@ function setCorpQty(val) {
 }
 
 function updateTotalsAndBar() {
-  const ready = isCityReady();
+  const ready = isStep1Ready();
   const s = getPricingSummary();
 
-  document.getElementById('st1').className = 'step-pill ' + (ready ? 'done' : 'active');
+  document.getElementById('st1').className = 'step-node ' + (ready ? 'done' : 'active');
   const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
-  document.getElementById('st2').className = 'step-pill ' + (ready && s.totalQtyPerKit >= minI ? 'done' : (ready ? 'active' : ''));
-  document.getElementById('st3').className = 'step-pill ' + (ready && s.baseItem ? 'done' : (ready && s.totalQtyPerKit >= minI ? 'active' : ''));
-  document.getElementById('st4').className = 'step-pill ' + (ready && s.totalQtyPerKit >= minI && s.baseItem ? 'active' : '');
+  document.getElementById('st2').className = 'step-node ' + (ready && s.totalQtyPerKit >= minI ? 'done' : (ready ? 'active' : ''));
+  document.getElementById('st3').className = 'step-node ' + (ready && s.baseItem ? 'done' : (ready && s.totalQtyPerKit >= minI ? 'active' : ''));
+  document.getElementById('st4').className = 'step-node ' + (ready && s.totalQtyPerKit >= minI && s.baseItem ? 'active' : '');
 
   const shipTag = document.getElementById('shippingPreviewTag');
-  if (!selectedCity) shipTag.textContent = 'Obrigatório para começar';
-  else if (selectedCity === 'outra') shipTag.textContent = selectedCep.replace(/\D/g,'').length === 8 ? `CEP ${selectedCep} (Frete no WhatsApp)` : 'Informe o CEP';
+  if (!selectedCity) shipTag.textContent = 'Escolha o destino';
+  else if (selectedCity === 'outra') shipTag.textContent = selectedCep.replace(/\D/g,'').length === 8 ? `CEP ${selectedCep}` : 'Informe o CEP';
   else if (selectedCity === 'Retirada na Loja - São Geraldo BH') shipTag.textContent = 'Retirada Grátis';
-  else shipTag.textContent = s.totalProdutosFinal > 0 ? (s.shippingPreview === 0 ? '🎉 Frete Grátis!' : `Prévia frete: ${fmtBRL(s.shippingPreview)}`) : 'Monte para simular frete';
+  else shipTag.textContent = s.totalProdutosFinal > 0 ? (s.shippingPreview === 0 ? 'Frete Grátis!' : `Frete: ${fmtBRL(s.shippingPreview)}`) : selectedCity;
 
   const prazoBox = document.getElementById('prazoDynamicAlert');
   if (ready && s.maxLeadTime > 0) {
     const dPrev = new Date(); dPrev.setDate(dPrev.getDate() + s.maxLeadTime);
-    const txt = s.leadDetails.map(d => `${d.desc} (+${d.days}d${d.restock ? ' reposição+prod.' : ''})`).join('; ');
+    const txt = s.leadDetails.map(d => `${d.desc} (+${d.days}d)`).join('; ');
     document.getElementById('prazoDynamicText').innerHTML =
-      `<strong>Prazo mínimo deste kit: ${s.maxLeadTime} dia(s)</strong> (disponível a partir de <strong>${dPrev.toLocaleDateString('pt-BR')}</strong>).<br><small>Motivo: ${esc(txt)}</small>`;
+      `<strong>Prazo mínimo deste kit: ${s.maxLeadTime} dia(s)</strong> (a partir de ${dPrev.toLocaleDateString('pt-BR')}).<br><small>${esc(txt)}</small>`;
     const wppNum = currentMode === 'corporativo' ? config.whatsapp_corporativo : config.whatsapp_varejo;
     document.getElementById('prazoWppLink').href = `https://wa.me/${wppNum}?text=${encodeURIComponent(`Olá! Estou montando um kit e apareceu prazo mínimo de ${s.maxLeadTime} dia(s) (${txt}). Tenho uma dúvida.`)}`;
     prazoBox.style.display = 'flex';
@@ -1098,22 +1359,21 @@ function updateTotalsAndBar() {
 
   if (!ready) {
     totalEl.textContent = 'R$ 0,00';
-    metaEl.textContent = 'Escolha a cidade acima para liberar os produtos';
+    metaEl.textContent = 'Escolha cidade, data e horário acima';
     actEl.innerHTML = '';
     return;
   }
 
   if (selectedCity === 'outra') totalEl.textContent = fmtBRL(s.totalProdutosFinal) + ' + frete';
-  else if (s.shippingPreview > 0) totalEl.textContent = `${fmtBRL(s.totalGeralComFrete)} (c/ frete)`;
+  else if (s.shippingPreview > 0 || selectedTimeFee > 0) totalEl.textContent = `${fmtBRL(s.totalGeralComFrete)} (c/ entrega)`;
   else totalEl.textContent = fmtBRL(s.totalProdutosFinal);
 
   const meta = [];
   if (currentMode === 'corporativo') meta.push(`${corpKitQty} kits`);
-  meta.push(`${s.totalQtyPerKit} ${s.totalQtyPerKit === 1 ? 'item/kit' : 'itens'}`);
+  meta.push(`${s.totalQtyPerKit} ${s.totalQtyPerKit === 1 ? 'item' : 'itens'}`);
   if (s.baseItem) meta.push('Embalagem OK');
-  if (s.montagemPerKit > 0) meta.push(`Montagem ${fmtBRL(s.montagemPerKit)}/kit`);
   if (s.descontoPct > 0) meta.push(`${s.descontoPct}% OFF`);
-  if (s.maxLeadTime > 0) meta.push(`Prazo ${s.maxLeadTime}d`);
+  if (selectedDateStr) meta.push(parseYMD(selectedDateStr).toLocaleDateString('pt-BR'));
   metaEl.textContent = meta.join(' • ');
 
   if (selectedCity === 'outra') {
@@ -1124,31 +1384,89 @@ function updateTotalsAndBar() {
     if (corpWantsPersonalize) {
       actEl.innerHTML = `
         <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
-        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Orçamento c/ Personalização no WhatsApp</button>`;
+        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Orçamento c/ Personalização</button>`;
     } else {
       actEl.innerHTML = `
         <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
         <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Analisar Cotação</button>
-        <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-check-circle"></i> Fechar Pedido</button>`;
+        <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
     }
   } else {
     actEl.innerHTML = `
-      <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Ver Resumo</button>
+      <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
       <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-arrow-right"></i> Continuar Pedido</button>`;
   }
 }
 
-function validateOrderReady() {
+// ==================== VALIDAÇÃO DE HORÁRIO EM TEMPO REAL ANTES DE FINALIZAR ====================
+async function validateBeforeProceed(action) {
   const s = getPricingSummary();
   const errs = [];
-  if (!isCityReady()) errs.push('Informe a cidade (e o CEP se for Outra Cidade).');
+  if (!isStep1Ready()) errs.push('Informe a cidade, data e horário.');
   const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
   if (s.totalQtyPerKit < minI) errs.push(`Selecione pelo menos ${minI} ${minI === 1 ? 'item' : 'itens'} para o kit.`);
-  if (!s.baseItem) errs.push('Selecione uma Embalagem / Base.');
+  if (!s.baseItem) errs.push('Selecione uma Embalagem / Base na etapa 3.');
   if (currentMode === 'corporativo' && s.stockIssues.length > 0) {
-    errs.push('Quantidade escolhida excede o estoque disponível:\n• ' + s.stockIssues.join('\n• '));
+    errs.push('Quantidade excede o estoque disponível:\n• ' + s.stockIssues.join('\n• '));
   }
-  return { valid: errs.length === 0, errs, summary: s };
+  if (errs.length > 0) { alert('Para continuar:\n\n' + errs.join('\n')); return null; }
+
+  // Verifica se o horário escolhido ainda está disponível no momento de finalizar!
+  if (action === 'pedido_venda' && selectedCity !== 'outra' && selectedDateStr) {
+    await fetchLojaStatus();
+    if (lojaOfflineData && selectedDateStr === lojaOfflineData) {
+      alert('Os agendamentos para a data selecionada acabaram de ser encerrados. Por favor, escolha outro dia no calendário.');
+      selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
+      renderAll();
+      return null;
+    }
+
+    if (selectedTimeSlot && selectedTimeSlot !== 'LATER') {
+      const dateObj = parseYMD(selectedDateStr);
+      const allRoutes = getRoutesForDate(dateObj);
+      const chosen = allRoutes.find(r => `${r.start}-${r.end}` === selectedTimeSlot);
+      if (chosen) {
+        const check = getRouteCutoffInfo(chosen, dateObj);
+        if (check.closed) {
+          showRouteClosedModal(chosen, check.cutoffStr, dateObj, allRoutes);
+          return null;
+        }
+      }
+    }
+  }
+  return s;
+}
+
+function showRouteClosedModal(closedRoute, cutoffStr, dateObj, allRoutes) {
+  const openRoutes = allRoutes.filter(r => !getRouteCutoffInfo(r, dateObj).closed);
+  document.getElementById('routeClosedMsg').innerHTML =
+    `A rota de <strong>${closedRoute.start} às ${closedRoute.end}</strong> se encerrou às <strong>${cutoffStr} horas</strong>.<br>Escolha outra rota abaixo para agendar sua entrega:`;
+
+  let optsHtml = openRoutes.map(r => {
+    const val = `${r.start}-${r.end}`;
+    return `<button type="button" class="btn btn-primary" style="justify-content:flex-start;" onclick="pickNewSlotAndProceed('${val}', ${r.fee || 0})">
+      <i class="fas fa-clock"></i> ${esc(r.label)}
+    </button>`;
+  }).join('');
+
+  optsHtml += `<button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="pickNewSlotAndProceed('LATER', 0)">
+    <i class="fas fa-calendar-alt"></i> Escolher horário depois (na etapa final)
+  </button>`;
+
+  if (openRoutes.length === 0) {
+    optsHtml += `<button type="button" class="btn btn-wpp" onclick="closeModal('routeClosedModal'); selectedDateStr=''; selectedTimeSlot=''; renderAll(); window.scrollTo({top:0,behavior:'smooth'});">
+      <i class="fas fa-calendar"></i> Trocar o dia no calendário
+    </button>`;
+  }
+
+  document.getElementById('routeClosedOptions').innerHTML = optsHtml;
+  openModal('routeClosedModal');
+}
+
+function pickNewSlotAndProceed(val, fee) {
+  selectTimeSlot(val, fee);
+  closeModal('routeClosedModal');
+  proceedOrder('pedido_venda');
 }
 
 function openSummaryModal() {
@@ -1158,11 +1476,12 @@ function openSummaryModal() {
   s.selectedList.forEach(({ item, qty }) => {
     html += `<div class="summary-line"><span>${qty * s.qtyKits}x ${esc(item.descricao)} <small style="color:var(--muted);">(${esc(item.codigo || '')})</small></span><span></span></div>`;
   });
-  if (s.montagemPerKit > 0) html += `<div class="summary-line"><span>Decoração e Montagem (${s.qtyKits}x ${fmtBRL(s.montagemPerKit)})</span><span>${fmtBRL(s.montagemPerKit * s.qtyKits)}</span></div>`;
-  if (s.descontoPct > 0) html += `<div class="summary-line" style="color:var(--success);"><span>Desconto Progressivo (${s.descontoPct}%)</span><span>- ${fmtBRL((s.kitBrutoComMontagem - s.kitFinalComDesconto) * s.qtyKits)}</span></div>`;
-  html += `<div class="summary-line"><span>Entrega</span><span>${esc(selectedCity)}${selectedCep ? ' (' + esc(selectedCep) + ')' : ''}</span></div>`;
-  if (selectedCity !== 'outra') html += `<div class="summary-line"><span>Prévia de Frete</span><span>${s.shippingPreview === 0 ? 'Grátis / Retirada' : fmtBRL(s.shippingPreview)}</span></div>`;
-  if (s.maxLeadTime > 0) html += `<div class="summary-line" style="color:var(--warning);"><span>Prazo mínimo necessário</span><span>${s.maxLeadTime} dia(s)</span></div>`;
+  if (s.montagemPerKit > 0) html += `<div class="summary-line"><span>Decoração e Montagem</span><span>${fmtBRL(s.montagemPerKit * s.qtyKits)}</span></div>`;
+  if (s.descontoPct > 0) html += `<div class="summary-line" style="color:var(--success);"><span>Desconto (${s.descontoPct}%)</span><span>- ${fmtBRL((s.kitBrutoComMontagem - s.kitFinalComDesconto) * s.qtyKits)}</span></div>`;
+  html += `<div class="summary-line"><span>Destino</span><span>${esc(selectedCity)}${selectedCep ? ' (' + esc(selectedCep) + ')' : ''}</span></div>`;
+  if (selectedDateStr) html += `<div class="summary-line"><span>Data / Horário</span><span>${parseYMD(selectedDateStr).toLocaleDateString('pt-BR')} • ${selectedTimeSlot === 'LATER' ? 'Escolher depois' : esc(selectedTimeSlot.replace('-', ' às '))}</span></div>`;
+  if (selectedCity !== 'outra') html += `<div class="summary-line"><span>Prévia Frete</span><span>${s.shippingPreview === 0 ? 'Grátis / Retirada' : fmtBRL(s.shippingPreview)}</span></div>`;
+  if (selectedTimeFee > 0) html += `<div class="summary-line"><span>Taxa Horário Noturno</span><span>${fmtBRL(selectedTimeFee)}</span></div>`;
   html += `<div class="summary-line total"><span>Total Estimado</span><span>${selectedCity === 'outra' ? fmtBRL(s.totalProdutosFinal) + ' + frete' : fmtBRL(s.totalGeralComFrete)}</span></div>`;
   document.getElementById('summaryModalBody').innerHTML = html;
 
@@ -1170,7 +1489,7 @@ function openSummaryModal() {
   if (selectedCity === 'outra') {
     footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_frete')"><i class="fab fa-whatsapp"></i> Calcular Frete no WhatsApp</button>`;
   } else if (currentMode === 'corporativo') {
-    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Enviar p/ WhatsApp</button>`;
+    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> WhatsApp</button>`;
     if (!corpWantsPersonalize) footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
   } else {
     footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-arrow-right"></i> Continuar Pedido</button>`;
@@ -1179,10 +1498,9 @@ function openSummaryModal() {
   openModal('summaryModal');
 }
 
-function proceedOrder(action) {
-  const check = validateOrderReady();
-  if (!check.valid) { alert('Para continuar:\n\n' + check.errs.join('\n')); return; }
-  const s = check.summary;
+async function proceedOrder(action) {
+  const s = await validateBeforeProceed(action);
+  if (!s) return;
 
   if (action === 'whatsapp_frete' || action === 'whatsapp_cotacao') {
     const wpp = currentMode === 'corporativo' ? config.whatsapp_corporativo : config.whatsapp_varejo;
@@ -1194,42 +1512,41 @@ function proceedOrder(action) {
     msg += `*Modalidade:* ${currentMode === 'corporativo' ? `Corporativo (${s.qtyKits} kits)` : 'Varejo'}\n`;
     msg += `*Cidade:* ${selectedCity === 'outra' ? 'Outra Cidade' : selectedCity}\n`;
     if (selectedCep) msg += `*CEP:* ${selectedCep}\n`;
+    if (selectedDateStr) msg += `*Data:* ${parseYMD(selectedDateStr).toLocaleDateString('pt-BR')} (${selectedTimeSlot === 'LATER' ? 'horário a definir' : selectedTimeSlot.replace('-', ' às ')})\n`;
     if (s.maxLeadTime > 0) msg += `*Prazo mínimo produção/reposição:* ${s.maxLeadTime} dia(s)\n`;
     msg += `\n*COMPOSIÇÃO DO KIT (${s.qtyKits}x):*\n`;
     if (s.baseItem) msg += `• Embalagem/Base: ${s.baseItem.descricao} (Cod ${s.baseItem.codigo})\n`;
     s.selectedList.forEach(({ item, qty }) => { msg += `• ${qty}x ${item.descricao} (Cod ${item.codigo})\n`; });
     if (s.montagemPerKit > 0) msg += `• Montagem padrão: ${fmtBRL(s.montagemPerKit)}/kit\n`;
     if (s.descontoPct > 0) msg += `• Desconto Progressivo: ${s.descontoPct}% OFF\n`;
-    msg += `\n*Valor Estimado dos Kits (sem personalização extra):* ${fmtBRL(s.totalProdutosFinal)}\n`;
+    msg += `\n*Valor Estimado dos Kits:* ${fmtBRL(s.totalProdutosFinal)}\n`;
     if (currentMode === 'corporativo' && corpWantsPersonalize) {
       const notes = document.getElementById('personalizeNotes').value.trim();
       msg += `\n*🎨 PERSONALIZAÇÃO COM LOGO/EMPRESA:* SIM\n`;
-      if (notes) msg += `*Detalhes desejados:* ${notes}\n`;
-      msg += `_Aguardo análise da personalização e envio dos modelos para aprovação!_\n`;
+      if (notes) msg += `*Detalhes:* ${notes}\n`;
+      msg += `_Aguardo cálculo da personalização e modelos para aprovação!_\n`;
     }
     if (selectedCity === 'outra') msg += `*Frete:* A calcular pelo CEP ${selectedCep}\n`;
-    else msg += `*Prévia Frete (${selectedCity}):* ${s.shippingPreview === 0 ? 'Grátis' : fmtBRL(s.shippingPreview)}\n`;
+    else msg += `*Prévia Frete:* ${s.shippingPreview === 0 ? 'Grátis' : fmtBRL(s.shippingPreview)}\n`;
 
     window.open(`https://wa.me/${wpp}?text=${encodeURIComponent(msg)}`, '_blank');
     return;
   }
 
+  // REDIRECIONA PARA O PEDIDO DE VENDA (1º Base, depois Produtos, depois Montagem)
   const factor = 1 - (s.descontoPct / 100);
   const pEntries = [], estEntries = [];
 
   if (s.baseItem) {
-    const unitB = Number((Number(s.baseItem.preco_venda) * factor).toFixed(2));
-    pEntries.push({ q: s.qtyKits, c: s.baseItem.codigo || 'BASE', n: s.baseItem.descricao, p: unitB });
+    pEntries.push({ q: s.qtyKits, c: s.baseItem.codigo || 'BASE', n: s.baseItem.descricao, p: Number((Number(s.baseItem.preco_venda) * factor).toFixed(2)) });
     if (s.baseItem.controlar_estoque) estEntries.push(`${s.baseItem.id}:${s.qtyKits}`);
   }
   s.selectedList.forEach(({ item, qty }) => {
-    const unitP = Number((Number(item.preco_venda) * factor).toFixed(2));
-    pEntries.push({ q: qty * s.qtyKits, c: item.codigo || 'ITEM', n: item.descricao, p: unitP });
+    pEntries.push({ q: qty * s.qtyKits, c: item.codigo || 'ITEM', n: item.descricao, p: Number((Number(item.preco_venda) * factor).toFixed(2)) });
     if (item.controlar_estoque) estEntries.push(`${item.id}:${qty * s.qtyKits}`);
   });
   if (s.montagemPerKit > 0) {
-    const unitM = Number((s.montagemPerKit * factor).toFixed(2));
-    pEntries.push({ q: s.qtyKits, c: '300', n: 'Decoração e Mão de Obra', p: unitM });
+    pEntries.push({ q: s.qtyKits, c: '300', n: 'Decoração e Mão de Obra', p: Number((s.montagemPerKit * factor).toFixed(2)) });
   }
 
   const sumSent = pEntries.reduce((acc, it) => acc + (it.q * it.p), 0);
@@ -1239,19 +1556,19 @@ function proceedOrder(action) {
   }
 
   const pParam = pEntries.map(it => `${it.q}|${encodeURIComponent(it.c)}|${encodeURIComponent(it.n)}|${it.p.toFixed(2)}`).join('-');
-  const uniqueId = `mc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
   const qs = new URLSearchParams();
   qs.set('p', pParam);
-  qs.set('id', uniqueId);
+  qs.set('id', `mc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
   qs.set('v', currentMode === 'corporativo' ? 'Site Corporativo' : 'Monte sua Cesta');
   qs.set('a', '0');
   qs.set('oc', '0');
   qs.set('mc', '1');
   if (s.maxLeadTime > 0) qs.set('pm', String(s.maxLeadTime));
   if (estEntries.length > 0) qs.set('est', estEntries.join(','));
-  if (s.hasBlockedSpecialDate) qs.set('bde', '1');
   if (currentMode === 'corporativo') { qs.set('corp', '1'); qs.set('kits', String(s.qtyKits)); }
   if (selectedCity && selectedCity !== 'outra') qs.set('ct', selectedCity);
+  if (selectedDateStr) qs.set('dt', selectedDateStr);
+  if (selectedTimeSlot && selectedTimeSlot !== 'LATER') qs.set('hr', selectedTimeSlot);
 
   window.location.href = `${config.url_pedido_venda}?${qs.toString()}`;
 }
@@ -1260,30 +1577,47 @@ function openZoomModal(id) {
   const item = allItems.find(x => String(x.id) === String(id));
   if (!item) return;
   document.getElementById('zoomTitle').textContent = item.descricao;
-  let imgs = `<img src="${esc(item.imagem || PLACEHOLDER_IMG)}" style="max-width:100%;max-height:360px;border-radius:10px;" onerror="this.src='${PLACEHOLDER_IMG}'">`;
-  if (item.imagem2) imgs += `<img src="${esc(item.imagem2)}" style="max-width:100%;max-height:360px;border-radius:10px;" onerror="this.style.display='none'">`;
+  let imgs = `<img src="${esc(item.imagem || PLACEHOLDER_IMG)}" style="max-width:100%;max-height:340px;border-radius:10px;" onerror="this.src='${PLACEHOLDER_IMG}'">`;
+  if (item.imagem2) imgs += `<img src="${esc(item.imagem2)}" style="max-width:100%;max-height:340px;border-radius:10px;" onerror="this.style.display='none'">`;
   document.getElementById('zoomBody').innerHTML = imgs;
   openModal('zoomModal');
 }
 
 function saveLocalDraft() {
-  localStorage.setItem(`mc_draft_${currentMode}`, JSON.stringify({
-    city: selectedCity, cep: selectedCep, products: selectedProducts, baseId: selectedBaseId, corpQty: corpKitQty
+  localStorage.setItem(`mc_draft_v2_${currentMode}`, JSON.stringify({
+    city: selectedCity, cep: selectedCep, date: selectedDateStr, slot: selectedTimeSlot, fee: selectedTimeFee,
+    products: selectedProducts, baseId: selectedBaseId, corpQty: corpKitQty
   }));
 }
 
 function restoreLocalDraft() {
   try {
-    const raw = localStorage.getItem(`mc_draft_${currentMode}`);
+    const raw = localStorage.getItem(`mc_draft_v2_${currentMode}`);
     if (!raw) return;
     const d = JSON.parse(raw);
     if (d.city) {
       selectedCity = d.city;
       document.getElementById('citySelect').value = d.city;
-      document.getElementById('cepWrap').style.display = d.city === 'outra' ? 'block' : 'none';
-      document.getElementById('outraCidadeAlert').style.display = d.city === 'outra' ? 'flex' : 'none';
+      const isOutra = d.city === 'outra';
+      document.getElementById('cepWrap').style.display = isOutra ? 'block' : 'none';
+      document.getElementById('outraCidadeAlert').style.display = isOutra ? 'flex' : 'none';
+      document.getElementById('scheduleBox').style.display = !isOutra ? 'block' : 'none';
     }
     if (d.cep) { selectedCep = d.cep; document.getElementById('cepInput').value = d.cep; }
+    if (d.date && isDayAvailable(parseYMD(d.date))) {
+      selectedDateStr = d.date;
+      if (d.slot) {
+        if (d.slot === 'LATER') selectedTimeSlot = 'LATER';
+        else {
+          const dateObj = parseYMD(d.date);
+          const found = getRoutesForDate(dateObj).find(r => `${r.start}-${r.end}` === d.slot);
+          if (found && !getRouteCutoffInfo(found, dateObj).closed) {
+            selectedTimeSlot = d.slot;
+            selectedTimeFee = Number(d.fee) || 0;
+          }
+        }
+      }
+    }
     if (d.products) selectedProducts = d.products;
     if (d.baseId) selectedBaseId = d.baseId;
     if (d.corpQty && currentMode === 'corporativo') {
@@ -1295,12 +1629,14 @@ function restoreLocalDraft() {
 
 function clearSelectionConfirm() {
   if (!confirm('Limpar toda a sua seleção?')) return;
-  selectedCity = ''; selectedCep = ''; selectedProducts = {}; selectedBaseId = null; openCategory = null;
+  selectedCity = ''; selectedCep = ''; selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
+  selectedProducts = {}; selectedBaseId = null; openCategory = null;
   document.getElementById('citySelect').value = '';
   document.getElementById('cepInput').value = '';
   document.getElementById('cepWrap').style.display = 'none';
   document.getElementById('outraCidadeAlert').style.display = 'none';
-  localStorage.removeItem(`mc_draft_${currentMode}`);
+  document.getElementById('scheduleBox').style.display = 'none';
+  localStorage.removeItem(`mc_draft_v2_${currentMode}`);
   renderAll();
 }
 
