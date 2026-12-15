@@ -386,10 +386,13 @@ body { background: var(--bg); color: var(--text); line-height: 1.4; font-size: 1
     <!-- ABA 4: MOVIMENTAÇÕES DE ESTOQUE -->
     <div class="tab-pane" id="tab-estoqueLog">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3>Histórico de Baixas e Estornos Automáticos</h3>
-          <button class="btn btn-sm btn-secondary" onclick="loadMovimentacoes()"><i class="fas fa-sync"></i> Atualizar</button>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+       <h3>Histórico de Pedidos, Itens &amp; Estoque</h3>
+       <div style="display:flex;gap:8px;align-items:center;flex:1;max-width:420px;">
+         <input type="text" id="movSearch" class="form-control" placeholder="🔍 Buscar por Nº pedido, cliente ou item..." oninput="renderMovimentacoes()">
+         <button class="btn btn-sm btn-secondary" onclick="loadMovimentacoes()"><i class="fas fa-sync"></i> Atualizar</button>
+       </div>
+     </div>
         <div style="overflow-x:auto;">
           <table class="inline-table" style="min-width:760px;">
             <thead><tr><th>Pedido Nº</th><th>Status</th><th>Itens Movimentados</th><th>Data Baixa</th><th>Data Estorno</th><th>Ação</th></tr></thead>
@@ -1417,25 +1420,53 @@ function gerarLinkPedidoVenda() {
 }
 
 // ==================== MOVIMENTAÇÕES DE ESTOQUE ====================
+let allMovData = [];
 async function loadMovimentacoes() {
-  const { data, error } = await sb.from('mc_movimentacoes_estoque').select('*').order('created_at', { ascending: false }).limit(100);
-  const tbody = document.getElementById('movTableBody');
-  if (error) { tbody.innerHTML = `<tr><td colspan="6">Erro: ${esc(error.message)}</td></tr>`; return; }
-  if (!data || data.length === 0) { tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Nenhuma movimentação ainda.</td></tr>'; return; }
+  const { data, error } = await sb.from('mc_movimentacoes_estoque').select('*').order('created_at', { ascending: false }).limit(200);
+  if (error) {
+    document.getElementById('movTableBody').innerHTML = `<tr><td colspan="6">Erro: ${esc(error.message)}</td></tr>`;
+    return;
+  }
+  allMovData = data || [];
+  renderMovimentacoes();
+}
 
-  tbody.innerHTML = data.map(m => {
-    const itensTxt = (m.itens_json || []).map(x => {
+function renderMovimentacoes() {
+  const q = (document.getElementById('movSearch')?.value || '').trim().toLowerCase();
+  const tbody = document.getElementById('movTableBody');
+  const filtered = allMovData.filter(m => {
+    if (!q) return true;
+    const hay = `${m.numero_pedido} ${m.cliente_nome || ''} ${m.resumo_itens || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Nenhum registro encontrado.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(m => {
+    const itensResumo = (m.resumo_itens || '').trim();
+    const itensEst = (m.itens_json || []).map(x => {
       const p = allItems.find(a => a.id === Number(x.produto_id));
       return `${x.quantidade}x ${p ? p.descricao : 'ID ' + x.produto_id}`;
     }).join('<br>');
+
+    const colItens = itensResumo
+      ? `<div style="font-size:0.78rem;white-space:pre-line;">${esc(itensResumo)}</div>`
+      : (itensEst || '-');
+
     const isBaixado = m.status === 'baixado';
     return `<tr>
-      <td><strong>#${esc(m.numero_pedido)}</strong></td>
+      <td>
+        <strong>#${esc(m.numero_pedido)}</strong>
+        ${m.cliente_nome ? `<br><small style="color:var(--muted);">${esc(m.cliente_nome)}</small>` : ''}
+      </td>
       <td><span class="tag ${isBaixado ? 'tag-blue' : 'tag-amber'}">${m.status.toUpperCase()}</span></td>
-      <td>${itensTxt || '-'}</td>
+      <td>${colItens}</td>
       <td>${new Date(m.created_at).toLocaleString('pt-BR')}</td>
       <td>${m.estornado_em ? new Date(m.estornado_em).toLocaleString('pt-BR') : '—'}</td>
-      <td>${isBaixado ? `<button class="btn btn-sm btn-warning" onclick="manualEstorno('${esc(m.numero_pedido)}')">↩️ Estornar</button>` : '—'}</td>
+      <td>${isBaixado && (m.itens_json||[]).length > 0 ? `<button class="btn btn-sm btn-warning" onclick="manualEstorno('${esc(m.numero_pedido)}')">↩️ Estornar</button>` : '—'}</td>
     </tr>`;
   }).join('');
 }
