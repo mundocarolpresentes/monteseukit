@@ -29,7 +29,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
-body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 96px; -webkit-tap-highlight-color: transparent; font-size: 13.5px; }
+body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 148px; -webkit-tap-highlight-color: transparent; font-size: 13.5px; }
 body.modo-corp {
   --gold: #0F766E;
   --gold-light: #14B8A6;
@@ -40,45 +40,24 @@ body.modo-corp {
 
 .container { max-width: 860px; margin: 0 auto; padding: 10px; }
 
-/* CABEÇALHO LIMPO + TUTORIAL */
+/* CABEÇALHO LIMPO (TÍTULO + SITE NA MESMA LINHA) */
 .top-header {
-  background: var(--surface); border-radius: var(--radius); padding: 14px 16px;
+  background: var(--surface); border-radius: var(--radius); padding: 13px 15px;
   box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;
 }
-.header-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.brand-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.header-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.brand-title { font-size: 1.08rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 7px; min-width: 0; }
 .mode-tag {
-  font-size: 0.66rem; font-weight: 600; text-transform: uppercase; padding: 2px 8px;
+  font-size: 0.64rem; font-weight: 600; text-transform: uppercase; padding: 2px 7px;
   border-radius: 999px; background: var(--gold-soft); color: var(--gold); letter-spacing: 0.4px;
 }
-.subtitle { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
-.header-actions-right { display: flex; align-items: center; gap: 6px; }
+.subtitle { color: var(--muted); font-size: 0.76rem; margin-top: 3px; }
 .btn-top-link {
-  background: transparent; border: 1px solid var(--border); color: var(--muted);
-  padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 600;
-  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  background: var(--soft); border: 1px solid var(--border); color: var(--primary);
+  padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
 }
-.btn-top-link:hover { background: var(--soft); color: var(--primary); }
-
-.steps-guide {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  position: relative; margin-top: 14px; padding-top: 2px;
-}
-.steps-guide::before {
-  content: ''; position: absolute; top: 12px; left: 12%; right: 12%; height: 1.5px;
-  background: var(--border); z-index: 1;
-}
-.step-node { flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 3px; }
-.step-circle {
-  width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 4px;
-  background: var(--surface); border: 1.5px solid var(--border); color: var(--muted);
-  font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
-}
-.step-node.active .step-circle { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 0 0 4px var(--gold-soft); }
-.step-node.done .step-circle { background: var(--success); border-color: var(--success); color: #fff; }
-.step-caption { font-size: 0.69rem; color: var(--muted); font-weight: 500; line-height: 1.2; display: block; }
-.step-node.active .step-caption { color: var(--primary); font-weight: 600; }
-.step-node.done .step-caption { color: var(--success); font-weight: 600; }
+.btn-top-link:hover { background: var(--border); }
 
 /* CARDS */
 .card-box {
@@ -264,15 +243,48 @@ body.modo-corp {
 .radio-choice.active { border-color: var(--gold); background: #FFFDF7; font-weight: 600; }
 .radio-choice input { margin-top: 2px; width: 14px; height: 14px; accent-color: var(--gold); }
 
-/* BARRA INFERIOR */
+/* BARRA INFERIOR FIXA COM PROGRESSO 5 PASSOS + LIXEIRA */
 .sticky-checkout-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.97);
+  position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.98);
   backdrop-filter: blur(8px); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
-  padding: 8px 12px; z-index: 900;
+  padding: 7px 12px 9px 12px; z-index: 900;
 }
-.sticky-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sticky-total-price { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
-.sticky-meta { font-size: 0.7rem; color: var(--muted); }
+.sticky-wrap { max-width: 860px; margin: 0 auto; }
+
+.bottom-progress-row {
+  display: flex; align-items: center; gap: 10px;
+  padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--border);
+}
+.steps-guide {
+  flex: 1; display: flex; justify-content: space-between; align-items: flex-start; position: relative;
+}
+.steps-guide::before {
+  content: ''; position: absolute; top: 9px; left: 10%; right: 10%; height: 1.5px;
+  background: var(--border); z-index: 1;
+}
+.step-node { flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 2px; }
+.step-circle {
+  width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 2px;
+  background: var(--surface); border: 1.5px solid var(--border); color: var(--muted);
+  font-size: 0.62rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.step-node.active .step-circle { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 0 0 3px var(--gold-soft); }
+.step-node.done .step-circle { background: var(--success); border-color: var(--success); color: #fff; }
+.step-caption { font-size: 0.6rem; color: var(--muted); font-weight: 500; line-height: 1.1; display: block; white-space: nowrap; }
+.step-node.active .step-caption { color: var(--primary); font-weight: 700; }
+.step-node.done .step-caption { color: var(--success); font-weight: 600; }
+
+.btn-trash-clear {
+  background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger);
+  width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0;
+  transition: all 0.15s;
+}
+.btn-trash-clear:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.sticky-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sticky-total-price { font-size: 1.06rem; font-weight: 700; color: var(--primary); }
+.sticky-meta { font-size: 0.69rem; color: var(--muted); }
 .sticky-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
 .btn {
@@ -281,6 +293,7 @@ body.modo-corp {
 }
 .btn-primary { background: var(--gold-grad); color: #fff; }
 .btn-secondary { background: var(--soft); color: var(--primary); border: 1px solid var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
 .btn-wpp { background: var(--wpp); color: #fff; }
 
 /* MODAIS */
@@ -309,7 +322,7 @@ body.modo-corp {
   .sticky-inner { flex-direction: column; align-items: stretch; }
   .sticky-actions { width: 100%; }
   .sticky-actions .btn { flex: 1; }
-  .step-caption { font-size: 0.65rem; }
+  .step-caption { font-size: 0.56rem; }
 }
 </style>
 </head>
@@ -318,39 +331,16 @@ body.modo-corp {
 <div class="toast" id="toast"></div>
 
 <div class="container">
+  <!-- CABEÇALHO LIMPO: TÍTULO + BOTÃO SITE NA MESMA LINHA -->
   <header class="top-header">
     <div class="header-top-row">
-      <div>
-        <div class="brand-title">
-          <span id="pageBrandTitle">🎁 Monte sua Cesta</span>
-          <span class="mode-tag" id="pageModeBadge">Varejo</span>
-        </div>
-        <p class="subtitle" id="pageSubtitle">Personalize seu presente em poucos passos.</p>
+      <div class="brand-title">
+        <span id="pageBrandTitle">🎁 Monte sua Cesta</span>
+        <span class="mode-tag" id="pageModeBadge" style="display:none;">Corporativo</span>
       </div>
-      <div class="header-actions-right">
-        <a href="https://www.mundocarol.com.br/" class="btn-top-link"><i class="fas fa-home"></i> Site</a>
-        <button class="btn-top-link" onclick="clearSelectionConfirm()"><i class="fas fa-trash-alt"></i> Limpar</button>
-      </div>
+      <a href="https://www.mundocarol.com.br/" class="btn-top-link"><i class="fas fa-home"></i> Site</a>
     </div>
-
-    <div class="steps-guide">
-      <div class="step-node active" id="st1">
-        <div class="step-circle">1</div>
-        <span class="step-caption">Cidade e<br>data</span>
-      </div>
-      <div class="step-node" id="st2">
-        <div class="step-circle">2</div>
-        <span class="step-caption">Itens do<br>kit</span>
-      </div>
-      <div class="step-node" id="st3">
-        <div class="step-circle">3</div>
-        <span class="step-caption">Escolher<br>embalagem</span>
-      </div>
-      <div class="step-node" id="st4">
-        <div class="step-circle">4</div>
-        <span class="step-caption" id="st4Label">Finalizar<br>pedido</span>
-      </div>
-    </div>
+    <p class="subtitle" id="pageSubtitle">Personalize seu presente em poucos passos.</p>
   </header>
 
   <section class="card-box" id="step1Card">
@@ -496,14 +486,61 @@ body.modo-corp {
   </div>
 </div>
 
-<!-- BARRA FIXA INFERIOR -->
+<!-- BARRA FIXA INFERIOR: 5 PASSOS + LIXEIRA + TOTAL + BOTÕES -->
 <div class="sticky-checkout-bar">
-  <div class="sticky-inner">
-    <div>
-      <div class="sticky-total-price" id="stickyTotalText">Kit: R$ 0,00</div>
-      <div class="sticky-meta" id="stickyMetaText">Escolha cidade, data e horário</div>
+  <div class="sticky-wrap">
+    <div class="bottom-progress-row">
+      <div class="steps-guide">
+        <div class="step-node active" id="st1">
+          <div class="step-circle">1</div>
+          <span class="step-caption">Cidade/Data</span>
+        </div>
+        <div class="step-node" id="st2">
+          <div class="step-circle">2</div>
+          <span class="step-caption">Itens</span>
+        </div>
+        <div class="step-node" id="st3">
+          <div class="step-circle">3</div>
+          <span class="step-caption">Base</span>
+        </div>
+        <div class="step-node" id="st4">
+          <div class="step-circle">4</div>
+          <span class="step-caption" id="st4Label">Resumo</span>
+        </div>
+        <div class="step-node" id="st5">
+          <div class="step-circle">5</div>
+          <span class="step-caption">Agendamento</span>
+        </div>
+      </div>
+      <button type="button" class="btn-trash-clear" onclick="openModal('clearConfirmModal')" title="Limpar todo o pedido">
+        <i class="fas fa-trash-alt"></i>
+      </button>
     </div>
-    <div class="sticky-actions" id="stickyActions"></div>
+
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-total-price" id="stickyTotalText">Kit: R$ 0,00</div>
+        <div class="sticky-meta" id="stickyMetaText">Escolha cidade, data e horário</div>
+      </div>
+      <div class="sticky-actions" id="stickyActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAÇÃO DA LIXEIRA -->
+<div class="modal-overlay" id="clearConfirmModal">
+  <div class="modal-card" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 style="color:var(--danger);font-size:0.98rem;"><i class="fas fa-trash-alt"></i> Limpar todo o pedido?</h3>
+      <button class="modal-close" onclick="closeModal('clearConfirmModal')">&times;</button>
+    </div>
+    <p style="font-size:0.86rem;line-height:1.48;margin-bottom:16px;color:var(--text);">
+      Ao confirmar, <strong>todas as suas seleções serão apagadas</strong> (itens escolhidos, embalagem, cidade e data/horário) e você começará a montagem novamente do zero.
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('clearConfirmModal')">Cancelar</button>
+      <button type="button" class="btn btn-danger" onclick="executeClearAll()"><i class="fas fa-check"></i> Sim, limpar tudo</button>
+    </div>
   </div>
 </div>
 
@@ -694,11 +731,11 @@ function applyModeUI() {
   const isCorp = currentMode === 'corporativo';
   document.body.classList.toggle('modo-corp', isCorp);
   document.getElementById('pageBrandTitle').textContent = isCorp ? '🏢 Kits Corporativos' : '🎁 Monte sua Cesta';
-  document.getElementById('pageModeBadge').textContent = isCorp ? 'Corporativo' : 'Varejo';
+  document.getElementById('pageModeBadge').style.display = isCorp ? 'inline-block' : 'none';
   document.getElementById('pageSubtitle').textContent = isCorp
     ? 'Monte seu kit modelo em poucos passos e veja os descontos por quantidade.'
-    : 'Monte seu presente em 4 passos simples e rápidos.';
-  document.getElementById('st4Label').innerHTML = isCorp ? 'Qtd e<br>desconto' : 'Finalizar<br>pedido';
+    : 'Monte seu presente em poucos passos simples e rápidos.';
+  document.getElementById('st4Label').textContent = isCorp ? 'Qtd/Desc' : 'Conferir';
   document.getElementById('minItemsHint').textContent = isCorp ? 'Monte os itens de 1 kit' : `Mínimo de ${config.minimo_itens_varejo} itens`;
   document.getElementById('corpPricingSection').style.display = isCorp ? 'block' : 'none';
 }
@@ -1377,11 +1414,18 @@ function updateTotalsAndBar() {
   const ready = isStep1Ready();
   const s = getPricingSummary();
 
-  document.getElementById('st1').className = 'step-node ' + (ready ? 'done' : 'active');
+  // Atualiza os 5 passos da barra de progresso inferior
   const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
-  document.getElementById('st2').className = 'step-node ' + (ready && s.totalQtyPerKit >= minI ? 'done' : (ready ? 'active' : ''));
-  document.getElementById('st3').className = 'step-node ' + (ready && s.baseItem ? 'done' : (ready && s.totalQtyPerKit >= minI ? 'active' : ''));
-  document.getElementById('st4').className = 'step-node ' + (ready && s.totalQtyPerKit >= minI && s.baseItem ? 'active' : '');
+  const step1Ok = ready;
+  const step2Ok = step1Ok && s.totalQtyPerKit >= minI;
+  const step3Ok = step2Ok && !!s.baseItem;
+  const step4Ok = step3Ok && (currentMode === 'varejo' || s.stockIssues.length === 0);
+
+  document.getElementById('st1').className = 'step-node ' + (step1Ok ? 'done' : 'active');
+  document.getElementById('st2').className = 'step-node ' + (step2Ok ? 'done' : (step1Ok ? 'active' : ''));
+  document.getElementById('st3').className = 'step-node ' + (step3Ok ? 'done' : (step2Ok ? 'active' : ''));
+  document.getElementById('st4').className = 'step-node ' + (step4Ok ? 'done' : (step3Ok ? 'active' : ''));
+  document.getElementById('st5').className = 'step-node ' + (step4Ok ? 'active' : '');
 
   const shipTag = document.getElementById('shippingPreviewTag');
   if (!selectedCity) shipTag.textContent = 'Escolha o destino';
@@ -1400,7 +1444,6 @@ function updateTotalsAndBar() {
     return;
   }
 
-  // Valor principal = Valor exato do Kit (sem frete) para bater 100% ao entrar no Agendamento!
   totalEl.textContent = `Kit: ${fmtBRL(s.totalProdutosFinal)}`;
 
   const meta = [];
@@ -1422,11 +1465,11 @@ function updateTotalsAndBar() {
     if (corpWantsPersonalize) {
       actEl.innerHTML = `
         <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
-        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Orçamento c/ Personalização</button>`;
+        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>`;
     } else {
       actEl.innerHTML = `
         <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
-        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Analisar Cotação</button>
+        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>
         <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
     }
   } else {
@@ -1525,7 +1568,7 @@ function openSummaryModal() {
   if (selectedCity === 'outra') {
     footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_frete')"><i class="fab fa-whatsapp"></i> Calcular Frete no WhatsApp</button>`;
   } else if (currentMode === 'corporativo') {
-    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> WhatsApp</button>`;
+    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>`;
     if (!corpWantsPersonalize) footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
   } else {
     footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-arrow-right"></i> Continuar Pedido</button>`;
@@ -1569,10 +1612,6 @@ async function proceedOrder(action) {
     return;
   }
 
-  // ENVIO PARA PEDIDO DE VENDA:
-  // 1) p= leva SOMENTE "1x 000 - Kit Personalizado" com o valor total do kit SEM frete (sem expor preços individuais!)
-  // 2) itens= leva a lista detalhada (Base em 1º + itens) silenciosamente para o Botão 2 do Painel!
-  // 3) est= leva os IDs/quantidades para baixa automática no estoque!
   const kitNome = currentMode === 'corporativo'
     ? `Kit Corporativo Personalizado (${s.qtyKits} kits)`
     : 'Kit Personalizado';
@@ -1663,8 +1702,8 @@ function restoreLocalDraft() {
   } catch (e) {}
 }
 
-function clearSelectionConfirm() {
-  if (!confirm('Limpar toda a sua seleção?')) return;
+function executeClearAll() {
+  closeModal('clearConfirmModal');
   selectedCity = ''; selectedCep = ''; selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
   minCalendarDaysFilter = 0; pendingLeadItem = null;
   selectedProducts = {}; selectedBaseId = null; openCategory = null;
@@ -1675,6 +1714,8 @@ function clearSelectionConfirm() {
   document.getElementById('scheduleBox').style.display = 'none';
   localStorage.removeItem(`mc_draft_v2_${currentMode}`);
   renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('Seleção limpa! Comece novamente.');
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
