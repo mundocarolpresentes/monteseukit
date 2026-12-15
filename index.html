@@ -40,7 +40,7 @@ body.modo-corp {
 
 .container { max-width: 860px; margin: 0 auto; padding: 10px; }
 
-/* CABEÇALHO LIMPO + TUTORIAL DE PASSOS */
+/* CABEÇALHO LIMPO + TUTORIAL */
 .top-header {
   background: var(--surface); border-radius: var(--radius); padding: 14px 16px;
   box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;
@@ -140,7 +140,7 @@ body.modo-corp {
   border: 1.5px dashed var(--border); color: var(--muted); margin-bottom: 12px; font-size: 0.82rem;
 }
 
-/* BUSCA & ACORDEÃO DE CATEGORIAS */
+/* BUSCA & ACORDEÃO */
 .search-bar-wrap { position: relative; margin-bottom: 9px; }
 .search-bar-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.82rem; }
 .search-bar-wrap input { padding: 8px 30px 8px 32px; font-size: 0.82rem; }
@@ -168,7 +168,7 @@ body.modo-corp {
 .cat-panel { display: none; padding: 6px 0 2px 0; }
 .cat-block.open .cat-panel { display: block; }
 
-/* PRODUTOS — COMPACTOS, FONTE DISCRETA, MÁX 2 LINHAS */
+/* PRODUTOS */
 .prod-rows { display: flex; flex-direction: column; gap: 5px; }
 .prod-row {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
@@ -204,7 +204,7 @@ body.modo-corp {
 .qty-btn:disabled { background: #E2DCD5; color: #9A8F8A; cursor: not-allowed; }
 .qty-val { min-width: 17px; text-align: center; font-weight: 700; font-size: 0.82rem; }
 
-/* EMBALAGENS / BASES — LEVES E SEM PREÇOS */
+/* EMBALAGENS / BASES */
 .bases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 9px; }
 .base-card {
   background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
@@ -271,7 +271,7 @@ body.modo-corp {
   padding: 8px 12px; z-index: 900;
 }
 .sticky-inner { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sticky-total-price { font-size: 1.12rem; font-weight: 700; color: var(--primary); }
+.sticky-total-price { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
 .sticky-meta { font-size: 0.7rem; color: var(--muted); }
 .sticky-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
@@ -318,7 +318,6 @@ body.modo-corp {
 <div class="toast" id="toast"></div>
 
 <div class="container">
-  <!-- CABEÇALHO LIMPO + TUTORIAL MINIMALISTA -->
   <header class="top-header">
     <div class="header-top-row">
       <div>
@@ -354,7 +353,6 @@ body.modo-corp {
     </div>
   </header>
 
-  <!-- ETAPA 1: CIDADE + DATA + HORÁRIO -->
   <section class="card-box" id="step1Card">
     <div class="section-heading">
       <span><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> 1. Cidade, Data e Horário</span>
@@ -409,16 +407,12 @@ body.modo-corp {
     </div>
   </section>
 
-  <!-- AVISO ANTES DE LIBERAR CATÁLOGO -->
   <div class="gate-notice" id="gateNotice">
     <i class="fas fa-calendar-check" style="font-size:1.4rem;color:var(--gold);margin-bottom:6px;display:block;"></i>
     <span id="gateNoticeText">Selecione a <strong>cidade</strong>, a <strong>data</strong> e o <strong>horário</strong> acima para liberar os itens disponíveis.</span>
   </div>
 
-  <!-- WORKSPACE LIBERADO -->
   <div id="catalogWorkspace" style="display:none;">
-
-    <!-- ETAPA 2: CATEGORIAS EM ACORDEÃO -->
     <section class="card-box">
       <div class="section-heading">
         <span><i class="fas fa-gift" style="color:var(--gold);"></i> 2. Itens do Kit</span>
@@ -439,7 +433,6 @@ body.modo-corp {
       <div class="cat-accordion-list" id="catAccordionList"></div>
     </section>
 
-    <!-- ETAPA 3: EMBALAGEM / BASE -->
     <section class="card-box">
       <div class="section-heading">
         <span><i class="fas fa-box-open" style="color:var(--gold);"></i> 3. Embalagem / Base</span>
@@ -448,7 +441,6 @@ body.modo-corp {
       <div class="bases-grid" id="basesGrid"></div>
     </section>
 
-    <!-- ETAPA 4 (CORPORATIVO) -->
     <section class="corp-pricing-box" id="corpPricingSection" style="display:none;">
       <div class="section-heading" style="margin-bottom:4px;">
         <span><i class="fas fa-chart-line" style="color:var(--gold);"></i> 4. Quantidade &amp; Descontos Progressivos</span>
@@ -508,14 +500,14 @@ body.modo-corp {
 <div class="sticky-checkout-bar">
   <div class="sticky-inner">
     <div>
-      <div class="sticky-total-price" id="stickyTotalText">R$ 0,00</div>
+      <div class="sticky-total-price" id="stickyTotalText">Kit: R$ 0,00</div>
       <div class="sticky-meta" id="stickyMetaText">Escolha cidade, data e horário</div>
     </div>
     <div class="sticky-actions" id="stickyActions"></div>
   </div>
 </div>
 
-<!-- MODAL PRAZO INSUFICIENTE PARA A DATA ESCOLHIDA -->
+<!-- MODAL PRAZO INSUFICIENTE -->
 <div class="modal-overlay" id="leadTimeModal">
   <div class="modal-card" style="max-width:460px;">
     <div class="modal-head">
@@ -663,9 +655,8 @@ let corpKitQty = 5;
 let corpWantsPersonalize = false;
 let openCategory = null;
 
-// Controle para troca inteligente de data quando item exige prazo maior
-let pendingLeadItem = null; // { type: 'produto' | 'base', id: number, leadTime: number, returnToCategory: string|null }
-let minCalendarDaysFilter = 0; // quando > 0 durante troca de data, destaca/filtra datas mínimas
+let pendingLeadItem = null;
+let minCalendarDaysFilter = 0;
 
 const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="#F5F0EA"/><text x="40" y="44" font-size="10" text-anchor="middle" fill="#9E8B83" font-family="sans-serif">Sem foto</text></svg>`);
 
@@ -684,12 +675,10 @@ function getDaysUntilDate(ds) {
   return Math.round((d - t) / 86400000);
 }
 
-// Atalho silencioso Ctrl+M / 3 toques para Gestor (nada visível para o cliente)
 function openGestorSecret() { window.open('gestor.html', '_blank'); }
 document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'm') { e.preventDefault(); openGestorSecret(); } });
 document.addEventListener('touchstart', (e) => { if (e.touches.length === 3) openGestorSecret(); });
 
-// ==================== INICIALIZAÇÃO ====================
 async function initApp() {
   applyModeUI();
   await Promise.all([loadConfig(), loadProducts(), fetchLojaStatus()]);
@@ -840,17 +829,13 @@ function selectDate(ds) {
     }
   }
 
-  // Se o cliente mudou manualmente para uma data mais próxima do que itens já escolhidos exigem
   const daysLeft = getDaysUntilDate(ds);
   let removed = [];
   Object.keys(selectedProducts).forEach(id => {
     const it = allItems.find(x => String(x.id) === String(id));
-    if (it) {
-      const st = getItemStatus(it, selectedProducts[id]);
-      if (st.leadTime > daysLeft) {
-        removed.push(it.descricao);
-        delete selectedProducts[id];
-      }
+    if (it && getItemStatus(it, selectedProducts[id]).leadTime > daysLeft) {
+      removed.push(it.descricao);
+      delete selectedProducts[id];
     }
   });
   if (selectedBaseId) {
@@ -897,7 +882,6 @@ function selectTimeSlot(val, fee) {
   selectedTimeSlot = val;
   selectedTimeFee = Number(fee) || 0;
 
-  // Se veio de "Alterar data de entrega" por causa de um item com prazo, inclui o item automaticamente agora!
   if (pendingLeadItem) {
     const item = allItems.find(x => String(x.id) === String(pendingLeadItem.id));
     if (item && getDaysUntilDate(selectedDateStr) >= pendingLeadItem.leadTime) {
@@ -990,7 +974,7 @@ function getItemStatus(item, qtyPerKit = 1, overrideMult = null) {
   };
 }
 
-// ==================== MODAL INTELIGENTE DE PRAZO ====================
+// ==================== MODAL PRAZO ====================
 function promptLeadTimeModal(item, type, leadTime) {
   pendingLeadItem = { type, id: item.id, leadTime, returnToCategory: openCategory };
   const minDateObj = findEarliestAvailableDate(leadTime);
@@ -1126,7 +1110,6 @@ function buildProductRowHtml(p) {
   const qty = selectedProducts[p.id] || 0;
   const st = getItemStatus(p, qty || 1);
   const stNext = getItemStatus(p, qty + 1);
-  // Nota: NÃO bloqueia o '+' por prazo, pois ao clicar abre o modal inteligente perguntando se quer alterar a data!
   const cannotAdd = st.hardOutOfStock || stNext.blockedByStock;
   const imgSrc = (p.imagem && p.imagem.startsWith('http')) ? p.imagem : PLACEHOLDER_IMG;
 
@@ -1338,7 +1321,6 @@ function togglePersonalize(sim) {
   updateTotalsAndBar();
 }
 
-// ==================== AÇÕES DO CLIENTE ====================
 function changeProdQty(id, delta) {
   const item = allItems.find(x => String(x.id) === String(id));
   if (!item) return;
@@ -1349,10 +1331,7 @@ function changeProdQty(id, delta) {
     const st = getItemStatus(item, next);
     if (st.hardOutOfStock) { showToast('Item esgotado.'); return; }
     if (st.blockedByStock) { showToast(`Estoque disponível: apenas ${st.maxPerKit} por kit.`); return; }
-    if (st.needsDateChange) {
-      promptLeadTimeModal(item, 'produto', st.leadTime);
-      return;
-    }
+    if (st.needsDateChange) { promptLeadTimeModal(item, 'produto', st.leadTime); return; }
   }
   if (next === 0) delete selectedProducts[id];
   else selectedProducts[id] = next;
@@ -1371,10 +1350,7 @@ function selectBase(id) {
   } else {
     const st = getItemStatus(item, 1);
     if (st.hardOutOfStock || st.blockedByStock) { showToast('Embalagem indisponível.'); return; }
-    if (st.needsDateChange) {
-      promptLeadTimeModal(item, 'base', st.leadTime);
-      return;
-    }
+    if (st.needsDateChange) { promptLeadTimeModal(item, 'base', st.leadTime); return; }
     selectedBaseId = id;
   }
   saveLocalDraft();
@@ -1418,22 +1394,24 @@ function updateTotalsAndBar() {
   const actEl = document.getElementById('stickyActions');
 
   if (!ready) {
-    totalEl.textContent = 'R$ 0,00';
+    totalEl.textContent = 'Kit: R$ 0,00';
     metaEl.textContent = 'Escolha cidade, data e horário acima';
     actEl.innerHTML = '';
     return;
   }
 
-  if (selectedCity === 'outra') totalEl.textContent = fmtBRL(s.totalProdutosFinal) + ' + frete';
-  else if (s.shippingPreview > 0 || selectedTimeFee > 0) totalEl.textContent = `${fmtBRL(s.totalGeralComFrete)} (c/ entrega)`;
-  else totalEl.textContent = fmtBRL(s.totalProdutosFinal);
+  // Valor principal = Valor exato do Kit (sem frete) para bater 100% ao entrar no Agendamento!
+  totalEl.textContent = `Kit: ${fmtBRL(s.totalProdutosFinal)}`;
 
   const meta = [];
   if (currentMode === 'corporativo') meta.push(`${corpKitQty} kits`);
   meta.push(`${s.totalQtyPerKit} ${s.totalQtyPerKit === 1 ? 'item' : 'itens'}`);
   if (s.baseItem) meta.push('Embalagem OK');
   if (s.descontoPct > 0) meta.push(`${s.descontoPct}% OFF`);
-  if (selectedDateStr) meta.push(parseYMD(selectedDateStr).toLocaleDateString('pt-BR'));
+  if (selectedCity === 'outra') meta.push('Frete a calcular');
+  else if (selectedCity === 'Retirada na Loja - São Geraldo BH') meta.push('Retirada grátis');
+  else if (s.totalProdutosFinal > 0) meta.push(s.shippingPreview === 0 ? 'Frete grátis' : `+ frete ${fmtBRL(s.shippingPreview)}`);
+  if (selectedTimeFee > 0) meta.push(`+ taxa noturna ${fmtBRL(selectedTimeFee)}`);
   metaEl.textContent = meta.join(' • ');
 
   if (selectedCity === 'outra') {
@@ -1458,7 +1436,6 @@ function updateTotalsAndBar() {
   }
 }
 
-// ==================== VALIDAÇÃO DE ROTA ANTES DE FINALIZAR ====================
 async function validateBeforeProceed(action) {
   const s = getPricingSummary();
   const errs = [];
@@ -1535,13 +1512,13 @@ function openSummaryModal() {
   s.selectedList.forEach(({ item, qty }) => {
     html += `<div class="summary-line"><span>${qty * s.qtyKits}x ${esc(item.descricao)} <small style="color:var(--muted);">(${esc(item.codigo || '')})</small></span><span></span></div>`;
   });
-  if (s.montagemPerKit > 0) html += `<div class="summary-line"><span>Decoração e Montagem</span><span>${fmtBRL(s.montagemPerKit * s.qtyKits)}</span></div>`;
-  if (s.descontoPct > 0) html += `<div class="summary-line" style="color:var(--success);"><span>Desconto (${s.descontoPct}%)</span><span>- ${fmtBRL((s.kitBrutoComMontagem - s.kitFinalComDesconto) * s.qtyKits)}</span></div>`;
+  html += `<div class="summary-line" style="font-weight:700;"><span>Valor do Kit (sem frete)</span><span>${fmtBRL(s.totalProdutosFinal)}</span></div>`;
+  if (s.descontoPct > 0) html += `<div class="summary-line" style="color:var(--success);"><span>Desconto aplicado (${s.descontoPct}%)</span><span>Já incluído</span></div>`;
   html += `<div class="summary-line"><span>Destino</span><span>${esc(selectedCity)}${selectedCep ? ' (' + esc(selectedCep) + ')' : ''}</span></div>`;
   if (selectedDateStr) html += `<div class="summary-line"><span>Data / Horário</span><span>${parseYMD(selectedDateStr).toLocaleDateString('pt-BR')} • ${selectedTimeSlot === 'LATER' ? 'Escolher depois' : esc(selectedTimeSlot.replace('-', ' às '))}</span></div>`;
-  if (selectedCity !== 'outra') html += `<div class="summary-line"><span>Prévia Frete</span><span>${s.shippingPreview === 0 ? 'Grátis / Retirada' : fmtBRL(s.shippingPreview)}</span></div>`;
+  if (selectedCity !== 'outra') html += `<div class="summary-line"><span>Prévia do Frete</span><span>${s.shippingPreview === 0 ? 'Grátis / Retirada' : fmtBRL(s.shippingPreview)}</span></div>`;
   if (selectedTimeFee > 0) html += `<div class="summary-line"><span>Taxa Horário Noturno</span><span>${fmtBRL(selectedTimeFee)}</span></div>`;
-  html += `<div class="summary-line total"><span>Total Estimado</span><span>${selectedCity === 'outra' ? fmtBRL(s.totalProdutosFinal) + ' + frete' : fmtBRL(s.totalGeralComFrete)}</span></div>`;
+  html += `<div class="summary-line total"><span>Total Estimado c/ Entrega</span><span>${selectedCity === 'outra' ? fmtBRL(s.totalProdutosFinal) + ' + frete' : fmtBRL(s.totalGeralComFrete)}</span></div>`;
   document.getElementById('summaryModalBody').innerHTML = html;
 
   let footer = `<button class="btn btn-secondary" onclick="closeModal('summaryModal')">Voltar</button>`;
@@ -1578,7 +1555,7 @@ async function proceedOrder(action) {
     s.selectedList.forEach(({ item, qty }) => { msg += `• ${qty}x ${item.descricao} (Cod ${item.codigo})\n`; });
     if (s.montagemPerKit > 0) msg += `• Montagem padrão: ${fmtBRL(s.montagemPerKit)}/kit\n`;
     if (s.descontoPct > 0) msg += `• Desconto Progressivo: ${s.descontoPct}% OFF\n`;
-    msg += `\n*Valor Estimado dos Kits:* ${fmtBRL(s.totalProdutosFinal)}\n`;
+    msg += `\n*Valor dos Kits (sem frete):* ${fmtBRL(s.totalProdutosFinal)}\n`;
     if (currentMode === 'corporativo' && corpWantsPersonalize) {
       const notes = document.getElementById('personalizeNotes').value.trim();
       msg += `\n*🎨 PERSONALIZAÇÃO COM LOGO/EMPRESA:* SIM\n`;
@@ -1592,28 +1569,26 @@ async function proceedOrder(action) {
     return;
   }
 
-  const factor = 1 - (s.descontoPct / 100);
-  const pEntries = [], estEntries = [];
+  // ENVIO PARA PEDIDO DE VENDA:
+  // 1) p= leva SOMENTE "1x 000 - Kit Personalizado" com o valor total do kit SEM frete (sem expor preços individuais!)
+  // 2) itens= leva a lista detalhada (Base em 1º + itens) silenciosamente para o Botão 2 do Painel!
+  // 3) est= leva os IDs/quantidades para baixa automática no estoque!
+  const kitNome = currentMode === 'corporativo'
+    ? `Kit Corporativo Personalizado (${s.qtyKits} kits)`
+    : 'Kit Personalizado';
+  const pParam = `1|000|${encodeURIComponent(kitNome)}|${s.totalProdutosFinal.toFixed(2)}`;
 
+  const itensLines = [];
+  const estEntries = [];
   if (s.baseItem) {
-    pEntries.push({ q: s.qtyKits, c: s.baseItem.codigo || 'BASE', n: s.baseItem.descricao, p: Number((Number(s.baseItem.preco_venda) * factor).toFixed(2)) });
+    itensLines.push(`${s.qtyKits}x ${s.baseItem.descricao}${s.baseItem.codigo ? ' (Cod' + s.baseItem.codigo + ')' : ''}`);
     if (s.baseItem.controlar_estoque) estEntries.push(`${s.baseItem.id}:${s.qtyKits}`);
   }
   s.selectedList.forEach(({ item, qty }) => {
-    pEntries.push({ q: qty * s.qtyKits, c: item.codigo || 'ITEM', n: item.descricao, p: Number((Number(item.preco_venda) * factor).toFixed(2)) });
+    itensLines.push(`${qty * s.qtyKits}x ${item.descricao}${item.codigo ? ' (Cod' + item.codigo + ')' : ''}`);
     if (item.controlar_estoque) estEntries.push(`${item.id}:${qty * s.qtyKits}`);
   });
-  if (s.montagemPerKit > 0) {
-    pEntries.push({ q: s.qtyKits, c: '300', n: 'Decoração e Mão de Obra', p: Number((s.montagemPerKit * factor).toFixed(2)) });
-  }
 
-  const sumSent = pEntries.reduce((acc, it) => acc + (it.q * it.p), 0);
-  const diff = Number((s.totalProdutosFinal - sumSent).toFixed(2));
-  if (Math.abs(diff) > 0 && Math.abs(diff) <= 0.50 && pEntries.length > 0 && pEntries[pEntries.length - 1].q === 1) {
-    pEntries[pEntries.length - 1].p = Number((pEntries[pEntries.length - 1].p + diff).toFixed(2));
-  }
-
-  const pParam = pEntries.map(it => `${it.q}|${encodeURIComponent(it.c)}|${encodeURIComponent(it.n)}|${it.p.toFixed(2)}`).join('-');
   const qs = new URLSearchParams();
   qs.set('p', pParam);
   qs.set('id', `mc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
@@ -1621,6 +1596,9 @@ async function proceedOrder(action) {
   qs.set('a', '0');
   qs.set('oc', '0');
   qs.set('mc', '1');
+  qs.set('itens', itensLines.join('\n'));
+  if (s.baseItem) qs.set('kbase', s.baseItem.descricao);
+  qs.set('kq', String(s.totalQtyPerKit));
   if (s.maxLeadTime > 0) qs.set('pm', String(s.maxLeadTime));
   if (estEntries.length > 0) qs.set('est', estEntries.join(','));
   if (currentMode === 'corporativo') { qs.set('corp', '1'); qs.set('kits', String(s.qtyKits)); }
