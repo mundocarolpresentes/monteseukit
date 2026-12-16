@@ -29,7 +29,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
-body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 148px; -webkit-tap-highlight-color: transparent; font-size: 13.5px; }
+body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 162px; -webkit-tap-highlight-color: transparent; font-size: 13.5px; }
 body.modo-corp {
   --gold: #0F766E;
   --gold-light: #14B8A6;
@@ -40,7 +40,7 @@ body.modo-corp {
 
 .container { max-width: 860px; margin: 0 auto; padding: 10px; }
 
-/* CABEÇALHO LIMPO (TÍTULO + SITE NA MESMA LINHA) */
+/* CABEÇALHO LIMPO */
 .top-header {
   background: var(--surface); border-radius: var(--radius); padding: 13px 15px;
   box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;
@@ -243,48 +243,64 @@ body.modo-corp {
 .radio-choice.active { border-color: var(--gold); background: #FFFDF7; font-weight: 600; }
 .radio-choice input { margin-top: 2px; width: 14px; height: 14px; accent-color: var(--gold); }
 
-/* BARRA INFERIOR FIXA COM PROGRESSO 5 PASSOS + LIXEIRA */
+/* BARRA INFERIOR FIXA COM FAIXA DE PROGRESSO ESCURA DESTACADA */
 .sticky-checkout-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.98);
-  backdrop-filter: blur(8px); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
-  padding: 7px 12px 9px 12px; z-index: 900;
+  position: fixed; bottom: 0; left: 0; right: 0; background: #FFFDF9;
+  border-top: 2px solid var(--primary); box-shadow: 0 -8px 28px rgba(46, 35, 32, 0.18);
+  z-index: 2100;
 }
 .sticky-wrap { max-width: 860px; margin: 0 auto; }
 
+/* Faixa destacada de progresso (não se mistura com os cards brancos!) */
 .bottom-progress-row {
   display: flex; align-items: center; gap: 10px;
-  padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--border);
+  background: var(--primary); color: #fff;
+  padding: 8px 12px;
 }
 .steps-guide {
   flex: 1; display: flex; justify-content: space-between; align-items: flex-start; position: relative;
 }
 .steps-guide::before {
   content: ''; position: absolute; top: 9px; left: 10%; right: 10%; height: 1.5px;
-  background: var(--border); z-index: 1;
+  background: rgba(255,255,255,0.22); z-index: 1;
 }
 .step-node { flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 2px; }
 .step-circle {
-  width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 2px;
-  background: var(--surface); border: 1.5px solid var(--border); color: var(--muted);
-  font-size: 0.62rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  width: 19px; height: 19px; border-radius: 50%; margin: 0 auto 3px;
+  background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.45); color: rgba(255,255,255,0.85);
+  font-size: 0.63rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
 }
-.step-node.active .step-circle { background: var(--gold); border-color: var(--gold); color: #fff; box-shadow: 0 0 0 3px var(--gold-soft); }
-.step-node.done .step-circle { background: var(--success); border-color: var(--success); color: #fff; }
-.step-caption { font-size: 0.6rem; color: var(--muted); font-weight: 500; line-height: 1.1; display: block; white-space: nowrap; }
-.step-node.active .step-caption { color: var(--primary); font-weight: 700; }
-.step-node.done .step-caption { color: var(--success); font-weight: 600; }
+.step-node.active .step-circle { background: #F59E0B; border-color: #FDE68A; color: #1E1B18; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+body.modo-corp .step-node.active .step-circle { background: #14B8A6; border-color: #99F6E4; color: #0F172A; }
+.step-node.done .step-circle { background: #22C55E; border-color: #86EFAC; color: #fff; }
+.step-caption { font-size: 0.6rem; color: rgba(255,255,255,0.72); font-weight: 500; line-height: 1.1; display: block; white-space: nowrap; }
+.step-node.active .step-caption { color: #FDE68A; font-weight: 700; }
+body.modo-corp .step-node.active .step-caption { color: #99F6E4; }
+.step-node.done .step-caption { color: #BBF7D0; font-weight: 600; }
 
 .btn-trash-clear {
-  background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger);
-  width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0;
-  transition: all 0.15s;
+  background: #EF4444; border: 1.5px solid #FCA5A5; color: #fff;
+  width: 34px; height: 34px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+  transition: transform 0.15s;
 }
-.btn-trash-clear:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+.btn-trash-clear:hover { transform: scale(1.06); background: #DC2626; }
+.btn-trash-clear.pulse-trash {
+  animation: trashPulse 1.1s infinite;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+}
+@keyframes trashPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.85); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
 
-.sticky-inner { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sticky-total-price { font-size: 1.06rem; font-weight: 700; color: var(--primary); }
-.sticky-meta { font-size: 0.69rem; color: var(--muted); }
+.sticky-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 9px 12px 10px 12px;
+}
+.sticky-total-price { font-size: 1.08rem; font-weight: 700; color: var(--primary); }
+.sticky-meta { font-size: 0.7rem; color: var(--muted); }
 .sticky-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
 .btn {
@@ -308,6 +324,24 @@ body.modo-corp {
 .summary-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.82rem; }
 .summary-line.total { border-bottom: none; font-size: 1rem; font-weight: 700; color: var(--primary); padding-top: 8px; }
 
+/* MODAL INFORMATIVO DA LIXEIRA POSICIONADO ACIMA DA BARRA */
+.guide-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+  z-index: 2050; justify-content: flex-end; align-items: flex-end; padding: 14px; padding-bottom: 142px;
+}
+.guide-overlay.open { display: flex; }
+.guide-bubble {
+  background: #fff; border-radius: 14px; padding: 16px; max-width: 350px; width: 100%;
+  margin-left: auto; border: 2px solid #EF4444; box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  position: relative; animation: popUp 0.25s ease;
+}
+@keyframes popUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.guide-arrow {
+  text-align: right; color: #EF4444; font-size: 1.3rem; margin-top: 6px; padding-right: 6px;
+  animation: bounceArrow 0.9s infinite;
+}
+@keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
 .toast {
   position: fixed; top: 14px; right: 14px; background: #0F172A; color: #fff;
   padding: 10px 14px; border-radius: 10px; z-index: 3000; font-size: 0.78rem; font-weight: 600;
@@ -323,6 +357,7 @@ body.modo-corp {
   .sticky-actions { width: 100%; }
   .sticky-actions .btn { flex: 1; }
   .step-caption { font-size: 0.56rem; }
+  .guide-overlay { padding-bottom: 162px; }
 }
 </style>
 </head>
@@ -331,7 +366,6 @@ body.modo-corp {
 <div class="toast" id="toast"></div>
 
 <div class="container">
-  <!-- CABEÇALHO LIMPO: TÍTULO + BOTÃO SITE NA MESMA LINHA -->
   <header class="top-header">
     <div class="header-top-row">
       <div class="brand-title">
@@ -486,7 +520,7 @@ body.modo-corp {
   </div>
 </div>
 
-<!-- BARRA FIXA INFERIOR: 5 PASSOS + LIXEIRA + TOTAL + BOTÕES -->
+<!-- BARRA FIXA INFERIOR: FAIXA DESTACADA 5 PASSOS + LIXEIRA + TOTAL + BOTÕES -->
 <div class="sticky-checkout-bar">
   <div class="sticky-wrap">
     <div class="bottom-progress-row">
@@ -512,7 +546,7 @@ body.modo-corp {
           <span class="step-caption">Agendamento</span>
         </div>
       </div>
-      <button type="button" class="btn-trash-clear" onclick="openModal('clearConfirmModal')" title="Limpar todo o pedido">
+      <button type="button" class="btn-trash-clear" id="btnTrashClear" onclick="closeTrashGuide(); openModal('clearConfirmModal')" title="Limpar todo o pedido">
         <i class="fas fa-trash-alt"></i>
       </button>
     </div>
@@ -524,6 +558,24 @@ body.modo-corp {
       </div>
       <div class="sticky-actions" id="stickyActions"></div>
     </div>
+  </div>
+</div>
+
+<!-- MODAL INFORMATIVO APONTANDO PARA A LIXEIRA (SE JÁ HOUVER ITENS SELECIONADOS) -->
+<div class="guide-overlay" id="savedDraftGuideModal" onclick="closeTrashGuide()">
+  <div class="guide-bubble" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <strong style="color:var(--primary);font-size:0.92rem;"><i class="fas fa-shopping-basket" style="color:var(--gold);"></i> Você já tem itens selecionados!</strong>
+      <button class="modal-close" onclick="closeTrashGuide()">&times;</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text);line-height:1.45;margin-bottom:10px;">
+      Quer começar e montar um kit novinho do zero?<br>
+      <strong>Clique na lixeira vermelha (<i class="fas fa-trash-alt" style="color:#EF4444;"></i>)</strong> no canto direito da barra abaixo para limpar tudo!
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-primary" onclick="closeTrashGuide()" style="width:100%;">Entendi, continuar</button>
+    </div>
+    <div class="guide-arrow"><i class="fas fa-arrow-down"></i></div>
   </div>
 </div>
 
@@ -725,6 +777,21 @@ async function initApp() {
   }
   restoreLocalDraft();
   renderAll();
+  checkAndShowTrashGuide();
+}
+
+function checkAndShowTrashGuide() {
+  const hasProds = Object.values(selectedProducts).some(q => q > 0);
+  const hasBase = Boolean(selectedBaseId);
+  if (hasProds || hasBase) {
+    document.getElementById('btnTrashClear').classList.add('pulse-trash');
+    openModal('savedDraftGuideModal');
+  }
+}
+
+function closeTrashGuide() {
+  closeModal('savedDraftGuideModal');
+  document.getElementById('btnTrashClear').classList.remove('pulse-trash');
 }
 
 function applyModeUI() {
@@ -735,7 +802,7 @@ function applyModeUI() {
   document.getElementById('pageSubtitle').textContent = isCorp
     ? 'Monte seu kit modelo em poucos passos e veja os descontos por quantidade.'
     : 'Monte seu presente em poucos passos simples e rápidos.';
-  document.getElementById('st4Label').textContent = isCorp ? 'Qtd/Desc' : 'Conferir';
+  document.getElementById('st4Label').textContent = isCorp ? 'Qtd/Desc' : 'Resumo';
   document.getElementById('minItemsHint').textContent = isCorp ? 'Monte os itens de 1 kit' : `Mínimo de ${config.minimo_itens_varejo} itens`;
   document.getElementById('corpPricingSection').style.display = isCorp ? 'block' : 'none';
 }
@@ -1002,16 +1069,11 @@ function getItemStatus(item, qtyPerKit = 1, overrideMult = null) {
   const needsDateChange = selectedCity !== 'outra' && selectedDateStr && leadTime > daysUntil;
 
   return {
-    hardOutOfStock,
-    blockedByStock,
-    needsRestock,
-    leadTime,
-    needsDateChange,
+    hardOutOfStock, blockedByStock, needsRestock, leadTime, needsDateChange,
     maxPerKit: (item.controlar_estoque && !item.vender_sem_estoque) ? Math.floor(item.estoque_atual / mult) : 9999
   };
 }
 
-// ==================== MODAL PRAZO ====================
 function promptLeadTimeModal(item, type, leadTime) {
   pendingLeadItem = { type, id: item.id, leadTime, returnToCategory: openCategory };
   const minDateObj = findEarliestAvailableDate(leadTime);
@@ -1414,7 +1476,6 @@ function updateTotalsAndBar() {
   const ready = isStep1Ready();
   const s = getPricingSummary();
 
-  // Atualiza os 5 passos da barra de progresso inferior
   const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
   const step1Ok = ready;
   const step2Ok = step1Ok && s.totalQtyPerKit >= minI;
@@ -1704,6 +1765,7 @@ function restoreLocalDraft() {
 
 function executeClearAll() {
   closeModal('clearConfirmModal');
+  closeTrashGuide();
   selectedCity = ''; selectedCep = ''; selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
   minCalendarDaysFilter = 0; pendingLeadItem = null;
   selectedProducts = {}; selectedBaseId = null; openCategory = null;
