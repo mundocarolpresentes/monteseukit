@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Monte seu Kit — Mundo Carol</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg: #FAF8F5;
+  --surface: #FFFFFF;
+  --soft: #F5F0EA;
+  --primary: #3E2723;
+  --gold: #966115;
+  --gold-light: #B8812E;
+  --gold-grad: linear-gradient(135deg, #966115, #B8812E);
+  --gold-soft: rgba(150, 97, 21, 0.08);
+  --text: #2E2320;
+  --muted: #7C6E69;
+  --border: #EAE2D9;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+  --wpp: #25D366;
+  --radius: 14px;
+  --shadow: 0 2px 12px rgba(62, 39, 35, 0.05);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.35; padding-bottom: 162px; -webkit-tap-highlight-color: transparent; font-size: 13.5px; }
+body.modo-corp {
+  --gold: #0F766E;
+  --gold-light: #14B8A6;
+  --gold-grad: linear-gradient(135deg, #0F766E, #14B8A6);
+  --gold-soft: rgba(15, 118, 110, 0.08);
+  --primary: #0F172A;
+}
+
+.container { max-width: 860px; margin: 0 auto; padding: 10px; }
+
+/* CABEÇALHO LIMPO */
+.top-header {
+  background: var(--surface); border-radius: var(--radius); padding: 13px 15px;
+  box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 12px;
+}
+.header-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.brand-title { font-size: 1.08rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 7px; min-width: 0; }
+.mode-tag {
+  font-size: 0.64rem; font-weight: 600; text-transform: uppercase; padding: 2px 7px;
+  border-radius: 999px; background: var(--gold-soft); color: var(--gold); letter-spacing: 0.4px;
+}
+.subtitle { color: var(--muted); font-size: 0.76rem; margin-top: 3px; }
+.btn-top-link {
+  background: var(--soft); border: 1px solid var(--border); color: var(--primary);
+  padding: 5px 11px; border-radius: 8px; font-size: 0.74rem; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+}
+.btn-top-link:hover { background: var(--border); }
+
+/* CARDS */
+.card-box {
+  background: var(--surface); border-radius: var(--radius); padding: 14px;
+  box-shadow: var(--shadow); margin-bottom: 12px; border: 1px solid var(--border);
+}
+.section-heading {
+  font-size: 0.9rem; font-weight: 700; color: var(--primary);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.section-sub { font-size: 0.74rem; color: var(--muted); font-weight: 400; }
+
+.city-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: end; }
+.form-label { display: block; font-size: 0.73rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.form-control {
+  width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 9px;
+  font-size: 0.85rem; color: var(--text); background: #fff; outline: none;
+}
+.form-control:focus { border-color: var(--gold); }
+
+/* CALENDÁRIO & HORÁRIOS */
+.schedule-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.cal-wrap { background: var(--soft); border-radius: 12px; padding: 10px; border: 1px solid var(--border); }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.cal-month { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.cal-nav-btn {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  padding: 4px 9px; font-size: 0.74rem; font-weight: 600; color: var(--text); cursor: pointer;
+}
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-wday { text-align: center; font-size: 0.66rem; font-weight: 600; color: var(--muted); padding-bottom: 3px; }
+.cal-day {
+  background: #fff; border: 1px solid var(--border); border-radius: 8px;
+  min-height: 34px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.15s;
+}
+.cal-day:hover:not(.disabled) { border-color: var(--gold); }
+.cal-day.disabled { background: transparent; color: #C4B9B3; border-color: transparent; cursor: not-allowed; opacity: 0.5; }
+.cal-day.special { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+.cal-day.holiday { background: #E0F2FE; border-color: #BAE6FD; color: #075985; }
+.cal-day.selected { background: var(--gold) !important; border-color: var(--gold) !important; color: #fff !important; }
+
+.slots-wrap { margin-top: 10px; }
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 6px; margin-top: 5px; }
+.slot-chip {
+  background: #fff; border: 1.5px solid var(--border); border-radius: 9px; padding: 8px 10px;
+  font-size: 0.76rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 7px;
+}
+.slot-chip.selected { border-color: var(--gold); background: var(--gold-soft); font-weight: 600; color: var(--primary); }
+.slot-chip input { width: 14px; height: 14px; accent-color: var(--gold); }
+.slot-chip.later-opt { grid-column: 1 / -1; background: var(--soft); border-style: dashed; }
+
+.alert-inline { padding: 9px 11px; border-radius: 9px; font-size: 0.76rem; margin-top: 9px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.38; }
+.alert-info { background: #E0F2FE; color: #075985; }
+.alert-warn { background: #FEF3C7; color: #92400E; }
+
+.gate-notice {
+  text-align: center; padding: 24px 14px; background: var(--surface); border-radius: var(--radius);
+  border: 1.5px dashed var(--border); color: var(--muted); margin-bottom: 12px; font-size: 0.82rem;
+}
+
+/* BUSCA & ACORDEÃO */
+.search-bar-wrap { position: relative; margin-bottom: 9px; }
+.search-bar-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.82rem; }
+.search-bar-wrap input { padding: 8px 30px 8px 32px; font-size: 0.82rem; }
+.search-clear-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: var(--soft); border: none; width: 20px; height: 20px; border-radius: 50%;
+  color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 0.7rem;
+}
+
+.cat-accordion-list { display: flex; flex-direction: column; gap: 6px; }
+.cat-btn {
+  width: 100%; background: var(--gold-grad); color: #fff; border: none;
+  padding: 10px 13px; border-radius: 10px; font-weight: 600; font-size: 0.84rem;
+  display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left;
+}
+.cat-btn-right { display: flex; align-items: center; gap: 7px; }
+.cat-count-pill {
+  background: rgba(255,255,255,0.24); color: #fff; min-width: 22px; height: 20px;
+  padding: 0 6px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cat-count-pill.has-items { background: #fff; color: var(--primary); }
+.cat-chevron { font-size: 0.72rem; opacity: 0.85; transition: transform 0.2s; }
+.cat-block.open .cat-chevron { transform: rotate(180deg); }
+.cat-panel { display: none; padding: 6px 0 2px 0; }
+.cat-block.open .cat-panel { display: block; }
+
+/* PRODUTOS */
+.prod-rows { display: flex; flex-direction: column; gap: 5px; }
+.prod-row {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 9px; display: flex; align-items: center; gap: 9px;
+}
+.prod-row.selected { border-color: var(--gold); background: #FFFDF9; }
+.prod-row.is-esgotado { opacity: 0.42; }
+
+.prod-thumb {
+  width: 46px; height: 46px; border-radius: 7px; background: var(--soft);
+  flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+}
+.prod-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+.prod-info { flex: 1; min-width: 0; }
+.prod-title {
+  font-size: 0.77rem; font-weight: 500; color: var(--text); line-height: 1.24;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;
+}
+.prod-meta-line {
+  font-size: 0.69rem; color: var(--muted); margin-top: 2px;
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+}
+.txt-esgotado { color: var(--danger); font-weight: 700; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.3px; }
+.txt-prazo { color: #0369A1; font-weight: 600; font-size: 0.69rem; }
+.txt-encomenda { color: var(--warning); font-weight: 600; font-size: 0.69rem; }
+
+.qty-box { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.qty-btn {
+  width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--gold-grad);
+  color: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.qty-btn:disabled { background: #E2DCD5; color: #9A8F8A; cursor: not-allowed; }
+.qty-val { min-width: 17px; text-align: center; font-weight: 700; font-size: 0.82rem; }
+
+/* EMBALAGENS / BASES */
+.bases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 9px; }
+.base-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+  overflow: hidden; cursor: pointer; transition: all 0.16s; display: flex; flex-direction: column; position: relative;
+}
+.base-card:hover { border-color: var(--gold-light); transform: translateY(-2px); box-shadow: 0 5px 14px rgba(62,39,35,0.06); }
+.base-card.selected { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.base-card.is-esgotado { opacity: 0.42; cursor: not-allowed; }
+.base-card.is-esgotado:hover { transform: none; box-shadow: none; }
+
+.base-imgs {
+  height: 105px; background: #FAF7F3; display: flex; align-items: center; justify-content: center;
+  gap: 4px; padding: 7px; position: relative;
+}
+.base-imgs img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
+.base-imgs.has-two img { width: 49%; }
+.base-check-mark {
+  position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold); color: #fff; display: none; align-items: center; justify-content: center; font-size: 0.68rem;
+}
+.base-card.selected .base-check-mark { display: flex; }
+.base-zoom-btn {
+  position: absolute; bottom: 5px; right: 5px; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); border: 1px solid var(--border); color: var(--muted);
+  display: flex; align-items: center; justify-content: center; font-size: 0.65rem; cursor: zoom-in;
+}
+.base-info { padding: 8px 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* BLOCO CORPORATIVO */
+.corp-pricing-box {
+  background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+  border: 1.5px solid #5EEAD4; border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+}
+.price-table-wrap { overflow-x: auto; margin-top: 8px; }
+.price-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); font-size: 0.8rem; }
+.price-table th { background: #0F172A; color: #fff; padding: 8px 9px; text-align: left; font-size: 0.7rem; text-transform: uppercase; }
+.price-table td { padding: 8px 9px; border-bottom: 1px solid var(--border); }
+.price-table tr.tier-row { cursor: pointer; }
+.price-table tr.tier-row:hover { background: #F0FDFA; }
+.price-table tr.tier-row.active-tier { background: #CCFBF1; font-weight: 700; }
+.unit-strike { text-decoration: line-through; color: var(--muted); font-size: 0.72rem; margin-right: 4px; font-weight: 400; }
+.unit-final { color: var(--success); font-weight: 700; font-size: 0.9rem; }
+.save-pill { background: #DCFCE7; color: #166534; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+
+.corp-qty-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-top: 10px;
+}
+.kit-qty-control { display: inline-flex; align-items: center; gap: 8px; background: var(--soft); border: 1.5px solid var(--gold); border-radius: 9px; padding: 4px 8px; }
+.kit-qty-input { width: 56px; text-align: center; border: none; background: transparent; font-size: 0.98rem; font-weight: 700; color: var(--primary); outline: none; }
+
+.personalize-box { background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 10px; padding: 11px; margin-top: 10px; }
+.radio-choice {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; background: #fff;
+  border: 1px solid var(--border); border-radius: 9px; cursor: pointer; margin-top: 6px; font-size: 0.78rem; font-weight: 500;
+}
+.radio-choice.active { border-color: var(--gold); background: #FFFDF7; font-weight: 600; }
+.radio-choice input { margin-top: 2px; width: 14px; height: 14px; accent-color: var(--gold); }
+
+/* BARRA INFERIOR FIXA COM FAIXA DE PROGRESSO ESCURA DESTACADA */
+.sticky-checkout-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #FFFDF9;
+  border-top: 2px solid var(--primary); box-shadow: 0 -8px 28px rgba(46, 35, 32, 0.18);
+  z-index: 2100;
+}
+.sticky-wrap { max-width: 860px; margin: 0 auto; }
+
+/* Faixa destacada de progresso (não se mistura com os cards brancos!) */
+.bottom-progress-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--primary); color: #fff;
+  padding: 8px 12px;
+}
+.steps-guide {
+  flex: 1; display: flex; justify-content: space-between; align-items: flex-start; position: relative;
+}
+.steps-guide::before {
+  content: ''; position: absolute; top: 9px; left: 10%; right: 10%; height: 1.5px;
+  background: rgba(255,255,255,0.22); z-index: 1;
+}
+.step-node { flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 2px; }
+.step-circle {
+  width: 19px; height: 19px; border-radius: 50%; margin: 0 auto 3px;
+  background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.45); color: rgba(255,255,255,0.85);
+  font-size: 0.63rem; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.step-node.active .step-circle { background: #F59E0B; border-color: #FDE68A; color: #1E1B18; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+body.modo-corp .step-node.active .step-circle { background: #14B8A6; border-color: #99F6E4; color: #0F172A; }
+.step-node.done .step-circle { background: #22C55E; border-color: #86EFAC; color: #fff; }
+.step-caption { font-size: 0.6rem; color: rgba(255,255,255,0.72); font-weight: 500; line-height: 1.1; display: block; white-space: nowrap; }
+.step-node.active .step-caption { color: #FDE68A; font-weight: 700; }
+body.modo-corp .step-node.active .step-caption { color: #99F6E4; }
+.step-node.done .step-caption { color: #BBF7D0; font-weight: 600; }
+
+.btn-trash-clear {
+  background: #EF4444; border: 1.5px solid #FCA5A5; color: #fff;
+  width: 34px; height: 34px; border-radius: 9px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.btn-trash-clear:hover { transform: scale(1.06); background: #DC2626; }
+.btn-trash-clear.pulse-trash {
+  animation: trashPulse 1.1s infinite;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+}
+@keyframes trashPulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0.85); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(239,68,68,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+}
+
+.sticky-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 9px 12px 10px 12px;
+}
+.sticky-total-price { font-size: 1.08rem; font-weight: 700; color: var(--primary); }
+.sticky-meta { font-size: 0.7rem; color: var(--muted); }
+.sticky-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+.btn {
+  padding: 9px 13px; border-radius: 9px; border: none; font-weight: 600; font-size: 0.8rem;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary { background: var(--gold-grad); color: #fff; }
+.btn-secondary { background: var(--soft); color: var(--primary); border: 1px solid var(--border); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-wpp { background: var(--wpp); color: #fff; }
+
+/* MODAIS */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.58);
+  z-index: 2000; justify-content: center; align-items: center; padding: 14px; overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+.modal-card { background: #fff; border-radius: var(--radius); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: 0 18px 45px rgba(0,0,0,0.22); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.modal-close { background: var(--soft); border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.summary-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.82rem; }
+.summary-line.total { border-bottom: none; font-size: 1rem; font-weight: 700; color: var(--primary); padding-top: 8px; }
+
+/* MODAL INFORMATIVO DA LIXEIRA POSICIONADO ACIMA DA BARRA */
+.guide-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+  z-index: 2050; justify-content: flex-end; align-items: flex-end; padding: 14px; padding-bottom: 142px;
+}
+.guide-overlay.open { display: flex; }
+.guide-bubble {
+  background: #fff; border-radius: 14px; padding: 16px; max-width: 350px; width: 100%;
+  margin-left: auto; border: 2px solid #EF4444; box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  position: relative; animation: popUp 0.25s ease;
+}
+@keyframes popUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.guide-arrow {
+  text-align: right; color: #EF4444; font-size: 1.3rem; margin-top: 6px; padding-right: 6px;
+  animation: bounceArrow 0.9s infinite;
+}
+@keyframes bounceArrow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+.toast {
+  position: fixed; top: 14px; right: 14px; background: #0F172A; color: #fff;
+  padding: 10px 14px; border-radius: 10px; z-index: 3000; font-size: 0.78rem; font-weight: 600;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25); display: none; max-width: 330px;
+}
+.toast.show { display: block; }
+
+@media (max-width: 640px) {
+  .city-grid { grid-template-columns: 1fr; }
+  .slots-grid { grid-template-columns: 1fr; }
+  .bases-grid { grid-template-columns: repeat(2, 1fr); }
+  .sticky-inner { flex-direction: column; align-items: stretch; }
+  .sticky-actions { width: 100%; }
+  .sticky-actions .btn { flex: 1; }
+  .step-caption { font-size: 0.56rem; }
+  .guide-overlay { padding-bottom: 162px; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<div class="container">
+  <header class="top-header">
+    <div class="header-top-row">
+      <div class="brand-title">
+        <span id="pageBrandTitle">🎁 Monte sua Cesta</span>
+        <span class="mode-tag" id="pageModeBadge" style="display:none;">Corporativo</span>
+      </div>
+      <a href="https://www.mundocarol.com.br/" class="btn-top-link"><i class="fas fa-home"></i> Site</a>
+    </div>
+    <p class="subtitle" id="pageSubtitle">Personalize seu presente em poucos passos.</p>
+  </header>
+
+  <section class="card-box" id="step1Card">
+    <div class="section-heading">
+      <span><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> 1. Cidade, Data e Horário</span>
+      <span class="section-sub" id="shippingPreviewTag" style="color:var(--gold);font-weight:600;">Escolha o destino</span>
+    </div>
+
+    <div class="city-grid">
+      <div>
+        <label class="form-label" for="citySelect">Cidade ou Retirada na Loja *</label>
+        <select id="citySelect" class="form-control" onchange="onCityChange()">
+          <option value="">Selecione onde deseja receber...</option>
+          <option value="Belo Horizonte">Belo Horizonte</option>
+          <option value="Betim">Betim</option>
+          <option value="Contagem">Contagem</option>
+          <option value="Sabará">Sabará</option>
+          <option value="Ibirité">Ibirité</option>
+          <option value="Ribeirão das Neves">Ribeirão das Neves</option>
+          <option value="Santa Luzia">Santa Luzia</option>
+          <option value="Vespasiano">Vespasiano</option>
+          <option value="Lagoa Santa">Lagoa Santa</option>
+          <option value="Nova Lima">Nova Lima</option>
+          <option value="Retirada na Loja - São Geraldo BH">Retirada na Loja (São Geraldo - BH)</option>
+          <option value="outra">🚚 Outra Cidade (Correios / Transportadora)</option>
+        </select>
+      </div>
+      <div id="cepWrap" style="display:none;">
+        <label class="form-label" for="cepInput">CEP de Destino *</label>
+        <input type="text" id="cepInput" class="form-control" maxlength="9" placeholder="00000-000" oninput="formatCep(this)">
+      </div>
+    </div>
+
+    <div id="outraCidadeAlert" class="alert-inline alert-info" style="display:none;">
+      <i class="fas fa-shipping-fast" style="margin-top:2px;"></i>
+      <div>Mostraremos apenas itens próprios para envio. Ao finalizar, seu pedido e CEP vão para o atendente calcular o frete no WhatsApp.</div>
+    </div>
+
+    <div class="schedule-box" id="scheduleBox" style="display:none;">
+      <label class="form-label" id="calTitleHint">Qual a data de entrega/retirada do seu kit? *</label>
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <button type="button" class="cal-nav-btn" onclick="moveCalMonth(-1)">◀ Anterior</button>
+          <span class="cal-month" id="calMonthTitle"></span>
+          <button type="button" class="cal-nav-btn" onclick="moveCalMonth(1)">Próximo ▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <div class="slots-wrap" id="slotsWrap" style="display:none;">
+        <label class="form-label" id="slotsLabel">Escolha o horário para o dia selecionado *</label>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gate-notice" id="gateNotice">
+    <i class="fas fa-calendar-check" style="font-size:1.4rem;color:var(--gold);margin-bottom:6px;display:block;"></i>
+    <span id="gateNoticeText">Selecione a <strong>cidade</strong>, a <strong>data</strong> e o <strong>horário</strong> acima para liberar os itens disponíveis.</span>
+  </div>
+
+  <div id="catalogWorkspace" style="display:none;">
+    <section class="card-box">
+      <div class="section-heading">
+        <span><i class="fas fa-gift" style="color:var(--gold);"></i> 2. Itens do Kit</span>
+        <span class="section-sub" id="minItemsHint">Mínimo de 2 itens</span>
+      </div>
+
+      <div class="search-bar-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="form-control" placeholder="Buscar produto por nome ou código..." oninput="onSearchInput()">
+        <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div id="catalogLoading" style="text-align:center;padding:16px;color:var(--muted);">
+        <i class="fas fa-spinner fa-spin"></i> Carregando...
+      </div>
+
+      <div id="searchResultsBox" style="display:none;"></div>
+      <div class="cat-accordion-list" id="catAccordionList"></div>
+    </section>
+
+    <section class="card-box">
+      <div class="section-heading">
+        <span><i class="fas fa-box-open" style="color:var(--gold);"></i> 3. Embalagem / Base</span>
+        <span class="section-sub" id="selectedBaseLabel">Nenhuma selecionada</span>
+      </div>
+      <div class="bases-grid" id="basesGrid"></div>
+    </section>
+
+    <section class="corp-pricing-box" id="corpPricingSection" style="display:none;">
+      <div class="section-heading" style="margin-bottom:4px;">
+        <span><i class="fas fa-chart-line" style="color:var(--gold);"></i> 4. Quantidade &amp; Descontos Progressivos</span>
+        <span class="mode-tag" id="corpUnitBadge">Monte 1 kit modelo acima</span>
+      </div>
+      <p class="section-sub" style="margin-bottom:8px;">Clique em qualquer faixa abaixo para aplicar a quantidade com desconto:</p>
+
+      <div class="price-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Quantidade</th>
+              <th>Desconto</th>
+              <th>Valor por Kit</th>
+              <th>Economia / Kit</th>
+              <th>Total Estimado</th>
+            </tr>
+          </thead>
+          <tbody id="corpPriceTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="corp-qty-bar">
+        <div>
+          <strong style="font-size:0.84rem;color:var(--primary);">Quantidade desejada de kits:</strong>
+          <div style="font-size:0.72rem;color:var(--muted);" id="corpMinNote">Mínimo: 5 kits</div>
+        </div>
+        <div class="kit-qty-control">
+          <button class="qty-btn" type="button" onclick="changeCorpQty(-1)">-</button>
+          <input type="number" id="corpQtyInput" class="kit-qty-input" value="5" min="1" onchange="setCorpQty(this.value)">
+          <button class="qty-btn" type="button" onclick="changeCorpQty(1)">+</button>
+        </div>
+      </div>
+
+      <div id="corpStockWarning" class="alert-inline alert-warn" style="display:none;"></div>
+
+      <div class="personalize-box">
+        <strong style="font-size:0.82rem;color:#92400E;"><i class="fas fa-paint-brush"></i> Personalização Corporativa (Logo, Cores, Tag ou Mensagem por Colaborador)</strong>
+        <label class="radio-choice active" id="lblPersNao">
+          <input type="radio" name="corpPersonalizar" value="nao" checked onchange="togglePersonalize(false)">
+          <span>Não preciso de personalização com logo/identidade — quero os kits no padrão selecionado.</span>
+        </label>
+        <label class="radio-choice" id="lblPersSim">
+          <input type="radio" name="corpPersonalizar" value="sim" onchange="togglePersonalize(true)">
+          <span>Sim! Quero personalizar com logo da empresa, fita/tag especial ou textos personalizados (Orçamento pelo WhatsApp).</span>
+        </label>
+        <div id="personalizeNotesWrap" style="display:none;margin-top:8px;">
+          <label class="form-label" for="personalizeNotes">Conte como gostaria da personalização (opcional):</label>
+          <textarea id="personalizeNotes" class="form-control" rows="2" placeholder="Ex: Caixa com logo da empresa, fita azul e cartão com o nome de cada colaborador..."></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- BARRA FIXA INFERIOR: FAIXA DESTACADA 5 PASSOS + LIXEIRA + TOTAL + BOTÕES -->
+<div class="sticky-checkout-bar">
+  <div class="sticky-wrap">
+    <div class="bottom-progress-row">
+      <div class="steps-guide">
+        <div class="step-node active" id="st1">
+          <div class="step-circle">1</div>
+          <span class="step-caption">Cidade/Data</span>
+        </div>
+        <div class="step-node" id="st2">
+          <div class="step-circle">2</div>
+          <span class="step-caption">Itens</span>
+        </div>
+        <div class="step-node" id="st3">
+          <div class="step-circle">3</div>
+          <span class="step-caption">Base</span>
+        </div>
+        <div class="step-node" id="st4">
+          <div class="step-circle">4</div>
+          <span class="step-caption" id="st4Label">Resumo</span>
+        </div>
+        <div class="step-node" id="st5">
+          <div class="step-circle">5</div>
+          <span class="step-caption">Agendamento</span>
+        </div>
+      </div>
+      <button type="button" class="btn-trash-clear" id="btnTrashClear" onclick="closeTrashGuide(); openModal('clearConfirmModal')" title="Limpar todo o pedido">
+        <i class="fas fa-trash-alt"></i>
+      </button>
+    </div>
+
+    <div class="sticky-inner">
+      <div>
+        <div class="sticky-total-price" id="stickyTotalText">Kit: R$ 0,00</div>
+        <div class="sticky-meta" id="stickyMetaText">Escolha cidade, data e horário</div>
+      </div>
+      <div class="sticky-actions" id="stickyActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL INFORMATIVO APONTANDO PARA A LIXEIRA (SE JÁ HOUVER ITENS SELECIONADOS) -->
+<div class="guide-overlay" id="savedDraftGuideModal" onclick="closeTrashGuide()">
+  <div class="guide-bubble" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <strong style="color:var(--primary);font-size:0.92rem;"><i class="fas fa-shopping-basket" style="color:var(--gold);"></i> Você já tem itens selecionados!</strong>
+      <button class="modal-close" onclick="closeTrashGuide()">&times;</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text);line-height:1.45;margin-bottom:10px;">
+      Quer começar e montar um kit novinho do zero?<br>
+      <strong>Clique na lixeira vermelha (<i class="fas fa-trash-alt" style="color:#EF4444;"></i>)</strong> no canto direito da barra abaixo para limpar tudo!
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-primary" onclick="closeTrashGuide()" style="width:100%;">Entendi, continuar</button>
+    </div>
+    <div class="guide-arrow"><i class="fas fa-arrow-down"></i></div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAÇÃO DA LIXEIRA -->
+<div class="modal-overlay" id="clearConfirmModal">
+  <div class="modal-card" style="max-width:420px;">
+    <div class="modal-head">
+      <h3 style="color:var(--danger);font-size:0.98rem;"><i class="fas fa-trash-alt"></i> Limpar todo o pedido?</h3>
+      <button class="modal-close" onclick="closeModal('clearConfirmModal')">&times;</button>
+    </div>
+    <p style="font-size:0.86rem;line-height:1.48;margin-bottom:16px;color:var(--text);">
+      Ao confirmar, <strong>todas as suas seleções serão apagadas</strong> (itens escolhidos, embalagem, cidade e data/horário) e você começará a montagem novamente do zero.
+    </p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('clearConfirmModal')">Cancelar</button>
+      <button type="button" class="btn btn-danger" onclick="executeClearAll()"><i class="fas fa-check"></i> Sim, limpar tudo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRAZO INSUFICIENTE -->
+<div class="modal-overlay" id="leadTimeModal">
+  <div class="modal-card" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 style="color:var(--warning);font-size:0.98rem;"><i class="fas fa-clock"></i> Prazo de Produção / Reposição</h3>
+      <button class="modal-close" onclick="declineLeadTimeChange()">&times;</button>
+    </div>
+    <p id="leadTimeModalMsg" style="font-size:0.86rem;line-height:1.48;margin-bottom:14px;"></p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" onclick="acceptLeadTimeDateChange()">
+        <i class="fas fa-calendar-alt"></i> Alterar data de entrega
+      </button>
+      <button type="button" class="btn btn-secondary" id="btnKeepOriginalDate" onclick="declineLeadTimeChange()">
+        Não incluir este produto e manter para --/--
+      </button>
+      <a id="leadTimeWppLink" href="#" target="_blank" style="text-align:center;font-size:0.76rem;color:#15803D;font-weight:600;margin-top:4px;text-decoration:underline;">
+        <i class="fab fa-whatsapp"></i> Ficou com dúvida sobre este prazo? Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ROTA ENCERRADA -->
+<div class="modal-overlay" id="routeClosedModal">
+  <div class="modal-card" style="max-width:460px;">
+    <div class="modal-head">
+      <h3 style="color:var(--danger);font-size:0.98rem;"><i class="fas fa-clock"></i> Horário Encerrado</h3>
+      <button class="modal-close" onclick="closeModal('routeClosedModal')">&times;</button>
+    </div>
+    <p id="routeClosedMsg" style="font-size:0.86rem;line-height:1.45;margin-bottom:12px;"></p>
+    <div id="routeClosedOptions" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+</div>
+
+<!-- MODAL RESUMO -->
+<div class="modal-overlay" id="summaryModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 style="font-size:0.98rem;"><i class="fas fa-receipt"></i> Resumo do Kit</h3>
+      <button class="modal-close" onclick="closeModal('summaryModal')">&times;</button>
+    </div>
+    <div id="summaryModalBody"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;" id="summaryModalFooter"></div>
+  </div>
+</div>
+
+<!-- MODAL ZOOM IMAGEM -->
+<div class="modal-overlay" id="zoomModal" onclick="closeModal('zoomModal')">
+  <div class="modal-card" style="max-width:460px;text-align:center;" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h4 id="zoomTitle" style="font-size:0.9rem;">Produto</h4>
+      <button class="modal-close" onclick="closeModal('zoomModal')">&times;</button>
+    </div>
+    <div id="zoomBody" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;"></div>
+  </div>
+</div>
+
+<script>
+const SB_URL = 'https://whjjiqaovwwrtkwfrxhi.supabase.co';
+const SB_KEY = 'sb_publishable_Bl1MrK7ALx_DhzjqOTs6xw_mlEWfuQd';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+const OP_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
+const OP_KEY = 'sb_publishable_dRtQpDoA5HPPPCpIEzpL5w_NEk3z-G_';
+const sbOp = window.supabase.createClient(OP_URL, OP_KEY);
+
+const SHIPPING_RATES = {
+  'Belo Horizonte': [{ min: 1, max: 120.00, cost: 17.90 }, { min: 120.01, max: 179.89, cost: 14.90 }, { min: 179.90, max: 99999, cost: 0.00 }],
+  'Betim': [{ min: 1, max: 120.00, cost: 69.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
+  'Contagem': [{ min: 1, max: 120.00, cost: 29.90 }, { min: 120.01, max: 179.89, cost: 24.90 }, { min: 179.90, max: 99999, cost: 19.90 }],
+  'Sabará': [{ min: 1, max: 120.00, cost: 39.90 }, { min: 120.01, max: 179.89, cost: 26.90 }, { min: 179.90, max: 99999, cost: 22.90 }],
+  'Ibirité': [{ min: 1, max: 120.00, cost: 59.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
+  'Ribeirão das Neves': [{ min: 1, max: 120.00, cost: 59.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
+  'Santa Luzia': [{ min: 1, max: 120.00, cost: 49.90 }, { min: 120.01, max: 179.89, cost: 44.90 }, { min: 179.90, max: 99999, cost: 39.90 }],
+  'Vespasiano': [{ min: 1, max: 120.00, cost: 49.90 }, { min: 120.01, max: 179.89, cost: 44.90 }, { min: 179.90, max: 99999, cost: 39.90 }],
+  'Lagoa Santa': [{ min: 1, max: 120.00, cost: 59.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
+  'Nova Lima': [{ min: 1, max: 120.00, cost: 59.90 }, { min: 120.01, max: 179.89, cost: 54.90 }, { min: 179.90, max: 99999, cost: 44.90 }],
+  'Retirada na Loja - São Geraldo BH': [{ min: 0, max: 99999, cost: 0.00 }]
+};
+
+const HOLIDAYS = {
+  '2026-12-08': 'Feriado (Imaculada Conceição)', '2027-02-09': 'Feriado (Carnaval)',
+  '2027-03-26': 'Feriado (Sexta-feira Santa)', '2027-04-21': 'Feriado (Tiradentes)',
+  '2027-05-01': 'Feriado (Dia do Trabalho)', '2027-05-27': 'Feriado (Corpus Christi)',
+  '2027-08-15': 'Feriado (Assunção)', '2027-09-07': 'Feriado (Independência)',
+  '2027-10-12': 'Feriado (N. Sra. Aparecida)', '2027-11-02': 'Feriado (Finados)',
+  '2027-11-15': 'Feriado (República)', '2027-11-20': 'Feriado (Consciência Negra)',
+  '2027-12-08': 'Feriado (Imaculada Conceição)'
+};
+
+const SPECIAL_DATES_ROUTES = {
+  '2026-12-25': { desc: 'Natal', routes: [{ start: '09:00', end: '12:00', label: '09:00 às 12:00' }] },
+  '2027-01-01': { desc: 'Ano Novo', routes: [{ start: '09:00', end: '12:00', label: '09:00 às 12:00' }] },
+  '2027-06-12': { desc: 'Dia dos Namorados', routes: [
+    { start: '07:30', end: '11:30', label: '07:30 às 11:30' },
+    { start: '11:30', end: '15:30', label: '11:30 às 15:30' },
+    { start: '15:30', end: '19:00', label: '15:30 às 19:00' }
+  ]}
+};
+
+const ROUTE_TIMES = {
+  tuesdayToFriday: [
+    { start: '07:30', end: '10:30', label: '07:30 às 10:30' },
+    { start: '08:30', end: '11:00', label: '08:30 às 11:00' },
+    { start: '09:30', end: '12:00', label: '09:30 às 12:00' },
+    { start: '13:30', end: '15:30', label: '13:30 às 15:30' },
+    { start: '14:30', end: '16:30', label: '14:30 às 16:30' },
+    { start: '15:30', end: '17:30', label: '15:30 às 17:30' },
+    { start: '17:00', end: '19:00', label: '17:00 às 19:00' },
+    { start: '19:30', end: '21:30', label: '19:30 às 21:30 (+ R$ 29,90 noturna)', fee: 29.90, deliveryOnly: true, cutoffHour: 18, cutoffMinute: 0 }
+  ],
+  mondaySaturdayHoliday: [
+    { start: '09:00', end: '10:30', label: '09:00 às 10:30' },
+    { start: '10:30', end: '12:30', label: '10:30 às 12:30' },
+    { start: '12:00', end: '14:00', label: '12:00 às 14:00' },
+    { start: '13:00', end: '15:00', label: '13:00 às 15:00' }
+  ]
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+const currentMode = (urlParams.get('modo') === 'corporativo' || window.location.pathname.toLowerCase().includes('corporativo')) ? 'corporativo' : 'varejo';
+
+let allItems = [];
+let config = {
+  taxa_montagem_varejo: 34.90, minimo_itens_varejo: 2, corp_qtd_minima: 5,
+  corp_faixas_desconto: [{min:1,max:4,desconto:0},{min:5,max:9,desconto:5},{min:10,max:19,desconto:10},{min:20,max:99999,desconto:15}],
+  corp_faixas_montagem: [{min:0,max:50,taxa:15.00},{min:50.01,max:100,taxa:18.00},{min:100.01,max:200,taxa:20.00},{min:200.01,max:999999,taxa:25.00}],
+  datas_especiais: ['2026-12-25', '2027-01-01', '2027-06-12'],
+  whatsapp_varejo: '5531983238087', whatsapp_corporativo: '5531983238087',
+  url_pedido_venda: 'https://mundocarol.github.io/pedidovenda/'
+};
+
+let lojaOfflineData = null;
+let calMonth = new Date().getMonth();
+let calYear = new Date().getFullYear();
+
+let selectedCity = '';
+let selectedCep = '';
+let selectedDateStr = '';
+let selectedTimeSlot = '';
+let selectedTimeFee = 0;
+
+let selectedProducts = {};
+let selectedBaseId = null;
+let corpKitQty = 5;
+let corpWantsPersonalize = false;
+let openCategory = null;
+
+let pendingLeadItem = null;
+let minCalendarDaysFilter = 0;
+
+const PLACEHOLDER_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="#F5F0EA"/><text x="40" y="44" font-size="10" text-anchor="middle" fill="#9E8B83" font-family="sans-serif">Sem foto</text></svg>`);
+
+function fmtBRL(v) { return 'R$ ' + (Number(v) || 0).toFixed(2).replace('.', ','); }
+function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function showToast(msg, ms = 3200) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), ms); }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function toYMD(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function parseYMD(s) { const [y,m,d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+function getDaysUntilDate(ds) {
+  if (!ds) return 9999;
+  const t = new Date(); t.setHours(0,0,0,0);
+  const d = parseYMD(ds); d.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+
+function openGestorSecret() { window.open('gestor.html', '_blank'); }
+document.addEventListener('keydown', (e) => { if (e.ctrlKey && e.key.toLowerCase() === 'm') { e.preventDefault(); openGestorSecret(); } });
+document.addEventListener('touchstart', (e) => { if (e.touches.length === 3) openGestorSecret(); });
+
+async function initApp() {
+  applyModeUI();
+  await Promise.all([loadConfig(), loadProducts(), fetchLojaStatus()]);
+  if (currentMode === 'corporativo') {
+    corpKitQty = Number(config.corp_qtd_minima) || 5;
+    document.getElementById('corpQtyInput').value = corpKitQty;
+  }
+  restoreLocalDraft();
+  renderAll();
+  checkAndShowTrashGuide();
+}
+
+function checkAndShowTrashGuide() {
+  const hasProds = Object.values(selectedProducts).some(q => q > 0);
+  const hasBase = Boolean(selectedBaseId);
+  if (hasProds || hasBase) {
+    document.getElementById('btnTrashClear').classList.add('pulse-trash');
+    openModal('savedDraftGuideModal');
+  }
+}
+
+function closeTrashGuide() {
+  closeModal('savedDraftGuideModal');
+  document.getElementById('btnTrashClear').classList.remove('pulse-trash');
+}
+
+function applyModeUI() {
+  const isCorp = currentMode === 'corporativo';
+  document.body.classList.toggle('modo-corp', isCorp);
+  document.getElementById('pageBrandTitle').textContent = isCorp ? '🏢 Kits Corporativos' : '🎁 Monte sua Cesta';
+  document.getElementById('pageModeBadge').style.display = isCorp ? 'inline-block' : 'none';
+  document.getElementById('pageSubtitle').textContent = isCorp
+    ? 'Monte seu kit modelo em poucos passos e veja os descontos por quantidade.'
+    : 'Monte seu presente em poucos passos simples e rápidos.';
+  document.getElementById('st4Label').textContent = isCorp ? 'Qtd/Desc' : 'Resumo';
+  document.getElementById('minItemsHint').textContent = isCorp ? 'Monte os itens de 1 kit' : `Mínimo de ${config.minimo_itens_varejo} itens`;
+  document.getElementById('corpPricingSection').style.display = isCorp ? 'block' : 'none';
+}
+
+async function loadConfig() {
+  const { data } = await sb.from('mc_config').select('*').eq('id', 1).maybeSingle();
+  if (data) config = { ...config, ...data };
+}
+
+async function loadProducts() {
+  const { data } = await sb.from('mc_produtos').select('*').order('ordem', { ascending: true }).order('id', { ascending: true });
+  if (data) allItems = data;
+  document.getElementById('catalogLoading').style.display = 'none';
+}
+
+async function fetchLojaStatus() {
+  try {
+    const { data } = await sbOp.from('loja_status').select('offline_data').eq('id', 1).maybeSingle();
+    if (data) lojaOfflineData = data.offline_data || null;
+  } catch (e) {}
+}
+
+// ==================== CALENDÁRIO E HORÁRIOS ====================
+function isSpecialDateStr(ds) {
+  if (SPECIAL_DATES_ROUTES[ds]) return true;
+  if (Array.isArray(config.datas_especiais) && config.datas_especiais.includes(ds)) return true;
+  return false;
+}
+
+function getRoutesForDate(dateObj) {
+  const ds = toYMD(dateObj);
+  const dow = dateObj.getDay();
+  const isPickup = selectedCity === 'Retirada na Loja - São Geraldo BH';
+  let routes = [];
+  if (SPECIAL_DATES_ROUTES[ds]) routes = SPECIAL_DATES_ROUTES[ds].routes;
+  else if (dow === 0) routes = [];
+  else if (HOLIDAYS[ds] || dow === 1 || dow === 6) routes = ROUTE_TIMES.mondaySaturdayHoliday;
+  else routes = ROUTE_TIMES.tuesdayToFriday;
+  return routes.filter(r => !(isPickup && r.deliveryOnly));
+}
+
+function getRouteCutoffInfo(route, dateObj) {
+  const now = new Date();
+  if (toYMD(dateObj) !== toYMD(now)) return { closed: false, cutoffStr: '' };
+  const currentMins = now.getHours() * 60 + now.getMinutes();
+  let cutoffMins;
+  if (route.cutoffHour !== undefined) cutoffMins = route.cutoffHour * 60 + (route.cutoffMinute || 0);
+  else {
+    const [sh, sm] = route.start.split(':').map(Number);
+    cutoffMins = (sh * 60 + sm) - 30;
+  }
+  const cH = String(Math.floor(cutoffMins / 60)).padStart(2, '0');
+  const cM = String(cutoffMins % 60).padStart(2, '0');
+  return { closed: currentMins >= cutoffMins, cutoffStr: `${cH}:${cM}` };
+}
+
+function isDayAvailable(dateObj, requiredMinDays = 0) {
+  const ds = toYMD(dateObj);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const minDate = new Date(today);
+  minDate.setDate(today.getDate() + requiredMinDays);
+  if (dateObj < minDate) return false;
+  if (lojaOfflineData && ds === lojaOfflineData) return false;
+  const routes = getRoutesForDate(dateObj);
+  if (routes.length === 0) return false;
+  return routes.some(r => !getRouteCutoffInfo(r, dateObj).closed);
+}
+
+function findEarliestAvailableDate(requiredDays) {
+  const d = new Date(); d.setHours(0,0,0,0);
+  for (let i = 0; i < 90; i++) {
+    const cand = new Date(d);
+    cand.setDate(d.getDate() + i);
+    if (isDayAvailable(cand, requiredDays)) return cand;
+  }
+  const fallback = new Date(d);
+  fallback.setDate(d.getDate() + requiredDays);
+  return fallback;
+}
+
+function moveCalMonth(delta) {
+  calMonth += delta;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  const months = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('calMonthTitle').textContent = `${months[calMonth]} ${calYear}`;
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  let html = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d => `<div class="cal-wday">${d}</div>`).join('');
+
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-day disabled"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(calYear, calMonth, d);
+    const ds = toYMD(dateObj);
+    const avail = isDayAvailable(dateObj, minCalendarDaysFilter);
+    const isSel = selectedDateStr === ds;
+    let cls = 'cal-day';
+    if (!avail) cls += ' disabled';
+    else if (isSpecialDateStr(ds)) cls += ' special';
+    else if (HOLIDAYS[ds]) cls += ' holiday';
+    if (isSel) cls += ' selected';
+    html += `<div class="${cls}" ${avail ? `onclick="selectDate('${ds}')"` : ''}>${d}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+function selectDate(ds) {
+  selectedDateStr = ds;
+  selectedTimeSlot = '';
+  selectedTimeFee = 0;
+  minCalendarDaysFilter = 0;
+  document.getElementById('calTitleHint').textContent = 'Qual a data de entrega/retirada do seu kit? *';
+
+  if (isSpecialDateStr(ds)) {
+    Object.keys(selectedProducts).forEach(id => {
+      const it = allItems.find(x => String(x.id) === String(id));
+      if (it && it.bloqueado_data_especial) delete selectedProducts[id];
+    });
+    if (selectedBaseId) {
+      const b = allItems.find(x => String(x.id) === String(selectedBaseId));
+      if (b && b.bloqueado_data_especial) selectedBaseId = null;
+    }
+  }
+
+  const daysLeft = getDaysUntilDate(ds);
+  let removed = [];
+  Object.keys(selectedProducts).forEach(id => {
+    const it = allItems.find(x => String(x.id) === String(id));
+    if (it && getItemStatus(it, selectedProducts[id]).leadTime > daysLeft) {
+      removed.push(it.descricao);
+      delete selectedProducts[id];
+    }
+  });
+  if (selectedBaseId) {
+    const b = allItems.find(x => String(x.id) === String(selectedBaseId));
+    if (b && getItemStatus(b, 1).leadTime > daysLeft) {
+      removed.push(b.descricao);
+      selectedBaseId = null;
+    }
+  }
+  if (removed.length > 0) showToast(`Removidos pois precisam de mais dias: ${removed.join(', ')}`, 4200);
+
+  saveLocalDraft();
+  renderAll();
+}
+
+function renderTimeSlots() {
+  const wrap = document.getElementById('slotsWrap');
+  const grid = document.getElementById('slotsGrid');
+  if (!selectedDateStr || selectedCity === 'outra') { wrap.style.display = 'none'; return; }
+
+  const dateObj = parseYMD(selectedDateStr);
+  const routes = getRoutesForDate(dateObj).filter(r => !getRouteCutoffInfo(r, dateObj).closed);
+  wrap.style.display = 'block';
+  document.getElementById('slotsLabel').textContent = `Horários para ${dateObj.toLocaleDateString('pt-BR')} *`;
+
+  let html = routes.map(r => {
+    const val = `${r.start}-${r.end}`;
+    const isSel = selectedTimeSlot === val;
+    return `<label class="slot-chip ${isSel ? 'selected' : ''}" onclick="selectTimeSlot('${val}', ${r.fee || 0})">
+      <input type="radio" name="timeSlot" ${isSel ? 'checked' : ''}>
+      <span>${esc(r.label)}</span>
+    </label>`;
+  }).join('');
+
+  const isLater = selectedTimeSlot === 'LATER';
+  html += `<label class="slot-chip later-opt ${isLater ? 'selected' : ''}" onclick="selectTimeSlot('LATER', 0)">
+    <input type="radio" name="timeSlot" ${isLater ? 'checked' : ''}>
+    <span>Escolher horário depois (definir na etapa final)</span>
+  </label>`;
+  grid.innerHTML = html;
+}
+
+function selectTimeSlot(val, fee) {
+  selectedTimeSlot = val;
+  selectedTimeFee = Number(fee) || 0;
+
+  if (pendingLeadItem) {
+    const item = allItems.find(x => String(x.id) === String(pendingLeadItem.id));
+    if (item && getDaysUntilDate(selectedDateStr) >= pendingLeadItem.leadTime) {
+      if (pendingLeadItem.type === 'base') selectedBaseId = item.id;
+      else selectedProducts[item.id] = (selectedProducts[item.id] || 0) + 1;
+      if (pendingLeadItem.returnToCategory) openCategory = pendingLeadItem.returnToCategory;
+      showToast(`✅ Data alterada e "${item.descricao}" adicionado!`);
+    }
+    pendingLeadItem = null;
+  }
+
+  saveLocalDraft();
+  renderAll();
+}
+
+function isStep1Ready() {
+  if (!selectedCity) return false;
+  if (selectedCity === 'outra') return selectedCep.replace(/\D/g, '').length === 8;
+  return Boolean(selectedDateStr && selectedTimeSlot);
+}
+
+// ==================== CIDADE & CEP ====================
+function formatCep(inp) {
+  let v = inp.value.replace(/\D/g, '').slice(0, 8);
+  if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+  inp.value = v;
+  selectedCep = v;
+  saveLocalDraft();
+  renderAll();
+}
+
+function onCityChange() {
+  selectedCity = document.getElementById('citySelect').value;
+  const isOutra = selectedCity === 'outra';
+  document.getElementById('cepWrap').style.display = isOutra ? 'block' : 'none';
+  document.getElementById('outraCidadeAlert').style.display = isOutra ? 'flex' : 'none';
+  document.getElementById('scheduleBox').style.display = (selectedCity && !isOutra) ? 'block' : 'none';
+
+  if (isOutra) {
+    selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0; minCalendarDaysFilter = 0; pendingLeadItem = null;
+    Object.keys(selectedProducts).forEach(id => {
+      const it = allItems.find(x => String(x.id) === String(id));
+      if (it && it.bloqueado_outra_cidade) delete selectedProducts[id];
+    });
+    if (selectedBaseId) {
+      const b = allItems.find(x => String(x.id) === String(selectedBaseId));
+      if (b && b.bloqueado_outra_cidade) selectedBaseId = null;
+    }
+  } else if (selectedCity === 'Retirada na Loja - São Geraldo BH' && selectedDateStr && selectedTimeSlot && selectedTimeSlot !== 'LATER') {
+    const routes = getRoutesForDate(parseYMD(selectedDateStr));
+    if (!routes.some(r => `${r.start}-${r.end}` === selectedTimeSlot)) selectedTimeSlot = '';
+  }
+
+  saveLocalDraft();
+  renderAll();
+}
+
+// ==================== VISIBILIDADE, ESTOQUE & PRAZO ====================
+function isItemVisibleInMode(item) {
+  if (item.oculto) return false;
+  if (selectedCity === 'outra' && item.bloqueado_outra_cidade) return false;
+  if (selectedDateStr && isSpecialDateStr(selectedDateStr) && item.bloqueado_data_especial) return false;
+  if (currentMode === 'corporativo') return item.exibir_corporativo !== false;
+  return item.exibir_varejo !== false;
+}
+
+function getItemStatus(item, qtyPerKit = 1, overrideMult = null) {
+  const mult = overrideMult !== null ? overrideMult : (currentMode === 'corporativo' ? corpKitQty : 1);
+  const totalNeeded = qtyPerKit * mult;
+  const hardOutOfStock = item.esgotado || (item.controlar_estoque && item.estoque_atual <= 0 && !item.vender_sem_estoque);
+  const insufficient = item.controlar_estoque && totalNeeded > item.estoque_atual;
+  const blockedByStock = insufficient && !item.vender_sem_estoque;
+  const needsRestock = insufficient && item.vender_sem_estoque;
+
+  let leadTime = Number(item.prazo_montagem) || 0;
+  if (needsRestock || (item.controlar_estoque && item.estoque_atual <= 0 && item.vender_sem_estoque)) {
+    leadTime = (Number(item.prazo_reposicao) || 0) + (Number(item.prazo_montagem) || 0);
+  }
+
+  const daysUntil = selectedCity === 'outra' ? 9999 : getDaysUntilDate(selectedDateStr);
+  const needsDateChange = selectedCity !== 'outra' && selectedDateStr && leadTime > daysUntil;
+
+  return {
+    hardOutOfStock, blockedByStock, needsRestock, leadTime, needsDateChange,
+    maxPerKit: (item.controlar_estoque && !item.vender_sem_estoque) ? Math.floor(item.estoque_atual / mult) : 9999
+  };
+}
+
+function promptLeadTimeModal(item, type, leadTime) {
+  pendingLeadItem = { type, id: item.id, leadTime, returnToCategory: openCategory };
+  const minDateObj = findEarliestAvailableDate(leadTime);
+  const minDateBR = minDateObj.toLocaleDateString('pt-BR');
+  const curDateBR = selectedDateStr ? parseYMD(selectedDateStr).toLocaleDateString('pt-BR') : '--/--';
+
+  document.getElementById('leadTimeModalMsg').innerHTML =
+    `Você escolheu <strong>${esc(item.descricao)}</strong>, que leva <strong>${leadTime} dia(s)</strong> para produção/reposição.<br><br>Para colocar este item no seu kit, seu pedido pode ser agendado a partir do dia <strong>${minDateBR}</strong>.<br><br>Gostaria de alterar a data da entrega?`;
+
+  document.getElementById('btnKeepOriginalDate').textContent = `Não incluir este produto e manter para ${curDateBR}`;
+  const wppNum = currentMode === 'corporativo' ? config.whatsapp_corporativo : config.whatsapp_varejo;
+  document.getElementById('leadTimeWppLink').href = `https://wa.me/${wppNum}?text=${encodeURIComponent(`Olá! Estou montando um kit e vi que "${item.descricao}" precisa de ${leadTime} dia(s) (disponível a partir de ${minDateBR}). Tenho uma dúvida.`)}`;
+  openModal('leadTimeModal');
+}
+
+function acceptLeadTimeDateChange() {
+  if (!pendingLeadItem) { closeModal('leadTimeModal'); return; }
+  const minDays = pendingLeadItem.leadTime;
+  const earliest = findEarliestAvailableDate(minDays);
+  closeModal('leadTimeModal');
+
+  minCalendarDaysFilter = minDays;
+  calMonth = earliest.getMonth();
+  calYear = earliest.getFullYear();
+  selectedDateStr = '';
+  selectedTimeSlot = '';
+  selectedTimeFee = 0;
+
+  document.getElementById('calTitleHint').innerHTML = `<span style="color:var(--warning);">Escolha a nova data (a partir de ${earliest.toLocaleDateString('pt-BR')}) para incluir "${esc((allItems.find(x=>x.id===pendingLeadItem.id)||{}).descricao || '')}" *</span>`;
+  renderAll();
+  document.getElementById('step1Card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast(`Selecione uma data a partir de ${earliest.toLocaleDateString('pt-BR')} e o horário.`);
+}
+
+function declineLeadTimeChange() {
+  pendingLeadItem = null;
+  closeModal('leadTimeModal');
+}
+
+// ==================== CÁLCULO ====================
+function calcKitForQuantity(qtyKits) {
+  let itemsPerKitVal = 0, totalQtyPerKit = 0, maxLeadTime = 0;
+  const selectedList = [], stockIssues = [];
+
+  Object.entries(selectedProducts).forEach(([idStr, qty]) => {
+    if (qty <= 0) return;
+    const item = allItems.find(x => String(x.id) === String(idStr));
+    if (!item) return;
+    itemsPerKitVal += Number(item.preco_venda) * qty;
+    totalQtyPerKit += qty;
+    const st = getItemStatus(item, qty, qtyKits);
+    if (st.blockedByStock) stockIssues.push(`${item.descricao} (estoque: ${item.estoque_atual} un., precisa de ${qty * qtyKits})`);
+    if (st.leadTime > maxLeadTime) maxLeadTime = st.leadTime;
+    selectedList.push({ item, qty });
+  });
+
+  const baseItem = selectedBaseId ? allItems.find(x => String(x.id) === String(selectedBaseId)) : null;
+  let baseVal = 0;
+  if (baseItem) {
+    baseVal = Number(baseItem.preco_venda);
+    const stB = getItemStatus(baseItem, 1, qtyKits);
+    if (stB.blockedByStock) stockIssues.push(`${baseItem.descricao} (estoque: ${baseItem.estoque_atual} un., precisa de ${qtyKits})`);
+    if (stB.leadTime > maxLeadTime) maxLeadTime = stB.leadTime;
+  }
+
+  const rawKitValue = itemsPerKitVal + baseVal;
+  let montagemPerKit = 0, descontoPct = 0;
+
+  if (currentMode === 'varejo') {
+    if (totalQtyPerKit >= Number(config.minimo_itens_varejo) && baseItem) montagemPerKit = Number(config.taxa_montagem_varejo) || 0;
+  } else {
+    if (totalQtyPerKit >= 1 && baseItem) {
+      const fMatch = (config.corp_faixas_montagem || []).find(f => rawKitValue >= Number(f.min) && rawKitValue <= Number(f.max));
+      if (fMatch) montagemPerKit = Number(fMatch.taxa) || 0;
+    }
+    const dMatch = (config.corp_faixas_desconto || []).find(f => qtyKits >= Number(f.min) && qtyKits <= Number(f.max));
+    if (dMatch) descontoPct = Number(dMatch.desconto) || 0;
+  }
+
+  const kitBrutoComMontagem = rawKitValue + montagemPerKit;
+  const kitFinalComDesconto = Number((kitBrutoComMontagem * (1 - descontoPct / 100)).toFixed(2));
+  const totalProdutosFinal = Number((kitFinalComDesconto * qtyKits).toFixed(2));
+
+  let shippingPreview = 0;
+  if (selectedCity && selectedCity !== 'outra' && selectedCity !== 'Retirada na Loja - São Geraldo BH') {
+    const rates = SHIPPING_RATES[selectedCity];
+    if (rates && totalProdutosFinal > 0) {
+      for (const r of rates) {
+        if (totalProdutosFinal >= r.min && totalProdutosFinal <= r.max) { shippingPreview = r.cost; break; }
+      }
+    }
+  }
+
+  return {
+    qtyKits, selectedList, baseItem, totalQtyPerKit, itemsPerKitVal, baseVal, rawKitValue,
+    montagemPerKit, descontoPct, kitBrutoComMontagem, kitFinalComDesconto,
+    totalProdutosFinal, shippingPreview, totalGeralComFrete: totalProdutosFinal + shippingPreview + selectedTimeFee,
+    maxLeadTime, stockIssues
+  };
+}
+
+function getPricingSummary() {
+  return calcKitForQuantity(currentMode === 'corporativo' ? corpKitQty : 1);
+}
+
+// ==================== RENDERIZAÇÃO ====================
+function renderAll() {
+  if (selectedCity && selectedCity !== 'outra') {
+    renderCalendar();
+    renderTimeSlots();
+  }
+
+  const ready = isStep1Ready();
+  const gate = document.getElementById('gateNotice');
+  if (!ready) {
+    gate.style.display = 'block';
+    document.getElementById('catalogWorkspace').style.display = 'none';
+    if (!selectedCity) document.getElementById('gateNoticeText').innerHTML = 'Selecione a <strong>cidade</strong> acima para liberar o catálogo.';
+    else if (selectedCity === 'outra') document.getElementById('gateNoticeText').innerHTML = 'Informe o <strong>CEP completo</strong> acima para liberar os itens disponíveis.';
+    else if (!selectedDateStr) document.getElementById('gateNoticeText').innerHTML = 'Escolha o <strong>dia da entrega/retirada</strong> no calendário acima.';
+    else document.getElementById('gateNoticeText').innerHTML = 'Escolha um <strong>horário</strong> (ou marque "Escolher horário depois") para liberar os itens.';
+  } else {
+    gate.style.display = 'none';
+    document.getElementById('catalogWorkspace').style.display = 'block';
+    renderCatalogOrSearch();
+    renderBases();
+    if (currentMode === 'corporativo') renderCorpPriceTable();
+  }
+  updateTotalsAndBar();
+}
+
+function buildProductRowHtml(p) {
+  const qty = selectedProducts[p.id] || 0;
+  const st = getItemStatus(p, qty || 1);
+  const stNext = getItemStatus(p, qty + 1);
+  const cannotAdd = st.hardOutOfStock || stNext.blockedByStock;
+  const imgSrc = (p.imagem && p.imagem.startsWith('http')) ? p.imagem : PLACEHOLDER_IMG;
+
+  let metaExtras = '';
+  if (st.hardOutOfStock) {
+    metaExtras = `<span class="txt-esgotado">ESGOTADO</span>`;
+  } else if (st.leadTime > 0) {
+    const isRestock = st.needsRestock || (p.controlar_estoque && p.estoque_atual <= 0 && p.vender_sem_estoque);
+    metaExtras = isRestock
+      ? `<span class="txt-encomenda">⏳ ${st.leadTime}d (reposição + prod.)</span>`
+      : `<span class="txt-prazo">⏱️ ${st.leadTime} dia(s) produção</span>`;
+  }
+
+  return `<div class="prod-row ${qty > 0 ? 'selected' : ''} ${st.hardOutOfStock ? 'is-esgotado' : ''}">
+    <div class="prod-thumb" onclick="openZoomModal(${p.id})">
+      <img src="${esc(imgSrc)}" alt="${esc(p.descricao)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+    </div>
+    <div class="prod-info">
+      <div class="prod-title">${esc(p.descricao)}</div>
+      <div class="prod-meta-line">
+        <span>(Cod${esc(p.codigo || 'S/C')})</span>
+        ${metaExtras}
+      </div>
+    </div>
+    <div class="qty-box">
+      <button type="button" class="qty-btn" onclick="changeProdQty(${p.id}, -1)" ${qty <= 0 ? 'disabled' : ''}>-</button>
+      <span class="qty-val">${qty}</span>
+      <button type="button" class="qty-btn" onclick="changeProdQty(${p.id}, 1)" ${cannotAdd ? 'disabled' : ''}>+</button>
+    </div>
+  </div>`;
+}
+
+function onSearchInput() {
+  const q = (document.getElementById('searchInput').value || '').trim();
+  document.getElementById('searchClearBtn').style.display = q ? 'flex' : 'none';
+  renderCatalogOrSearch();
+}
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClearBtn').style.display = 'none';
+  renderCatalogOrSearch();
+}
+
+function renderCatalogOrSearch() {
+  const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const prods = allItems.filter(i => i.tipo === 'produto' && isItemVisibleInMode(i));
+  const searchBox = document.getElementById('searchResultsBox');
+  const accList = document.getElementById('catAccordionList');
+
+  if (query) {
+    accList.style.display = 'none';
+    searchBox.style.display = 'block';
+    const matches = prods.filter(i => (i.descricao || '').toLowerCase().includes(query) || (i.codigo || '').toLowerCase().includes(query));
+    matches.sort((a, b) => (getItemStatus(a,1).hardOutOfStock?1:0) - (getItemStatus(b,1).hardOutOfStock?1:0) || (a.ordem||0) - (b.ordem||0));
+    searchBox.innerHTML = matches.length
+      ? `<div class="prod-rows">${matches.map(buildProductRowHtml).join('')}</div>`
+      : `<div style="text-align:center;padding:16px;color:var(--muted);">Nenhum produto encontrado.</div>`;
+    return;
+  }
+
+  searchBox.style.display = 'none';
+  accList.style.display = 'flex';
+
+  const catMap = {};
+  prods.forEach(p => {
+    const cats = (p.categorias && p.categorias.length) ? p.categorias : ['Diversos'];
+    cats.forEach(c => {
+      const name = c.trim();
+      if (!name) return;
+      if (!catMap[name]) catMap[name] = { items: [], selectedQty: 0 };
+      catMap[name].items.push(p);
+      catMap[name].selectedQty += (selectedProducts[p.id] || 0);
+    });
+  });
+
+  const sortedCats = Object.keys(catMap).sort((a, b) => {
+    const na = a.match(/^\((\d+)\)/), nb = b.match(/^\((\d+)\)/);
+    if (na && nb) return Number(na[1]) - Number(nb[1]);
+    if (na) return -1; if (nb) return 1;
+    return a.localeCompare(b);
+  });
+
+  accList.innerHTML = sortedCats.map(catRaw => {
+    const cleanName = catRaw.replace(/^\(\d+\)\s*/, '');
+    const data = catMap[catRaw];
+    const isOpen = openCategory === catRaw;
+    const itemsSorted = [...data.items].sort((a, b) =>
+      (getItemStatus(a, 1).hardOutOfStock ? 1 : 0) - (getItemStatus(b, 1).hardOutOfStock ? 1 : 0) ||
+      (a.ordem || 0) - (b.ordem || 0)
+    );
+    const safeCatAttr = encodeURIComponent(catRaw);
+
+    return `<div class="cat-block ${isOpen ? 'open' : ''}" id="catblk_${safeCatAttr}">
+      <button type="button" class="cat-btn" onclick="toggleCatAccordion('${safeCatAttr}')">
+        <span>${esc(cleanName)}</span>
+        <span class="cat-btn-right">
+          <span class="cat-count-pill ${data.selectedQty > 0 ? 'has-items' : ''}">${data.selectedQty}</span>
+          <i class="fas fa-chevron-down cat-chevron"></i>
+        </span>
+      </button>
+      <div class="cat-panel">
+        <div class="prod-rows">${isOpen ? itemsSorted.map(buildProductRowHtml).join('') : ''}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCatAccordion(encodedCat) {
+  const catRaw = decodeURIComponent(encodedCat);
+  openCategory = (openCategory === catRaw) ? null : catRaw;
+  renderCatalogOrSearch();
+  if (openCategory) {
+    const el = document.getElementById(`catblk_${encodedCat}`);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+  }
+}
+
+function renderBases() {
+  const grid = document.getElementById('basesGrid');
+  let list = allItems.filter(i => i.tipo === 'base' && isItemVisibleInMode(i));
+  list.sort((a, b) => (getItemStatus(a, 1).hardOutOfStock ? 1 : 0) - (getItemStatus(b, 1).hardOutOfStock ? 1 : 0) || (a.ordem || 0) - (b.ordem || 0));
+
+  if (list.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;color:var(--muted);">Nenhuma embalagem disponível.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(b => {
+    const isSel = String(selectedBaseId) === String(b.id);
+    const st = getItemStatus(b, 1);
+    const disabled = st.hardOutOfStock || st.blockedByStock;
+    const img1 = (b.imagem && b.imagem.startsWith('http')) ? b.imagem : PLACEHOLDER_IMG;
+    const img2 = (b.imagem2 && b.imagem2.startsWith('http')) ? b.imagem2 : '';
+
+    let statusLine = '';
+    if (st.hardOutOfStock) statusLine = `<span class="txt-esgotado">ESGOTADO</span>`;
+    else if (st.leadTime > 0) statusLine = `<span class="txt-prazo">⏱️ ${st.leadTime}d produção</span>`;
+
+    return `<div class="base-card ${isSel ? 'selected' : ''} ${st.hardOutOfStock ? 'is-esgotado' : ''}" onclick="${disabled ? '' : `selectBase(${b.id})`}">
+      <div class="base-imgs ${img2 ? 'has-two' : ''}">
+        <span class="base-check-mark"><i class="fas fa-check"></i></span>
+        <img src="${esc(img1)}" alt="${esc(b.descricao)}" onerror="this.onerror=null;this.src='${PLACEHOLDER_IMG}'">
+        ${img2 ? `<img src="${esc(img2)}" alt="${esc(b.descricao)}" onerror="this.style.display='none'">` : ''}
+        <button type="button" class="base-zoom-btn" onclick="event.stopPropagation(); openZoomModal(${b.id})" title="Ampliar"><i class="fas fa-search-plus"></i></button>
+      </div>
+      <div class="base-info">
+        <div class="prod-title">${esc(b.descricao)}</div>
+        <div class="prod-meta-line">
+          <span>(Cod${esc(b.codigo || 'S/C')})</span>
+          ${statusLine}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const selBase = selectedBaseId ? allItems.find(x => String(x.id) === String(selectedBaseId)) : null;
+  document.getElementById('selectedBaseLabel').textContent = selBase ? `Selecionada: ${selBase.descricao}` : 'Nenhuma selecionada';
+}
+
+function renderCorpPriceTable() {
+  const sCur = getPricingSummary();
+  document.getElementById('corpMinNote').textContent = `Quantidade mínima: ${config.corp_qtd_minima} kits`;
+  document.getElementById('corpUnitBadge').textContent = sCur.rawKitValue > 0
+    ? `Kit base c/ montagem: ${fmtBRL(sCur.kitBrutoComMontagem)}`
+    : 'Monte 1 kit modelo acima';
+
+  const faixas = Array.isArray(config.corp_faixas_desconto) ? config.corp_faixas_desconto : [];
+  const tbody = document.getElementById('corpPriceTableBody');
+
+  if (sCur.rawKitValue <= 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px;">Selecione os itens e a embalagem acima para visualizar a tabela de descontos!</td></tr>`;
+    document.getElementById('corpStockWarning').style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = faixas.map(f => {
+    const minQ = Math.max(Number(f.min) || 1, Number(config.corp_qtd_minima) || 1);
+    const isAct = corpKitQty >= Number(f.min) && corpKitQty <= Number(f.max);
+    const label = f.max >= 9999 ? `${f.min}+ kits` : `${f.min} a ${f.max} kits`;
+    const unitOriginal = sCur.kitBrutoComMontagem;
+    const unitComDesc = Number((unitOriginal * (1 - (Number(f.desconto) || 0) / 100)).toFixed(2));
+    const economiaKit = unitOriginal - unitComDesc;
+    const exemploQtd = isAct ? corpKitQty : minQ;
+    const totalExemplo = unitComDesc * exemploQtd;
+
+    return `<tr class="tier-row ${isAct ? 'active-tier' : ''}" onclick="setCorpQty(${minQ})">
+      <td><strong>${label}</strong></td>
+      <td>${f.desconto > 0 ? `<span class="save-pill">${f.desconto}% OFF</span>` : 'Padrão'}</td>
+      <td>${f.desconto > 0 ? `<span class="unit-strike">${fmtBRL(unitOriginal)}</span>` : ''}<span class="unit-final">${fmtBRL(unitComDesc)}</span></td>
+      <td>${economiaKit > 0 ? `<strong style="color:var(--success);">-${fmtBRL(economiaKit)}/kit</strong>` : '—'}</td>
+      <td><strong>${fmtBRL(totalExemplo)}</strong> <small style="color:var(--muted);">(${exemploQtd}x)</small></td>
+    </tr>`;
+  }).join('');
+
+  const stockWarn = document.getElementById('corpStockWarning');
+  if (sCur.stockIssues.length > 0) {
+    stockWarn.style.display = 'flex';
+    stockWarn.innerHTML = `<i class="fas fa-exclamation-triangle"></i><div><strong>Estoque insuficiente para ${corpKitQty} kits:</strong><br>${sCur.stockIssues.map(esc).join('<br>')}</div>`;
+  } else {
+    stockWarn.style.display = 'none';
+  }
+}
+
+function togglePersonalize(sim) {
+  corpWantsPersonalize = !!sim;
+  document.getElementById('lblPersNao').classList.toggle('active', !corpWantsPersonalize);
+  document.getElementById('lblPersSim').classList.toggle('active', corpWantsPersonalize);
+  document.getElementById('personalizeNotesWrap').style.display = corpWantsPersonalize ? 'block' : 'none';
+  updateTotalsAndBar();
+}
+
+function changeProdQty(id, delta) {
+  const item = allItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  const cur = selectedProducts[id] || 0;
+  const next = Math.max(0, cur + delta);
+
+  if (delta > 0) {
+    const st = getItemStatus(item, next);
+    if (st.hardOutOfStock) { showToast('Item esgotado.'); return; }
+    if (st.blockedByStock) { showToast(`Estoque disponível: apenas ${st.maxPerKit} por kit.`); return; }
+    if (st.needsDateChange) { promptLeadTimeModal(item, 'produto', st.leadTime); return; }
+  }
+  if (next === 0) delete selectedProducts[id];
+  else selectedProducts[id] = next;
+
+  saveLocalDraft();
+  renderCatalogOrSearch();
+  if (currentMode === 'corporativo') renderCorpPriceTable();
+  updateTotalsAndBar();
+}
+
+function selectBase(id) {
+  const item = allItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  if (String(selectedBaseId) === String(id)) {
+    selectedBaseId = null;
+  } else {
+    const st = getItemStatus(item, 1);
+    if (st.hardOutOfStock || st.blockedByStock) { showToast('Embalagem indisponível.'); return; }
+    if (st.needsDateChange) { promptLeadTimeModal(item, 'base', st.leadTime); return; }
+    selectedBaseId = id;
+  }
+  saveLocalDraft();
+  renderBases();
+  if (currentMode === 'corporativo') renderCorpPriceTable();
+  updateTotalsAndBar();
+}
+
+function changeCorpQty(delta) { setCorpQty(corpKitQty + delta); }
+function setCorpQty(val) {
+  let n = parseInt(val, 10) || 1;
+  if (n < Number(config.corp_qtd_minima)) {
+    n = Number(config.corp_qtd_minima);
+    showToast(`Quantidade mínima corporativa: ${config.corp_qtd_minima} kits.`);
+  }
+  corpKitQty = n;
+  document.getElementById('corpQtyInput').value = corpKitQty;
+  saveLocalDraft();
+  renderCorpPriceTable();
+  updateTotalsAndBar();
+}
+
+function updateTotalsAndBar() {
+  const ready = isStep1Ready();
+  const s = getPricingSummary();
+
+  const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
+  const step1Ok = ready;
+  const step2Ok = step1Ok && s.totalQtyPerKit >= minI;
+  const step3Ok = step2Ok && !!s.baseItem;
+  const step4Ok = step3Ok && (currentMode === 'varejo' || s.stockIssues.length === 0);
+
+  document.getElementById('st1').className = 'step-node ' + (step1Ok ? 'done' : 'active');
+  document.getElementById('st2').className = 'step-node ' + (step2Ok ? 'done' : (step1Ok ? 'active' : ''));
+  document.getElementById('st3').className = 'step-node ' + (step3Ok ? 'done' : (step2Ok ? 'active' : ''));
+  document.getElementById('st4').className = 'step-node ' + (step4Ok ? 'done' : (step3Ok ? 'active' : ''));
+  document.getElementById('st5').className = 'step-node ' + (step4Ok ? 'active' : '');
+
+  const shipTag = document.getElementById('shippingPreviewTag');
+  if (!selectedCity) shipTag.textContent = 'Escolha o destino';
+  else if (selectedCity === 'outra') shipTag.textContent = selectedCep.replace(/\D/g,'').length === 8 ? `CEP ${selectedCep}` : 'Informe o CEP';
+  else if (selectedCity === 'Retirada na Loja - São Geraldo BH') shipTag.textContent = 'Retirada Grátis';
+  else shipTag.textContent = s.totalProdutosFinal > 0 ? (s.shippingPreview === 0 ? 'Frete Grátis!' : `Frete: ${fmtBRL(s.shippingPreview)}`) : selectedCity;
+
+  const totalEl = document.getElementById('stickyTotalText');
+  const metaEl = document.getElementById('stickyMetaText');
+  const actEl = document.getElementById('stickyActions');
+
+  if (!ready) {
+    totalEl.textContent = 'Kit: R$ 0,00';
+    metaEl.textContent = 'Escolha cidade, data e horário acima';
+    actEl.innerHTML = '';
+    return;
+  }
+
+  totalEl.textContent = `Kit: ${fmtBRL(s.totalProdutosFinal)}`;
+
+  const meta = [];
+  if (currentMode === 'corporativo') meta.push(`${corpKitQty} kits`);
+  meta.push(`${s.totalQtyPerKit} ${s.totalQtyPerKit === 1 ? 'item' : 'itens'}`);
+  if (s.baseItem) meta.push('Embalagem OK');
+  if (s.descontoPct > 0) meta.push(`${s.descontoPct}% OFF`);
+  if (selectedCity === 'outra') meta.push('Frete a calcular');
+  else if (selectedCity === 'Retirada na Loja - São Geraldo BH') meta.push('Retirada grátis');
+  else if (s.totalProdutosFinal > 0) meta.push(s.shippingPreview === 0 ? 'Frete grátis' : `+ frete ${fmtBRL(s.shippingPreview)}`);
+  if (selectedTimeFee > 0) meta.push(`+ taxa noturna ${fmtBRL(selectedTimeFee)}`);
+  metaEl.textContent = meta.join(' • ');
+
+  if (selectedCity === 'outra') {
+    actEl.innerHTML = `
+      <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
+      <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_frete')"><i class="fab fa-whatsapp"></i> Calcular Frete no WhatsApp</button>`;
+  } else if (currentMode === 'corporativo') {
+    if (corpWantsPersonalize) {
+      actEl.innerHTML = `
+        <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
+        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>`;
+    } else {
+      actEl.innerHTML = `
+        <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
+        <button type="button" class="btn btn-wpp" onclick="proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
+    }
+  } else {
+    actEl.innerHTML = `
+      <button type="button" class="btn btn-secondary" onclick="openSummaryModal()"><i class="fas fa-eye"></i> Resumo</button>
+      <button type="button" class="btn btn-primary" onclick="proceedOrder('pedido_venda')"><i class="fas fa-arrow-right"></i> Continuar Pedido</button>`;
+  }
+}
+
+async function validateBeforeProceed(action) {
+  const s = getPricingSummary();
+  const errs = [];
+  if (!isStep1Ready()) errs.push('Informe a cidade, data e horário.');
+  const minI = currentMode === 'corporativo' ? 1 : Number(config.minimo_itens_varejo);
+  if (s.totalQtyPerKit < minI) errs.push(`Selecione pelo menos ${minI} ${minI === 1 ? 'item' : 'itens'} para o kit.`);
+  if (!s.baseItem) errs.push('Selecione uma Embalagem / Base.');
+  if (currentMode === 'corporativo' && s.stockIssues.length > 0) {
+    errs.push('Quantidade excede o estoque disponível:\n• ' + s.stockIssues.join('\n• '));
+  }
+  if (errs.length > 0) { alert('Para continuar:\n\n' + errs.join('\n')); return null; }
+
+  if (action === 'pedido_venda' && selectedCity !== 'outra' && selectedDateStr) {
+    await fetchLojaStatus();
+    if (lojaOfflineData && selectedDateStr === lojaOfflineData) {
+      alert('Os agendamentos para esta data acabaram de ser encerrados. Por favor, escolha outro dia.');
+      selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
+      renderAll();
+      return null;
+    }
+
+    if (selectedTimeSlot && selectedTimeSlot !== 'LATER') {
+      const dateObj = parseYMD(selectedDateStr);
+      const allRoutes = getRoutesForDate(dateObj);
+      const chosen = allRoutes.find(r => `${r.start}-${r.end}` === selectedTimeSlot);
+      if (chosen) {
+        const check = getRouteCutoffInfo(chosen, dateObj);
+        if (check.closed) {
+          showRouteClosedModal(chosen, check.cutoffStr, dateObj, allRoutes);
+          return null;
+        }
+      }
+    }
+  }
+  return s;
+}
+
+function showRouteClosedModal(closedRoute, cutoffStr, dateObj, allRoutes) {
+  const openRoutes = allRoutes.filter(r => !getRouteCutoffInfo(r, dateObj).closed);
+  document.getElementById('routeClosedMsg').innerHTML =
+    `A rota de <strong>${closedRoute.start} às ${closedRoute.end}</strong> se encerrou às <strong>${cutoffStr} horas</strong>.<br>Escolha outra rota abaixo para agendar sua entrega:`;
+
+  let optsHtml = openRoutes.map(r => {
+    const val = `${r.start}-${r.end}`;
+    return `<button type="button" class="btn btn-primary" style="justify-content:flex-start;" onclick="pickNewSlotAndProceed('${val}', ${r.fee || 0})">
+      <i class="fas fa-clock"></i> ${esc(r.label)}
+    </button>`;
+  }).join('');
+
+  optsHtml += `<button type="button" class="btn btn-secondary" style="justify-content:flex-start;" onclick="pickNewSlotAndProceed('LATER', 0)">
+    <i class="fas fa-calendar-alt"></i> Escolher horário depois (na etapa final)
+  </button>`;
+
+  if (openRoutes.length === 0) {
+    optsHtml += `<button type="button" class="btn btn-wpp" onclick="closeModal('routeClosedModal'); selectedDateStr=''; selectedTimeSlot=''; renderAll(); window.scrollTo({top:0,behavior:'smooth'});">
+      <i class="fas fa-calendar"></i> Trocar o dia no calendário
+    </button>`;
+  }
+
+  document.getElementById('routeClosedOptions').innerHTML = optsHtml;
+  openModal('routeClosedModal');
+}
+
+function pickNewSlotAndProceed(val, fee) {
+  selectTimeSlot(val, fee);
+  closeModal('routeClosedModal');
+  proceedOrder('pedido_venda');
+}
+
+function openSummaryModal() {
+  const s = getPricingSummary();
+  let html = '';
+  if (s.baseItem) html += `<div class="summary-line"><span><strong>Embalagem:</strong> ${s.qtyKits > 1 ? s.qtyKits + 'x ' : ''}${esc(s.baseItem.descricao)}</span><span></span></div>`;
+  s.selectedList.forEach(({ item, qty }) => {
+    html += `<div class="summary-line"><span>${qty * s.qtyKits}x ${esc(item.descricao)} <small style="color:var(--muted);">(${esc(item.codigo || '')})</small></span><span></span></div>`;
+  });
+  html += `<div class="summary-line" style="font-weight:700;"><span>Valor do Kit (sem frete)</span><span>${fmtBRL(s.totalProdutosFinal)}</span></div>`;
+  if (s.descontoPct > 0) html += `<div class="summary-line" style="color:var(--success);"><span>Desconto aplicado (${s.descontoPct}%)</span><span>Já incluído</span></div>`;
+  html += `<div class="summary-line"><span>Destino</span><span>${esc(selectedCity)}${selectedCep ? ' (' + esc(selectedCep) + ')' : ''}</span></div>`;
+  if (selectedDateStr) html += `<div class="summary-line"><span>Data / Horário</span><span>${parseYMD(selectedDateStr).toLocaleDateString('pt-BR')} • ${selectedTimeSlot === 'LATER' ? 'Escolher depois' : esc(selectedTimeSlot.replace('-', ' às '))}</span></div>`;
+  if (selectedCity !== 'outra') html += `<div class="summary-line"><span>Prévia do Frete</span><span>${s.shippingPreview === 0 ? 'Grátis / Retirada' : fmtBRL(s.shippingPreview)}</span></div>`;
+  if (selectedTimeFee > 0) html += `<div class="summary-line"><span>Taxa Horário Noturno</span><span>${fmtBRL(selectedTimeFee)}</span></div>`;
+  html += `<div class="summary-line total"><span>Total Estimado c/ Entrega</span><span>${selectedCity === 'outra' ? fmtBRL(s.totalProdutosFinal) + ' + frete' : fmtBRL(s.totalGeralComFrete)}</span></div>`;
+  document.getElementById('summaryModalBody').innerHTML = html;
+
+  let footer = `<button class="btn btn-secondary" onclick="closeModal('summaryModal')">Voltar</button>`;
+  if (selectedCity === 'outra') {
+    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_frete')"><i class="fab fa-whatsapp"></i> Calcular Frete no WhatsApp</button>`;
+  } else if (currentMode === 'corporativo') {
+    footer += `<button class="btn btn-wpp" onclick="closeModal('summaryModal'); proceedOrder('whatsapp_cotacao')"><i class="fab fa-whatsapp"></i> Cotação pelo WhatsApp</button>`;
+    if (!corpWantsPersonalize) footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-check"></i> Fechar Pedido</button>`;
+  } else {
+    footer += `<button class="btn btn-primary" onclick="closeModal('summaryModal'); proceedOrder('pedido_venda')"><i class="fas fa-arrow-right"></i> Continuar Pedido</button>`;
+  }
+  document.getElementById('summaryModalFooter').innerHTML = footer;
+  openModal('summaryModal');
+}
+
+async function proceedOrder(action) {
+  const s = await validateBeforeProceed(action);
+  if (!s) return;
+
+  if (action === 'whatsapp_frete' || action === 'whatsapp_cotacao') {
+    const wpp = currentMode === 'corporativo' ? config.whatsapp_corporativo : config.whatsapp_varejo;
+    const titulo = action === 'whatsapp_frete'
+      ? '*SOLICITAÇÃO DE FRETE (OUTRA CIDADE) - MUNDO CAROL*'
+      : '*COTAÇÃO CORPORATIVA - MUNDO CAROL*';
+
+    let msg = `${titulo}\n\n`;
+    msg += `*Modalidade:* ${currentMode === 'corporativo' ? `Corporativo (${s.qtyKits} kits)` : 'Varejo'}\n`;
+    msg += `*Cidade:* ${selectedCity === 'outra' ? 'Outra Cidade' : selectedCity}\n`;
+    if (selectedCep) msg += `*CEP:* ${selectedCep}\n`;
+    if (selectedDateStr) msg += `*Data:* ${parseYMD(selectedDateStr).toLocaleDateString('pt-BR')} (${selectedTimeSlot === 'LATER' ? 'horário a definir' : selectedTimeSlot.replace('-', ' às ')})\n`;
+    if (s.maxLeadTime > 0) msg += `*Prazo mínimo produção/reposição:* ${s.maxLeadTime} dia(s)\n`;
+    msg += `\n*COMPOSIÇÃO DO KIT (${s.qtyKits}x):*\n`;
+    if (s.baseItem) msg += `• Embalagem/Base: ${s.baseItem.descricao} (Cod ${s.baseItem.codigo})\n`;
+    s.selectedList.forEach(({ item, qty }) => { msg += `• ${qty}x ${item.descricao} (Cod ${item.codigo})\n`; });
+    if (s.montagemPerKit > 0) msg += `• Montagem padrão: ${fmtBRL(s.montagemPerKit)}/kit\n`;
+    if (s.descontoPct > 0) msg += `• Desconto Progressivo: ${s.descontoPct}% OFF\n`;
+    msg += `\n*Valor dos Kits (sem frete):* ${fmtBRL(s.totalProdutosFinal)}\n`;
+    if (currentMode === 'corporativo' && corpWantsPersonalize) {
+      const notes = document.getElementById('personalizeNotes').value.trim();
+      msg += `\n*🎨 PERSONALIZAÇÃO COM LOGO/EMPRESA:* SIM\n`;
+      if (notes) msg += `*Detalhes:* ${notes}\n`;
+      msg += `_Aguardo cálculo da personalização e modelos para aprovação!_\n`;
+    }
+    if (selectedCity === 'outra') msg += `*Frete:* A calcular pelo CEP ${selectedCep}\n`;
+    else msg += `*Prévia Frete:* ${s.shippingPreview === 0 ? 'Grátis' : fmtBRL(s.shippingPreview)}\n`;
+
+    window.open(`https://wa.me/${wpp}?text=${encodeURIComponent(msg)}`, '_blank');
+    return;
+  }
+
+  const kitNome = currentMode === 'corporativo'
+    ? `Kit Corporativo Personalizado (${s.qtyKits} kits)`
+    : 'Kit Personalizado';
+  const pParam = `1|000|${encodeURIComponent(kitNome)}|${s.totalProdutosFinal.toFixed(2)}`;
+
+  const itensLines = [];
+  const estEntries = [];
+  if (s.baseItem) {
+    itensLines.push(`${s.qtyKits}x ${s.baseItem.descricao}${s.baseItem.codigo ? ' (Cod' + s.baseItem.codigo + ')' : ''}`);
+    if (s.baseItem.controlar_estoque) estEntries.push(`${s.baseItem.id}:${s.qtyKits}`);
+  }
+  s.selectedList.forEach(({ item, qty }) => {
+    itensLines.push(`${qty * s.qtyKits}x ${item.descricao}${item.codigo ? ' (Cod' + item.codigo + ')' : ''}`);
+    if (item.controlar_estoque) estEntries.push(`${item.id}:${qty * s.qtyKits}`);
+  });
+
+  const qs = new URLSearchParams();
+  qs.set('p', pParam);
+  qs.set('id', `mc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
+  qs.set('v', currentMode === 'corporativo' ? 'Site Corporativo' : 'Monte sua Cesta');
+  qs.set('a', '0');
+  qs.set('oc', '0');
+  qs.set('mc', '1');
+  qs.set('itens', itensLines.join('\n'));
+  if (s.baseItem) qs.set('kbase', s.baseItem.descricao);
+  qs.set('kq', String(s.totalQtyPerKit));
+  if (s.maxLeadTime > 0) qs.set('pm', String(s.maxLeadTime));
+  if (estEntries.length > 0) qs.set('est', estEntries.join(','));
+  if (currentMode === 'corporativo') { qs.set('corp', '1'); qs.set('kits', String(s.qtyKits)); }
+  if (selectedCity && selectedCity !== 'outra') qs.set('ct', selectedCity);
+  if (selectedDateStr) qs.set('dt', selectedDateStr);
+  if (selectedTimeSlot && selectedTimeSlot !== 'LATER') qs.set('hr', selectedTimeSlot);
+
+  window.location.href = `${config.url_pedido_venda}?${qs.toString()}`;
+}
+
+function openZoomModal(id) {
+  const item = allItems.find(x => String(x.id) === String(id));
+  if (!item) return;
+  document.getElementById('zoomTitle').textContent = item.descricao;
+  let imgs = `<img src="${esc(item.imagem || PLACEHOLDER_IMG)}" style="max-width:100%;max-height:340px;border-radius:10px;" onerror="this.src='${PLACEHOLDER_IMG}'">`;
+  if (item.imagem2) imgs += `<img src="${esc(item.imagem2)}" style="max-width:100%;max-height:340px;border-radius:10px;" onerror="this.style.display='none'">`;
+  document.getElementById('zoomBody').innerHTML = imgs;
+  openModal('zoomModal');
+}
+
+function saveLocalDraft() {
+  localStorage.setItem(`mc_draft_v2_${currentMode}`, JSON.stringify({
+    city: selectedCity, cep: selectedCep, date: selectedDateStr, slot: selectedTimeSlot, fee: selectedTimeFee,
+    products: selectedProducts, baseId: selectedBaseId, corpQty: corpKitQty
+  }));
+}
+
+function restoreLocalDraft() {
+  try {
+    const raw = localStorage.getItem(`mc_draft_v2_${currentMode}`);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.city) {
+      selectedCity = d.city;
+      document.getElementById('citySelect').value = d.city;
+      const isOutra = d.city === 'outra';
+      document.getElementById('cepWrap').style.display = isOutra ? 'block' : 'none';
+      document.getElementById('outraCidadeAlert').style.display = isOutra ? 'flex' : 'none';
+      document.getElementById('scheduleBox').style.display = !isOutra ? 'block' : 'none';
+    }
+    if (d.cep) { selectedCep = d.cep; document.getElementById('cepInput').value = d.cep; }
+    if (d.date && isDayAvailable(parseYMD(d.date))) {
+      selectedDateStr = d.date;
+      if (d.slot) {
+        if (d.slot === 'LATER') selectedTimeSlot = 'LATER';
+        else {
+          const dateObj = parseYMD(d.date);
+          const found = getRoutesForDate(dateObj).find(r => `${r.start}-${r.end}` === d.slot);
+          if (found && !getRouteCutoffInfo(found, dateObj).closed) {
+            selectedTimeSlot = d.slot;
+            selectedTimeFee = Number(d.fee) || 0;
+          }
+        }
+      }
+    }
+    if (d.products) selectedProducts = d.products;
+    if (d.baseId) selectedBaseId = d.baseId;
+    if (d.corpQty && currentMode === 'corporativo') {
+      corpKitQty = Math.max(Number(config.corp_qtd_minima) || 5, Number(d.corpQty));
+      document.getElementById('corpQtyInput').value = corpKitQty;
+    }
+  } catch (e) {}
+}
+
+function executeClearAll() {
+  closeModal('clearConfirmModal');
+  closeTrashGuide();
+  selectedCity = ''; selectedCep = ''; selectedDateStr = ''; selectedTimeSlot = ''; selectedTimeFee = 0;
+  minCalendarDaysFilter = 0; pendingLeadItem = null;
+  selectedProducts = {}; selectedBaseId = null; openCategory = null;
+  document.getElementById('citySelect').value = '';
+  document.getElementById('cepInput').value = '';
+  document.getElementById('cepWrap').style.display = 'none';
+  document.getElementById('outraCidadeAlert').style.display = 'none';
+  document.getElementById('scheduleBox').style.display = 'none';
+  localStorage.removeItem(`mc_draft_v2_${currentMode}`);
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('Seleção limpa! Comece novamente.');
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
